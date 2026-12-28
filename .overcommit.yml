@@ -1,0 +1,78 @@
+# GitHub Flow: work happens on a topic branch, lands on main through a pull request.
+# Default hook list: https://github.com/sds/overcommit/blob/main/config/default.yml
+
+gemfile: Gemfile
+
+plugin_directory: ".git-hooks"
+
+verify_signatures: true
+
+PreCommit:
+  BranchName:
+    enabled: true
+    description: "Check GitHub Flow branch name"
+    requires_files: false
+    pattern: '\A(?:dependabot/.+|(?:feat|fix|docs|style|refactor|perf|test|chore|ci|build)/[a-z0-9]+(?:-[a-z0-9]+)*)\z'
+
+  ForbiddenBranches:
+    enabled: true
+    branch_patterns:
+      - main
+      - master
+
+  RuboCop:
+    enabled: true
+    requires_files: false
+    command: ["bundle", "exec", "rubocop"]
+    required_executable: "bundle"
+
+  RSpec:
+    enabled: true
+    description: "Run RSpec test suite"
+    requires_files: false
+    command: ["bin/rspec"]
+    required_executable: "bundle"
+
+  TrailingWhitespace:
+    enabled: true
+    exclude:
+      - "app/assets/fonts/**"
+      - "vendor/**"
+
+  HardTabs:
+    enabled: true
+
+  YamlSyntax:
+    enabled: true
+
+CommitMsg:
+  CapitalizedSubject:
+    enabled: false
+
+  ConventionalCommit:
+    enabled: true
+    description: "Check conventional commit message"
+    max_subject_width: 72
+    max_body_width: 72
+
+  TrailingPeriod:
+    enabled: true
+    on_warn: fail
+
+  TextWidth:
+    enabled: true
+    max_subject_width: 72
+    max_body_width: 72
+
+PrePush:
+  BranchName:
+    enabled: true
+    description: "Check GitHub Flow branch name"
+    pattern: '\A(?:dependabot/.+|(?:feat|fix|docs|style|refactor|perf|test|chore|ci|build)/[a-z0-9]+(?:-[a-z0-9]+)*)\z'
+
+  ProtectedBranches:
+    enabled: true
+    destructive_only: true
+    branches:
+      - main
+      - master
