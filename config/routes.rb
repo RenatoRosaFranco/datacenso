@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   get "up" => "rails/health#show", as: :rails_health_check
   get "sitemap.xml" => "seo#sitemap", as: :sitemap, defaults: { format: :xml }
+  get "robots.txt" => "seo#robots", as: :robots, defaults: { format: :text }
 
   # One set of named routes per language: pt_home_path, en_home_path, es_home_path...
   # Views use the locale-aware helpers in SiteHelper instead of these names.

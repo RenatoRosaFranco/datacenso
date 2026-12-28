@@ -23,7 +23,7 @@ O Overcommit aplica essas regras no commit e no push:
 | Tipos | `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build` |
 | Commit | `tipo: descricao no imperativo`, por exemplo `feat: add the pricing section` |
 | `main` | sem commit direto; force-push e exclusão bloqueados |
-| Antes do commit | RuboCop, Brakeman, bundler-audit, importmap audit e a suíte RSpec |
+| Antes do commit | RuboCop, rails_best_practices, Brakeman, bundler-audit, importmap audit e a suíte RSpec |
 
 Na primeira vez, ou depois de mudar `.overcommit.yml` ou `.git-hooks/`, rode `bundle exec overcommit --sign`.
 
@@ -54,7 +54,7 @@ bin/rails runner 'DemoRequest.order(created_at: :desc).limit(20).each { |r| puts
 
 ## Configuração
 
-`SITE_URL` define a origem usada em canonical, Open Graph, sitemap e JSON-LD (padrão: `https://datacenso.ai`). O endereço do sitemap em `public/robots.txt` é fixo.
+`SITE_URL` define a origem usada em canonical, Open Graph, sitemap, robots e JSON-LD. Sem essa variável, o app usa `RENDER_EXTERNAL_URL` no Render e `https://datacenso.ai` nos demais ambientes. Enquanto o host público for `*.onrender.com`, as tags SEO acompanham esse endereço.
 
 No Render, cadastre:
 

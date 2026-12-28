@@ -40,7 +40,7 @@ module SiteHelper
     end
   end
 
-  def site_url(path = "/") = "#{Rails.configuration.x.site_url}#{path}"
+  def site_url(path = "/") = "#{site_origin}#{path}"
 
   def structured_data
     organization_id = site_url("/#organization")
@@ -60,6 +60,15 @@ module SiteHelper
   end
 
   private
+    # The Render hostname is the live public origin until datacenso.ai resolves.
+    def site_origin
+      if request&.host&.end_with?(".onrender.com")
+        "https://#{request.host_with_port}"
+      else
+        Rails.configuration.x.site_url
+      end
+    end
+
     def site_route(name, locale, **options)
       public_send("#{LOCALE_KEYS.fetch(locale.to_sym)}_#{name}_path", **options)
     end

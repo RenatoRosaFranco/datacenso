@@ -21,7 +21,12 @@ module Datacenso
     config.i18n.default_locale = :"pt-BR"
 
     # Canonical origin used by SEO tags, the sitemap and structured data.
-    config.x.site_url = ENV.fetch("SITE_URL", "https://datacenso.ai").chomp("/")
+    # On Render, RENDER_EXTERNAL_URL is the public service URL when SITE_URL is unset.
+    config.x.site_url = [
+      ENV["SITE_URL"].presence,
+      ENV["RENDER_EXTERNAL_URL"].presence,
+      "https://datacenso.ai"
+    ].compact.first.chomp("/")
 
     config.generators do |g|
       g.test_framework :rspec,
