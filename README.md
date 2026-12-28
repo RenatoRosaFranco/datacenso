@@ -69,8 +69,9 @@ No Render, cadastre:
 | `RECAPTCHA_SITE_KEY` | Chave pública do reCAPTCHA v3 no formulário de demonstração |
 | `RECAPTCHA_SECRET_KEY` | Chave secreta usada para validar o token no servidor |
 | `RECAPTCHA_MIN_SCORE` | Opcional. Nota mínima do reCAPTCHA v3 (padrão: `0.5`) |
+| `GOOGLE_ANALYTICS_ID` | Opcional. ID do contêiner do Google Tag Manager (`GTM-XXXXXXXX`) |
 
-O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas.
+O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas. Sem `GOOGLE_ANALYTICS_ID`, o site não carrega a tag do Google.
 
 ## Conteúdo ilustrativo
 
