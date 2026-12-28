@@ -3,6 +3,7 @@
 <% canonical = site_url(alternate_path(I18n.locale)) %>
 <% social_image = site_url(asset_path("og/#{I18n.locale}.png")) %>
 <meta charset="utf-8">
+<%= render Layout::GoogleAnalytics::Component.new %>
 <title><%= title %></title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="<%= description %>">
