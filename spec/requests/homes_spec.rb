@@ -36,5 +36,14 @@ RSpec.describe "Homes", type: :request do
       ids = html.all("[id]", visible: :all).map { |node| node[:id] }
       expect(ids.tally.select { |_, count| count > 1 }).to be_empty
     end
+
+    it "uses the Render host for canonical and social tags" do
+      host! "datacenso.onrender.com"
+      get "/"
+
+      expect(html).to have_css("link[rel=canonical][href='https://datacenso.onrender.com/']", visible: :all)
+      expect(html).to have_css("meta[property='og:url'][content='https://datacenso.onrender.com/']", visible: :all)
+      expect(html).to have_css("meta[property='og:image'][content^='https://datacenso.onrender.com/']", visible: :all)
+    end
   end
 end

@@ -68,6 +68,9 @@ jobs:
       - name: Lint code for consistent style
         run: bin/rubocop -f github
 
+      - name: Check Rails best practices
+        run: bin/rails_best_practices --without-color
+
   rspec:
     runs-on: ubuntu-latest
 

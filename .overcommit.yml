@@ -26,6 +26,13 @@ PreCommit:
     command: ["bundle", "exec", "rubocop"]
     required_executable: "bundle"
 
+  RailsBestPractices:
+    enabled: true
+    description: "Check Rails best practices"
+    requires_files: false
+    command: ["bin/rails_best_practices", "--without-color"]
+    required_executable: "bundle"
+
   Brakeman:
     enabled: true
     description: "Scan Rails code for security vulnerabilities"
