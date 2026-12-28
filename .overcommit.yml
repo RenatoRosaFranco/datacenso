@@ -26,6 +26,28 @@ PreCommit:
     command: ["bundle", "exec", "rubocop"]
     required_executable: "bundle"
 
+  Brakeman:
+    enabled: true
+    description: "Scan Rails code for security vulnerabilities"
+    requires_files: false
+    command: ["bin/brakeman", "--no-pager"]
+    required_executable: "bundle"
+
+  BundleAudit:
+    enabled: true
+    description: "Scan gems for known security vulnerabilities"
+    requires_files: false
+    command: ["bin/bundler-audit", "check", "--update"]
+    required_executable: "bundle"
+    on_warn: fail
+
+  ImportmapAudit:
+    enabled: true
+    description: "Scan importmap packages for known vulnerabilities"
+    requires_files: false
+    command: ["bin/importmap", "audit"]
+    required_executable: "bundle"
+
   RSpec:
     enabled: true
     description: "Run RSpec test suite"
