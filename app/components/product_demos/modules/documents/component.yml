@@ -1,0 +1,20 @@
+---
+br:
+  pt:
+    doc: Contrato social
+    capital: Capital social
+    admin: Administradora
+    term: Prazo
+    indefinite: Indeterminado
+  en:
+    doc: Articles of association
+    capital: Share capital
+    admin: Administrator
+    term: Term
+    indefinite: Indefinite
+  es:
+    doc: Contrato social
+    capital: Capital social
+    admin: Administradora
+    term: Plazo
+    indefinite: Indeterminado

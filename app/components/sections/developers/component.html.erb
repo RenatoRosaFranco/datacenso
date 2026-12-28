@@ -1,0 +1,42 @@
+<section class="section developers" id="desenvolvedores" aria-labelledby="desenvolvedores-title" data-controller="disclosure">
+  <div class="container">
+    <%= render Ui::Heading::Component.new(title: t(".title"), lead: t(".lead"), id: "desenvolvedores-title", css: "heading-split") %>
+    <%= render ProductDemos::ApiExplorer::Component.new %>
+    <dl class="api-features">
+      <% t(".features").each do |feature| %>
+        <div><dt><%= feature[:name] %> <small class="is-<%= feature[:status] %>"><%= t(".statuses.#{feature[:status]}") %></small></dt><dd><%= feature[:text] %></dd></div>
+      <% end %>
+    </dl>
+    <div class="developers-actions">
+      <div class="actions">
+        <button type="button" class="button button-dark" aria-expanded="true" aria-controls="referencia-api" data-disclosure-target="button"
+          data-action="disclosure#toggle" data-closed-label="<%= t("cta.docs") %>" data-open-label="<%= t(".reference.hide") %>"><%= t(".reference.hide") %></button>
+        <%= link_to t("cta.team"), demo_path(intent: "specialist"), class: "button button-quiet" %>
+      </div>
+      <p class="note"><%= t(".concept") %></p>
+    </div>
+
+    <div id="referencia-api" class="api-reference" data-disclosure-target="panel" tabindex="-1">
+      <h3><%= t(".reference.title") %></h3>
+      <div class="api-reference-columns">
+        <div>
+          <h4><%= t(".reference.endpoints_title") %></h4>
+          <ul>
+            <% t(".reference.endpoints").each do |endpoint| %>
+              <li><code><b><%= endpoint[:method] %></b> <%= endpoint[:path] %></code><span><%= endpoint[:text] %></span></li>
+            <% end %>
+          </ul>
+        </div>
+        <div>
+          <h4><%= t(".reference.events_title") %></h4>
+          <ul>
+            <% t(".reference.events").each do |event| %>
+              <li><code><%= event[:name] %></code><span><%= event[:text] %></span></li>
+            <% end %>
+          </ul>
+          <p><%= t(".reference.idempotency") %></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

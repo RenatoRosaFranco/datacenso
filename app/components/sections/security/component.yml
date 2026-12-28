@@ -1,0 +1,149 @@
+---
+br:
+  pt:
+    title: Toda conclusão tem uma origem.
+    lead: Decisões sobre empresas precisam resistir a perguntas feitas meses depois.
+      O produto é desenhado para que cada resultado possa ser percorrido de volta
+      até a fonte.
+    trail:
+    - label: Conclusão
+      value: Representação legal exige revisão
+      meta: Registrada às 14:02:47
+    - label: Política
+      value: Onboarding PJ, versão 3
+      meta: 'Regra: poderes de assinatura'
+    - label: Evidência
+      value: Contrato social, cláusula 7ª
+      meta: Página 4, confiança 84%
+    - label: Origem
+      value: contrato-social.pdf
+      meta: Enviado pelo cliente
+    statuses:
+      commitment: Compromisso de projeto
+      goal: Objetivo de governança
+    items:
+    - name: Rastreabilidade
+      text: Cada dado ligado à fonte e ao momento da coleta.
+      status: commitment
+    - name: Evidências auditáveis
+      text: Registro de ações de pessoas, agentes e sistemas.
+      status: commitment
+    - name: Controle de acesso
+      text: Permissões por função, equipe e tipo de informação.
+      status: commitment
+    - name: Revisão humana
+      text: Casos sensíveis não seguem sem a análise de uma pessoa.
+      status: commitment
+    - name: Políticas configuráveis
+      text: Regras definidas pela sua organização, com versões.
+      status: commitment
+    - name: Proteção de dados
+      text: Criptografia e isolamento entre organizações.
+      status: commitment
+    - name: Governança de IA
+      text: Escopo definido, avaliação contínua e supervisão dos agentes.
+      status: goal
+    - name: Privacidade e LGPD
+      text: Coleta limitada ao necessário e atenção aos direitos dos titulares.
+      status: goal
+    note: Compromissos e objetivos descrevem a direção do produto. Não representam
+      certificação, auditoria ou garantia de conformidade. O estágio de cada item
+      é apresentado na avaliação técnica.
+  en:
+    title: Every conclusion has an origin.
+    lead: Decisions about companies must withstand questions asked months later. The
+      product is designed so that every result can be traced back to its source.
+    trail:
+    - label: Conclusion
+      value: Legal representation needs review
+      meta: Recorded at 14:02:47
+    - label: Policy
+      value: Business onboarding, version 3
+      meta: 'Rule: signing authority'
+    - label: Evidence
+      value: Articles of association, clause 7
+      meta: Page 4, confidence 84%
+    - label: Origin
+      value: contrato-social.pdf
+      meta: Uploaded by the client
+    statuses:
+      commitment: Design commitment
+      goal: Governance goal
+    items:
+    - name: Traceability
+      text: Each data point linked to its source and time of collection.
+      status: commitment
+    - name: Auditable evidence
+      text: A record of actions by people, agents and systems.
+      status: commitment
+    - name: Access control
+      text: Permissions by role, team and type of information.
+      status: commitment
+    - name: Human review
+      text: Sensitive cases do not proceed without a person's analysis.
+      status: commitment
+    - name: Configurable policies
+      text: Rules defined by your organization, with versions.
+      status: commitment
+    - name: Data protection
+      text: Encryption and isolation between organizations.
+      status: commitment
+    - name: AI governance
+      text: Defined scope, continuous evaluation and agent supervision.
+      status: goal
+    - name: Privacy and LGPD
+      text: Collection limited to what is needed, with data subjects' rights in mind.
+      status: goal
+    note: Commitments and goals describe the product's direction. They do not represent
+      certification, audit or a guarantee of compliance. The stage of each item is
+      presented in the technical evaluation.
+  es:
+    title: Toda conclusión tiene un origen.
+    lead: Las decisiones sobre empresas deben resistir preguntas hechas meses después.
+      El producto está diseñado para que cada resultado pueda recorrerse de vuelta
+      hasta la fuente.
+    trail:
+    - label: Conclusión
+      value: La representación legal exige revisión
+      meta: Registrada a las 14:02:47
+    - label: Política
+      value: Onboarding empresarial, versión 3
+      meta: 'Regla: poderes de firma'
+    - label: Evidencia
+      value: Contrato social, cláusula 7ª
+      meta: Página 4, confianza 84%
+    - label: Origen
+      value: contrato-social.pdf
+      meta: Enviado por el cliente
+    statuses:
+      commitment: Compromiso de diseño
+      goal: Objetivo de gobernanza
+    items:
+    - name: Trazabilidad
+      text: Cada dato ligado a la fuente y al momento de recopilación.
+      status: commitment
+    - name: Evidencias auditables
+      text: Registro de acciones de personas, agentes y sistemas.
+      status: commitment
+    - name: Control de acceso
+      text: Permisos por función, equipo y tipo de información.
+      status: commitment
+    - name: Revisión humana
+      text: Los casos sensibles no avanzan sin el análisis de una persona.
+      status: commitment
+    - name: Políticas configurables
+      text: Reglas definidas por su organización, con versiones.
+      status: commitment
+    - name: Protección de datos
+      text: Cifrado y aislamiento entre organizaciones.
+      status: commitment
+    - name: Gobernanza de IA
+      text: Alcance definido, evaluación continua y supervisión de los agentes.
+      status: goal
+    - name: Privacidad y LGPD
+      text: Recopilación limitada a lo necesario y atención a los derechos de los
+        titulares.
+      status: goal
+    note: Los compromisos y objetivos describen la dirección del producto. No representan
+      certificación, auditoría ni garantía de conformidad. La etapa de cada punto
+      se presenta en la evaluación técnica.

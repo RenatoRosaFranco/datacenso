@@ -1,0 +1,8 @@
+<ul class="risk">
+  <% t(".rows").each do |row| %>
+    <li class="risk-<%= row[:level] %>">
+      <strong><%= row[:name] %></strong><span class="risk-level"><i aria-hidden="true"></i><%= t(".levels.#{row[:level]}") %></span>
+      <small><%= row[:evidence] %></small>
+    </li>
+  <% end %>
+</ul>

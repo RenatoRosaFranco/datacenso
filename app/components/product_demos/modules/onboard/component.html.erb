@@ -1,0 +1,13 @@
+<% copy = t(".") %>
+<div class="onboard">
+  <div class="onboard-head"><strong>Cabo Sul Transportes Ltda.</strong><span><%= copy[:customer] %></span></div>
+  <ol class="stepper">
+    <% copy[:steps].each_with_index do |step, index| %>
+      <li class="<%= index < 2 ? "is-done" : ("is-current" if index == 2) %>" <%= 'aria-current="step"'.html_safe if index == 2 %>><i aria-hidden="true"><%= icon("check", size: 12) if index < 2 %></i><%= step %></li>
+    <% end %>
+  </ol>
+  <ul class="onboard-files">
+    <li><%= icon "file-text" %> <%= copy[:received] %> <span class="text-ok"><%= t("states.completed") %></span></li>
+    <li><%= icon "file-text" %> <%= copy[:requested] %> <span class="text-warn"><%= copy[:waiting] %></span></li>
+  </ul>
+</div>

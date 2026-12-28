@@ -1,0 +1,4 @@
+<% content_for :title, "#{@solution[:title]} | Datacenso.ai" %>
+<% content_for :description, @solution[:lead].truncate(170, separator: " ") %>
+
+<%= render Pages::Solution::Component.new(key: @key, solution: @solution) %>

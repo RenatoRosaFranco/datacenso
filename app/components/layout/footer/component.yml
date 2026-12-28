@@ -1,0 +1,85 @@
+---
+br:
+  pt:
+    label: Rodapé
+    tagline: Infraestrutura de verificação empresarial com agentes de inteligência
+      artificial.
+    platform: Plataforma
+    overview: Visão geral
+    pricing: Preços
+    solutions: Soluções
+    developers: Desenvolvedores
+    documentation: Documentação
+    api_reference: API Reference
+    sdks: SDKs
+    sandbox: Sandbox
+    changelog: Changelog
+    status: Status
+    company: Empresa
+    about: Sobre nós
+    blog: Blog
+    careers: Carreiras
+    contact: Contato
+    legal: Legal
+    privacy: Política de privacidade
+    terms: Termos de uso
+    security: Segurança
+    data_protection: Proteção de dados
+    rights: Todos os direitos reservados.
+    disclaimer: As interfaces exibidas neste site são ilustrativas. Empresas, pessoas
+      e documentos são fictícios.
+  en:
+    label: Footer
+    tagline: Business verification infrastructure with artificial intelligence agents.
+    platform: Platform
+    overview: Overview
+    pricing: Pricing
+    solutions: Solutions
+    developers: Developers
+    documentation: Documentation
+    api_reference: API Reference
+    sdks: SDKs
+    sandbox: Sandbox
+    changelog: Changelog
+    status: Status
+    company: Company
+    about: About us
+    blog: Blog
+    careers: Careers
+    contact: Contact
+    legal: Legal
+    privacy: Privacy policy
+    terms: Terms of use
+    security: Security
+    data_protection: Data protection
+    rights: All rights reserved.
+    disclaimer: The interfaces shown on this site are illustrative. Companies, people
+      and documents are fictional.
+  es:
+    label: Pie de página
+    tagline: Infraestructura de verificación empresarial con agentes de inteligencia
+      artificial.
+    platform: Plataforma
+    overview: Visión general
+    pricing: Precios
+    solutions: Soluciones
+    developers: Desarrolladores
+    documentation: Documentación
+    api_reference: API Reference
+    sdks: SDKs
+    sandbox: Sandbox
+    changelog: Changelog
+    status: Status
+    company: Empresa
+    about: Sobre nosotros
+    blog: Blog
+    careers: Empleo
+    contact: Contacto
+    legal: Legal
+    privacy: Política de privacidad
+    terms: Términos de uso
+    security: Seguridad
+    data_protection: Protección de datos
+    rights: Todos los derechos reservados.
+    disclaimer: Las interfaces mostradas en este sitio son ilustrativas. Las empresas,
+      personas y documentos son ficticios.

@@ -1,0 +1,33 @@
+---
+description: Prefira def self.method_name para métodos de classe em Ruby
+globs: **/*.rb
+alwaysApply: true
+---
+
+# Métodos de classe em Ruby
+
+Declare métodos de classe com `def self.method_name`.
+
+Use esse formato em models, concerns, controllers, components e qualquer outro arquivo Ruby.
+
+```ruby
+# Evite
+class_methods do
+  def intents
+    %w[ demo specialist ].freeze
+  end
+end
+
+class << self
+  def intents
+    %w[ demo specialist ].freeze
+  end
+end
+
+# Prefira
+def self.intents
+  %w[ demo specialist ].freeze
+end
+```
+
+Em concerns, os métodos de classe ficam no próprio módulo com `def self.method_name`. Quem chama usa o módulo, por exemplo `DemoRequestOptions.intents`.

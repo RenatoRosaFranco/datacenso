@@ -1,0 +1,290 @@
+---
+en:
+  solutions:
+    fintechs:
+      slug: fintechs
+      name: Fintechs
+      menu: Onboarding and KYB for business clients
+      description: Automate onboarding and verification of business clients.
+      automates: Business account opening, KYB and beneficial ownership
+      title: Business onboarding for fintechs, from CNPJ to decision
+      lead: Business clients expect to open an account quickly. Your team needs to
+        know who they are, who controls them and who can sign. Datacenso.ai runs these
+        checks in a single flow.
+      products:
+      - onboard
+      - verify
+      - graph
+      - workflows
+      steps:
+      - title: Receive the request
+        text: The CNPJ (Brazilian company ID) arrives by API or intake form and starts
+          the workflow.
+      - title: Confirm the company
+        text: Agents check registration, status and business activity in the configured
+          sources.
+      - title: Identify who is in control
+        text: The ownership structure is traced to the ultimate beneficial owners.
+      - title: Apply the policy
+        text: Cases within policy move on. Discrepancies go to an analyst with the
+          evidence attached.
+      case:
+        context: Business account opening
+        company: Casa Ipê Comércio Ltda.
+        checks:
+        - name: Registration and activity
+          state: verified
+        - name: Beneficial owners identified
+          state: verified
+        - name: Watchlists
+          state: clear
+        outcome: Account can move to approval
+    banks:
+      slug: banks
+      name: Banks and financial institutions
+      menu: Registration, documents and compliance
+      description: Centralize registration, document and compliance checks.
+      automates: Business records, signing authority and watchlists
+      title: Centralized business verification for financial institutions
+      lead: Onboarding, legal and compliance teams often analyze the same company
+        in separate systems. Datacenso.ai brings the checks together and keeps the
+        origin of every piece of evidence.
+      products:
+      - verify
+      - documents
+      - compliance
+      - monitor
+      steps:
+      - title: Unify intake
+        text: Different teams and channels start the same verification, with shared
+          criteria.
+      - title: Interpret documents
+        text: Articles of association and powers of attorney are read and compared
+          with registry data.
+      - title: Run controls
+        text: Watchlists and compliance rules are checked under the current policy.
+      - title: Record the decision
+        text: Rules, evidence and human reviews stay attached to the result.
+      case:
+        context: Business record update
+        company: Serra Azul Engenharia Ltda.
+        checks:
+        - name: Articles interpreted
+          state: verified
+        - name: Signing authority
+          state: review
+        - name: Watchlists
+          state: clear
+        outcome: Legal receives the signing discrepancy
+    marketplaces:
+      slug: marketplaces
+      name: Marketplaces
+      menu: Seller and partner validation
+      description: Validate sellers and business partners at scale.
+      automates: Seller registration, business activity and representation
+      title: Seller validation for growing marketplaces
+      lead: Every new seller brings a company to verify. Datacenso.ai handles simple
+        cases automatically and points your team to the records that need attention.
+      products:
+      - onboard
+      - verify
+      - risk
+      - monitor
+      steps:
+      - title: Integrate registration
+        text: Verification starts inside the seller sign-up flow.
+      - title: Check the activity
+        text: Registration status and business activity are compared with the sales
+          category.
+      - title: Flag inconsistencies
+        text: Mismatched addresses, partners and documents are highlighted for analysis.
+      - title: Follow the base
+        text: Registration changes in active sellers generate alerts.
+      case:
+        context: New seller sign-up
+        company: Lume Eletro Varejo Ltda.
+        checks:
+        - name: Registration status
+          state: verified
+        - name: Activity matches the category
+          state: verified
+        - name: Operating address
+          state: review
+        outcome: Seller needs to confirm the address
+    fidcs:
+      slug: fidcs
+      name: FIDCs and securitization companies
+      menu: Due diligence on assignors and debtors
+      description: Simplify business due diligence processes.
+      automates: Due diligence on assignors, debtors and economic groups
+      title: Business due diligence for FIDCs and securitization companies
+      lead: Assessing assignors and debtors in Brazilian receivables funds means crossing
+        registration, ownership, certificates and lawsuits. Datacenso.ai organizes
+        this material into a structured file.
+      products:
+      - graph
+      - risk
+      - documents
+      - monitor
+      steps:
+      - title: Define the scope
+        text: Each type of participant in the deal receives its own set of checks.
+      - title: Map the economic group
+        text: Shareholdings and links between assignors, debtors and partners are
+          identified.
+      - title: Gather evidence
+        text: Certificates, documents and findings are organized by risk category.
+      - title: Keep the file current
+        text: Expirations and relevant changes are followed throughout the deal.
+      case:
+        context: Assignor analysis
+        company: Vale Norte Indústria S.A.
+        checks:
+        - name: Economic group mapped
+          state: verified
+        - name: Certificates and debts
+          state: verified
+        - name: Link between assignor and debtor
+          state: review
+        outcome: Link flagged before the assignment
+    suppliers:
+      slug: suppliers
+      name: Supplier management
+      menu: Approval and follow-up
+      description: Automate supplier approval and monitoring.
+      automates: Approval, certificates and contract follow-up
+      title: Supplier approval and continuous monitoring
+      lead: Certificates expire, partners change and records go stale. Datacenso.ai
+        verifies suppliers on entry and follows what changes during the contract.
+      products:
+      - verify
+      - documents
+      - compliance
+      - monitor
+      steps:
+      - title: Ask once
+        text: The supplier provides the CNPJ and sends only the documents your policy
+          requires.
+      - title: Validate good standing
+        text: Registration, certificates and watchlists are analyzed together.
+      - title: Approve by criteria
+        text: Requirements vary by supplier category and criticality.
+      - title: Follow expirations
+        text: Certificates close to expiry and registration changes are flagged.
+      case:
+        context: Supplier approval
+        company: Prisma Manutenção Ltda.
+        checks:
+        - name: Tax compliance
+          state: verified
+        - name: Labor certificate
+          state: verified
+        - name: Documents by category
+          state: verified
+        outcome: Supplier approved, with expirations followed
+    b2b:
+      slug: b2b-platforms
+      name: B2B platforms
+      menu: Verification inside your product
+      description: Bring business verification directly into your customers' experience.
+      automates: Embedded verification by API, webhooks and your own rules
+      title: Business verification embedded in your B2B platform
+      lead: Your customer does not have to leave your product to verify a company.
+        Datacenso.ai provides the infrastructure and you keep the experience.
+      products:
+      - data
+      - verify
+      - workflows
+      - monitor
+      steps:
+      - title: Call the API
+        text: Your application creates the verification and says which workflow to
+          run.
+      - title: Receive events
+        text: Processing is asynchronous and each state change can notify your system.
+      - title: Show the result
+        text: Structured responses feed your product's screens, rules and reports.
+      - title: Handle exceptions
+        text: Cases that need review arrive with the evidence and the reason.
+      case:
+        context: Verification inside your product
+        company: New record by API
+        checks:
+        - name: Request received
+          state: completed
+        - name: Workflow executed
+          state: completed
+        - name: Webhook sent
+          state: completed
+        outcome: Result shown in your own interface
+    payments:
+      slug: payments
+      name: Payments companies
+      menu: Merchant accreditation
+      description: Verify merchants at accreditation and throughout the relationship.
+      automates: Accreditation, business activity and beneficial ownership
+      title: Merchant accreditation and KYB for payments companies
+      lead: Accrediting a merchant means confirming the company, its activity and
+        who controls it. Datacenso.ai runs these steps and follows later changes.
+      products:
+      - onboard
+      - compliance
+      - risk
+      - monitor
+      steps:
+      - title: Start accreditation
+        text: Registering the merchant triggers the company verification.
+      - title: Check the activity
+        text: The declared business activity is compared with the official record.
+      - title: Verify who is in control
+        text: Partners and beneficial owners are screened against watchlists.
+      - title: Reassess on change
+        text: Registration changes can reopen the verification according to policy.
+      case:
+        context: Merchant accreditation
+        company: Café Aroeira Ltda.
+        checks:
+        - name: Business activity
+          state: verified
+        - name: Controlling parties
+          state: verified
+        - name: Watchlists
+          state: clear
+        outcome: Merchant ready for accreditation
+    insurers:
+      slug: insurers
+      name: Insurers
+      menu: Commercial underwriting and claims
+      description: Know the insured company at underwriting and throughout the policy
+        term.
+      automates: Policyholder identity, activity and controllers
+      title: Business verification for insurers
+      lead: 'Underwriting a commercial risk starts with knowing the company: what
+        it does, where it operates and who controls it. Datacenso.ai brings those
+        answers together with their source evidence.'
+      products:
+      - verify
+      - risk
+      - documents
+      - monitor
+      steps:
+      - title: Identify the policyholder
+        text: The company is confirmed in the configured sources as soon as the proposal
+          arrives.
+      - title: Check the activity
+        text: The declared activity is compared with registry and documents.
+      - title: Verify who is in control
+        text: Partners, beneficiaries and administrators are identified and screened.
+      - title: Follow the policy term
+        text: Relevant changes are flagged before renewal.
+      case:
+        context: Commercial policy acceptance
+        company: Monte Claro Alimentos Ltda.
+        checks:
+        - name: Policyholder identity
+          state: verified
+        - name: Activity and risk address
+          state: review
+        - name: Beneficiaries and controllers
+          state: verified
+        outcome: Underwriting reviews the declared activity

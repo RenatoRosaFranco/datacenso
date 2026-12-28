@@ -1,0 +1,8 @@
+<nav class="languages" aria-label="<%= t("common.language") %>">
+  <%= icon "globe" %>
+  <ul>
+    <% SiteHelper::LOCALE_NAMES.each do |locale, name| %>
+      <li><%= link_to name, alternate_path(locale), lang: locale, hreflang: locale, data: { turbo: false }, "aria-current": (locale == I18n.locale ? "true" : nil) %></li>
+    <% end %>
+  </ul>
+</nav>

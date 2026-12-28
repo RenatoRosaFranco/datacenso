@@ -1,0 +1,35 @@
+---
+br:
+  pt:
+    customer: Novo cliente empresarial
+    steps:
+    - Dados da empresa
+    - Sócios e controle
+    - Documentos
+    - Análise
+    - Aprovação
+    received: Contrato social recebido
+    requested: Procuração solicitada
+    waiting: Aguardando envio
+  en:
+    customer: New business client
+    steps:
+    - Company data
+    - Partners and control
+    - Documents
+    - Analysis
+    - Approval
+    received: Articles of association received
+    requested: Power of attorney requested
+    waiting: Awaiting upload
+  es:
+    customer: Nuevo cliente empresarial
+    steps:
+    - Datos de la empresa
+    - Socios y control
+    - Documentos
+    - Análisis
+    - Aprobación
+    received: Contrato social recibido
+    requested: Poder solicitado
+    waiting: En espera de envío

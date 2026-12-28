@@ -1,0 +1,63 @@
+<%# Risk of one company as a stepped curve. Each event sits where it moved the line. %>
+<%
+  copy = t(".")
+  events = copy[:items]
+  height = { low: 236, medium: 146, high: 56 }
+  points = events.each_with_index.map { |event, index| [ 110 + index * 192, height[event[:risk].to_sym] ] }
+  curve = +"M0 236H#{points[0][0]}"
+  points.each_cons(2) { |(x, y), (nx, ny)| curve << "C#{x + 96} #{y} #{nx - 96} #{ny} #{nx} #{ny}" }
+  curve << "H1216"
+  selected = events.size - 1
+%>
+<div class="signal" data-controller="feed" data-feed-index-value="<%= selected %>" data-feed-one-value="<%= t(".count.one") %>" data-feed-other-value="<%= t(".count.other") %>">
+  <div class="signal-head">
+    <p><strong>Aurora Meridional Logística</strong> <span><%= copy[:title] %></span></p>
+    <div class="signal-filters">
+      <div class="segmented" role="group" aria-label="<%= copy[:relevance] %>">
+        <button type="button" aria-pressed="true" data-level="" data-feed-target="level" data-action="feed#level"><%= copy[:all] %></button>
+        <% copy[:levels].each do |level, label| %><button type="button" aria-pressed="false" data-level="<%= level %>" data-feed-target="level" data-action="feed#level"><%= label %></button><% end %>
+      </div>
+      <label><span><%= copy[:status] %></span>
+        <select data-feed-target="status" data-action="feed#filter">
+          <option value=""><%= copy[:all_status] %></option>
+          <% copy[:statuses].each do |status, label| %><option value="<%= status %>"><%= label %></option><% end %>
+        </select></label>
+      <span class="signal-count" aria-live="polite" data-feed-target="count"><%= t(".count", count: events.size) %></span>
+    </div>
+  </div>
+
+  <div class="signal-plot">
+    <ul class="signal-levels" aria-label="<%= copy[:levels_label] %>"><% %i[ high medium low ].each do |level| %><li><%= copy[:risk][level] %></li><% end %></ul>
+    <svg viewBox="0 0 1216 292" preserveAspectRatio="none" aria-hidden="true" data-feed-target="line">
+      <defs><linearGradient id="signal-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#315ce8" stop-opacity=".2"/><stop offset="1" stop-color="#315ce8" stop-opacity="0"/></linearGradient></defs>
+      <path class="signal-grid" d="M0 56H1216M0 146H1216M0 236H1216"/>
+      <path fill="url(#signal-fill)" d="<%= curve %>V292H0Z"/>
+      <path class="signal-line" d="<%= curve %>"/>
+    </svg>
+    <% events.each_with_index do |event, index| %>
+      <button type="button" class="signal-event level-<%= event[:level] %> <%= "is-low" if event[:risk] == "low" %>" style="left: <%= (points[index][0] / 12.16).round(2) %>%; top: <%= (points[index][1] / 2.92).round(2) %>%" aria-pressed="<%= index == selected %>"
+        data-feed-target="event" data-level="<%= event[:level] %>" data-status="<%= event[:status] %>" data-index="<%= index %>" data-action="feed#select">
+        <span class="signal-label"><small><%= event[:date] %></small> <%= event[:text] %></span>
+      </button>
+    <% end %>
+    <div class="feed-empty" data-feed-target="empty" hidden><p><%= copy[:empty] %></p><button type="button" class="button button-secondary button-small" data-action="feed#clear"><%= copy[:clear] %></button></div>
+  </div>
+
+  <div class="signal-detail" aria-live="polite">
+    <% events.each_with_index do |event, index| %>
+      <div data-feed-target="detail" <%= "hidden" unless index == selected %>>
+        <div class="signal-event-title">
+          <p><%= event[:date] %>, <%= event[:type] %></p>
+          <h3><%= event[:text] %></h3>
+          <p><span class="level level-<%= event[:level] %>"><%= copy[:relevance] %>: <%= copy[:levels][event[:level].to_sym].downcase %></span></p>
+        </div>
+        <div class="signal-change"><p><%= copy[:change] %></p><p><s><%= event[:before] %></s><%= icon "arrow-right", size: 18 %><strong><%= event[:after] %></strong></p></div>
+        <div class="signal-response"><p><%= copy[:response] %></p><p><strong><%= event[:action] %></strong></p><p><%= copy[:status] %>: <%= copy[:statuses][event[:status].to_sym].downcase %></p></div>
+      </div>
+    <% end %>
+  </div>
+  <div class="signal-foot">
+    <p class="note"><%= t("common.illustrative") %>.</p>
+    <div><button type="button" class="step-button" data-action="feed#previous" aria-label="<%= copy[:previous] %>"><%= icon "arrow-left", size: 18 %></button><button type="button" class="step-button" data-action="feed#next" aria-label="<%= copy[:next] %>"><%= icon "arrow-right", size: 18 %></button></div>
+  </div>
+</div>

@@ -1,0 +1,34 @@
+<section class="section industries" id="solucoes" aria-labelledby="solucoes-title">
+  <div class="container">
+    <h2 id="solucoes-title"><%= headline t(".title") %></h2>
+    <div class="industry-explorer" data-controller="tabs">
+      <div class="industry-tabs" role="tablist" aria-orientation="vertical" aria-label="<%= t(".tabs") %>">
+        <% solutions.each_with_index do |(key, solution), index| %>
+          <button type="button" role="tab" id="tab-<%= key %>" aria-controls="painel-<%= key %>" aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>"
+            data-tabs-target="tab" data-action="tabs#select keydown->tabs#navigate"><%= solution[:name] %></button>
+        <% end %>
+      </div>
+      <div class="industry-stage">
+        <%= record_field(columns: 14, rows: 14, seed: 5) %>
+        <% solutions.each_with_index do |(key, solution), index| %>
+          <% example = solution[:case] %>
+          <% final = example[:checks].any? { |check| check[:state] == "review" } ? "review" : "completed" %>
+          <div role="tabpanel" id="painel-<%= key %>" aria-labelledby="tab-<%= key %>" data-tabs-target="panel" <%= "hidden" unless index.zero? %>>
+            <h3><%= solution[:description] %></h3>
+            <div class="case" data-controller="run" data-run-pending-value="<%= t("states.pending") %>" data-run-running-value="<%= t("states.running") %>">
+              <p class="case-subject"><span><%= example[:context] %></span><strong><%= example[:company] %></strong></p>
+              <ol>
+                <% example[:checks].each_with_index do |check, position| %>
+                  <%= tag.li(**run_item(check[:state], 200 + position * 500, 900 + position * 500)) do %><%= state_mark %><span><%= check[:name] %></span><span class="state-label" data-run-label><%= t("states.#{check[:state]}") %></span><% end %>
+                <% end %>
+              </ol>
+              <%= tag.p(class: "case-outcome", **run_item(final, 2100)) do %><span><%= t(".outcome") %></span><strong><%= example[:outcome] %></strong><% end %>
+            </div>
+            <%= link_to solution_path(key), class: "text-link" do %><%= t(".link") %><span class="sr-only">: <%= solution[:name] %></span> <%= icon "arrow-right" %><% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <p class="note"><%= t("common.illustrative") %>.</p>
+  </div>
+</section>

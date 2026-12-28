@@ -1,0 +1,53 @@
+<%# Execution trace: one lane per agent, operations placed where they happen in time, then the shared gates. %>
+<%
+  copy = t(".")
+  # start and end of each operation in ms; the lane track covers 3600 ms
+  timings = [
+    [ [ 300, 1100 ], [ 1150, 1800 ], [ 1850, 2500 ] ], [ [ 500, 1700 ], [ 1750, 3000 ] ], [ [ 300, 1200 ], [ 1250, 2300 ], [ 2350, 3600 ] ],
+    [ [ 700, 1900 ], [ 1950, 3300 ] ], [ [ 1100, 2100 ], [ 2150, 3500 ] ], [ [ 400, 1500 ], [ 1550, 2700 ] ]
+  ]
+  gates = [ [ "file-search", "completed", 3700, 4300 ], [ "scale", "completed", 4350, 4750 ], [ "user-round-check", "review", 4800, 4950 ] ]
+%>
+<figure class="runtime" aria-label="<%= copy[:diagram_label] %>" data-controller="run" data-run-pending-value="<%= t("states.pending") %>" data-run-running-value="<%= t("states.running") %>">
+  <div class="runtime-frame">
+    <%= tag.div(class: "runtime-core", **run_item("completed", 0, 3600)) do %>
+      <%= render Ui::Mark::Component.new %>
+      <strong><%= copy[:orchestrator] %></strong>
+      <span><%= copy[:orchestrator_detail] %></span>
+      <small><%= copy[:parallel] %></small>
+    <% end %>
+    <svg class="runtime-fan" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+      <% fan_paths(6).each_with_index do |path, index| %><%= tag.path(d: path, class: "flow", **run_item("completed", 0, timings[index][0][0] + 700)) %><% end %>
+    </svg>
+    <ul class="runtime-lanes">
+      <% copy[:list].each_with_index do |agent, index| %>
+        <% state = index == 4 ? "review" : "completed" %>
+        <%= tag.li(**run_item(state, timings[index].first[0], timings[index].last[1])) do %>
+          <span class="lane-name"><%= state_mark %> <%= agent[:name] %></span>
+          <span class="lane-track">
+            <% agent[:operations].each_with_index do |operation, position| %>
+              <% start, finish = timings[index][position] %>
+              <%= tag.span(class: "operation", style: "--from: #{(start / 36.0).round(1)}%; --size: #{((finish - start) / 36.0).round(1)}%; --ms: #{finish - start}ms",
+                    **run_item(state == "review" && position == 1 ? "review" : "completed", start, finish)) do %><span><%= operation %></span><% end %>
+            <% end %>
+          </span>
+        <% end %>
+      <% end %>
+      <li class="lane-playhead" data-run-target="playhead" data-start="0" data-end="3600" aria-hidden="true" role="presentation"></li>
+    </ul>
+    <svg class="runtime-fan" viewBox="0 0 100 120" preserveAspectRatio="none" aria-hidden="true">
+      <% fan_paths(6, reverse: true).each_with_index do |path, index| %><%= tag.path(d: path, class: "flow", **run_item("completed", timings[index].last[1], timings[index].last[1] + 500)) %><% end %>
+    </svg>
+    <ol class="runtime-gates">
+      <% copy[:gates].each_with_index do |gate, index| %>
+        <% name, state, start, finish = gates[index] %>
+        <%= tag.li(**run_item(state, start, finish)) do %>
+          <%= icon name, size: 22 %><strong><%= gate[:name] %></strong><span><%= gate[:text] %></span>
+          <span class="gate-state state-label" data-run-label><%= t("states.#{state}") %></span>
+        <% end %>
+      <% end %>
+    </ol>
+  </div>
+  <figcaption><span><%= t("common.illustrative") %></span>
+    <button type="button" class="replay" data-run-target="replay" data-action="run#replay" hidden><%= icon "rotate-cw", size: 14 %> <%= t(".replay") %></button></figcaption>
+</figure>

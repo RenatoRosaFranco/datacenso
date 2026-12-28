@@ -1,0 +1,92 @@
+---
+en:
+  seo:
+    og_locale: en_US
+    home:
+      title: Datacenso.ai | Business Verification, KYB and AI Compliance for Brazil
+      description: Automate business verification, onboarding, document intelligence
+        and compliance with AI agents and data from trusted sources.
+    demo:
+      title: Book a demo | Datacenso.ai
+      description: Talk to the Datacenso.ai team about KYB, business onboarding and
+        compliance automation for your operation.
+  common:
+    skip: Skip to content
+    soon: Coming soon
+    language: Language
+    illustrative: Illustrative demo with fictional data
+    home_label: Datacenso.ai, home page
+  cta:
+    demo: Book a demo
+    explore: Explore the platform
+    specialist: Talk to a specialist
+    team: Talk to our team
+    docs: Explore the documentation
+  demo_form:
+    title: See Datacenso.ai applied to your process
+    lead: Tell us how your company verifies clients, partners or suppliers today.
+      The conversation starts from your current flow.
+    points_title: What we cover
+    points:
+    - The current path of a verification, from request to decision
+    - The sources, documents and policies your process requires
+    - How to integrate by API or operate with configurable workflows
+    - Security, evidence, human review and the current stage of each feature
+    placeholders:
+      name: Alex Morgan
+      company: Horizon Group
+      email: alex@company.com
+      message: 'Example: I need to verify tax IDs for new suppliers.'
+    name: Full name
+    email: Work email
+    company: Company
+    segment: Industry
+    segment_prompt: Select
+    message: What do you need to verify?
+    optional: optional
+    intent: How can we help?
+    intents:
+      demo: I want to see a demo
+      specialist: I want to talk to a specialist
+    submit: Send request
+    submitting: Sending...
+    privacy: We will use this data only to respond to your request.
+    errors_title: Check the highlighted fields
+    rate_limited: Too many attempts in a short time. Wait a minute and try again.
+    success:
+      title: Request received
+      body: Thank you for getting in touch. Our team will reply to the email you provided.
+      back: Back to the home page
+    segments:
+      fintechs: Fintech
+      banks: Bank or financial institution
+      marketplaces: Marketplace
+      fidcs: FIDC or securitization company
+      b2b: B2B platform
+      suppliers: Supplier management
+      payments: Payments company
+      insurers: Insurer
+      other: Other
+  activerecord:
+    errors:
+      models:
+        demo_request:
+          attributes:
+            name:
+              blank: Enter your name.
+              too_long: Use up to %{count} characters.
+            company:
+              blank: Enter the company name.
+              too_long: Use up to %{count} characters.
+            email:
+              blank: Enter your email.
+              invalid: Enter a valid email, such as name@company.com.
+              too_long: Use up to %{count} characters.
+            segment:
+              inclusion: Select an industry.
+            intent:
+              inclusion: Select an option.
+            message:
+              too_long: Use up to %{count} characters.
+  errors:
+    format: "%{message}"

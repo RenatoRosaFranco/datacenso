@@ -1,0 +1,106 @@
+---
+en:
+  products:
+    verify:
+      name: Datacenso Verify
+      menu: Existence, registration and legitimacy
+      description: Verify the identity, existence, registration status and legitimacy
+        of companies.
+      slug: verify
+      receives: CNPJ (company ID)
+      delivers: Confirmed identity and status, with evidence
+      benefits:
+      - Confirm existence and registration status before moving on
+      - Compare the declared activity with the registry
+      - Get the reason whenever something needs review
+    onboard:
+      name: Datacenso Onboard
+      menu: Intake and validation of new clients
+      description: Automate the intake and validation of new business clients.
+      slug: onboard
+      receives: Client request
+      delivers: A validated record, ready for a decision
+      benefits:
+      - Ask only for the documents your policy requires
+      - Show clients which step they are in
+      - Cut the emails needed to complete a record
+    data:
+      name: Datacenso Data
+      menu: Normalized business data
+      description: Access normalized business information through one unified infrastructure.
+      slug: data
+      receives: Records from different sources
+      delivers: One normalized business profile
+      benefits:
+      - Work with a single format for every source
+      - Know where each field came from and when
+      - Query the same profile on screen or by API
+    documents:
+      name: Datacenso Documents
+      menu: Document extraction and validation
+      description: Extract, interpret and validate information from business documents
+        using artificial intelligence.
+      slug: documents
+      receives: Articles, powers of attorney and certificates
+      delivers: Structured fields linked to the original excerpt
+      benefits:
+      - Extract partners, capital and signing authority
+      - Go back to the source excerpt in one click
+      - Find mismatches between document and registry
+    risk:
+      name: Datacenso Risk
+      menu: Inconsistencies and risk signals
+      description: Identify inconsistencies, risk signals and information that matters
+        to business analysis.
+      slug: risk
+      receives: Data, documents and links
+      delivers: Risk signals explained by category
+      benefits:
+      - See what raised the risk, not only a score
+      - Separate noise from signals that need analysis
+      - Apply your own criteria to each operation
+    compliance:
+      name: Datacenso Compliance
+      menu: Due diligence and watchlists
+      description: Run compliance checks, due diligence and watchlist screening.
+      slug: compliance
+      receives: Company, partners and administrators
+      delivers: Screening recorded person by person
+      benefits:
+      - Check watchlists in a single process
+      - Handle possible matches with context
+      - Keep a record of every lookup
+    monitor:
+      name: Datacenso Monitor
+      menu: Alerts on company changes
+      description: Follow company changes and get notified about relevant events.
+      slug: monitor
+      receives: Companies in your portfolio
+      delivers: Alerts showing before and after
+      benefits:
+      - Know when partners, address or status change
+      - Follow certificates before they expire
+      - Reopen verifications when policy requires it
+    graph:
+      name: Datacenso Graph
+      menu: Ownership structures and links
+      description: Visualize ownership structures, shareholdings and business relationships.
+      slug: graph
+      receives: Partner registries and filings
+      delivers: A map of control and beneficial owners
+      benefits:
+      - Trace direct and indirect shareholdings
+      - Identify who controls the company
+      - Find links between clients, partners and suppliers
+    workflows:
+      name: Datacenso Workflows
+      menu: Processes that follow your policy
+      description: Configure custom verification processes according to your organization's
+        policies.
+      slug: workflows
+      receives: Your organization's policy
+      delivers: An executable, auditable process
+      benefits:
+      - Combine checks without depending on code
+      - Define when a person must review
+      - Keep versions of the rules applied

@@ -1,0 +1,26 @@
+---
+br:
+  pt:
+    items:
+      identity: Identidade empresarial
+      structure: Estrutura societária
+      tax: Regularidade fiscal
+      sanctions: Listas restritivas
+      documents: Documentação empresarial
+      representation: Representação legal
+  en:
+    items:
+      identity: Business identity
+      structure: Corporate structure
+      tax: Tax compliance
+      sanctions: Watchlists
+      documents: Business documents
+      representation: Legal representation
+  es:
+    items:
+      identity: Identidad empresarial
+      structure: Estructura societaria
+      tax: Regularidad fiscal
+      sanctions: Listas restrictivas
+      documents: Documentación empresarial
+      representation: Representación legal

@@ -1,0 +1,20 @@
+---
+br:
+  pt:
+    receives: Recebe
+    delivers: Entrega
+    benefits_title: O que muda na sua operação
+    solutions_title: Onde é usado
+    others: Outros produtos
+  en:
+    receives: Receives
+    delivers: Delivers
+    benefits_title: What changes in your operation
+    solutions_title: Where it is used
+    others: Other products
+  es:
+    receives: Recibe
+    delivers: Entrega
+    benefits_title: Qué cambia en su operación
+    solutions_title: Dónde se usa
+    others: Otros productos

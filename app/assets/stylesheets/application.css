@@ -1,0 +1,5 @@
+/*
+ * Layer order for the whole site. Propshaft serves every file in this folder;
+ * layers make the result independent of load order.
+ */
+@layer tokens, base, ui, layout, sections, demos;

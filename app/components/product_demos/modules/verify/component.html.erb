@@ -1,0 +1,7 @@
+<ul class="checks" data-controller="run" data-run-pending-value="<%= t("states.pending") %>" data-run-running-value="<%= t("states.running") %>">
+  <% [ [ :identity, "verified" ], [ :structure, "verified" ], [ :tax, "verified" ], [ :sanctions, "clear" ], [ :representation, "review" ] ].each_with_index do |(key, state), index| %>
+    <%= tag.li(**run_item(state, 300 + index * 500, 1000 + index * 500), class: "check") do %>
+      <%= state_mark %><span class="check-name"><%= t(".items.#{key}") %></span><span class="state-label" data-run-label><%= t("states.#{state}") %></span>
+    <% end %>
+  <% end %>
+</ul>

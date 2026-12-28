@@ -1,0 +1,32 @@
+---
+br:
+  pt:
+    languages: Linguagem do exemplo
+    responses: Etapas da resposta
+    stages:
+      accepted: 1. Aceita
+      webhook: 2. Webhook
+      result: 3. Resultado
+    copy: Copiar
+    copied: Copiado
+    copy_failed: Não foi possível copiar
+  en:
+    languages: Example language
+    responses: Response stages
+    stages:
+      accepted: 1. Accepted
+      webhook: 2. Webhook
+      result: 3. Result
+    copy: Copy
+    copied: Copied
+    copy_failed: Could not copy
+  es:
+    languages: Lenguaje del ejemplo
+    responses: Etapas de la respuesta
+    stages:
+      accepted: 1. Aceptada
+      webhook: 2. Webhook
+      result: 3. Resultado
+    copy: Copiar
+    copied: Copiado
+    copy_failed: No se pudo copiar

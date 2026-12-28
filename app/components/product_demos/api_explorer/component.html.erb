@@ -1,0 +1,157 @@
+<%
+  examples = { "cURL" => <<~'CURL', "Ruby" => <<~'RUBY', "Python" => <<~'PYTHON', "JavaScript" => <<~'JAVASCRIPT', "Java" => <<~'JAVA', "PHP" => <<~'PHP' }
+    curl -X POST https://api.datacenso.ai/v1/verifications \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "business": {
+          "country": "BR",
+          "tax_id": "<CNPJ>"
+        },
+        "workflow": "business_onboarding",
+        "monitoring": true
+      }'
+  CURL
+    require "net/http"
+    require "json"
+
+    response = Net::HTTP.post(
+      URI("https://api.datacenso.ai/v1/verifications"),
+      {
+        business: { country: "BR", tax_id: "<CNPJ>" },
+        workflow: "business_onboarding",
+        monitoring: true
+      }.to_json,
+      "Authorization" => "Bearer YOUR_API_KEY",
+      "Content-Type" => "application/json"
+    )
+
+    puts JSON.parse(response.body)["result"]
+  RUBY
+    import requests
+
+    response = requests.post(
+        "https://api.datacenso.ai/v1/verifications",
+        headers={"Authorization": "Bearer YOUR_API_KEY"},
+        json={
+            "business": {"country": "BR", "tax_id": "<CNPJ>"},
+            "workflow": "business_onboarding",
+            "monitoring": True,
+        },
+    )
+
+    print(response.json()["result"])
+  PYTHON
+    const response = await fetch("https://api.datacenso.ai/v1/verifications", {
+      method: "POST",
+      headers: {
+        Authorization: "Bearer YOUR_API_KEY",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        business: { country: "BR", tax_id: "<CNPJ>" },
+        workflow: "business_onboarding",
+        monitoring: true,
+      }),
+    });
+
+    const verification = await response.json();
+  JAVASCRIPT
+    var client = HttpClient.newHttpClient();
+    var request = HttpRequest.newBuilder()
+        .uri(URI.create("https://api.datacenso.ai/v1/verifications"))
+        .header("Authorization", "Bearer YOUR_API_KEY")
+        .header("Content-Type", "application/json")
+        .POST(HttpRequest.BodyPublishers.ofString("""
+            {
+              "business": { "country": "BR", "tax_id": "<CNPJ>" },
+              "workflow": "business_onboarding",
+              "monitoring": true
+            }
+            """))
+        .build();
+
+    var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+  JAVA
+    $payload = json_encode([
+        "business" => ["country" => "BR", "tax_id" => "<CNPJ>"],
+        "workflow" => "business_onboarding",
+        "monitoring" => true,
+    ]);
+
+    $ch = curl_init("https://api.datacenso.ai/v1/verifications");
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer YOUR_API_KEY",
+            "Content-Type: application/json",
+        ],
+        CURLOPT_POSTFIELDS => $payload,
+    ]);
+
+    $response = json_decode(curl_exec($ch), true);
+  PHP
+  accepted = <<~JSON
+    {
+      "id": "vrf_82k19",
+      "status": "processing",
+      "workflow": "business_onboarding",
+      "monitoring": true
+    }
+  JSON
+  webhook = <<~JSON
+    {
+      "type": "verification.review_required",
+      "data": {
+        "id": "vrf_82k19",
+        "check": "document_consistency",
+        "evidence": "/v1/verifications/vrf_82k19/evidence"
+      }
+    }
+  JSON
+  result = <<~JSON
+    {
+      "id": "vrf_82k19",
+      "status": "completed",
+      "result": "review_required",
+      "checks": {
+        "business_identity": "verified",
+        "corporate_structure": "verified",
+        "tax_compliance": "verified",
+        "sanctions": "no_matches",
+        "document_consistency": "review_required"
+      }
+    }
+  JSON
+  stages = { accepted: [ "202 Accepted", accepted ], webhook: [ "POST /webhooks/datacenso", webhook ], result: [ "200 OK", result ] }
+%>
+<div class="editor">
+  <div class="editor-pane" data-controller="tabs copy" data-copy-done-value="<%= t(".copied") %>" data-copy-failed-value="<%= t(".copy_failed") %>">
+    <div class="editor-bar">
+      <div role="tablist" aria-label="<%= t(".languages") %>">
+        <% examples.each_key.with_index do |language, index| %>
+          <button type="button" role="tab" id="tab-<%= language.downcase %>" aria-controls="code-<%= language.downcase %>" aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>"
+            data-tabs-target="tab" data-action="tabs#select keydown->tabs#navigate"><%= language %></button>
+        <% end %>
+      </div>
+      <button type="button" class="copy" data-action="copy#copy"><%= icon "copy" %> <span data-copy-target="label" aria-live="polite"><%= t(".copy") %></span></button>
+    </div>
+    <% examples.each_with_index do |(language, source), index| %>
+      <div class="editor-code" role="tabpanel" id="code-<%= language.downcase %>" aria-labelledby="tab-<%= language.downcase %>" tabindex="0" data-tabs-target="panel" <%= "hidden" unless index.zero? %>><pre><code data-copy-target="source"><%= highlight_code(source) %></code></pre></div>
+    <% end %>
+  </div>
+  <div class="editor-pane editor-response" data-controller="tabs">
+    <div class="editor-bar">
+      <div role="tablist" aria-label="<%= t(".responses") %>">
+        <% stages.each_key.with_index do |stage, index| %>
+          <button type="button" role="tab" id="tab-<%= stage %>" aria-controls="etapa-<%= stage %>" aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>"
+            data-tabs-target="tab" data-action="tabs#select keydown->tabs#navigate"><%= t(".stages.#{stage}") %></button>
+        <% end %>
+      </div>
+    </div>
+    <% stages.each_with_index do |(stage, (status, body)), index| %>
+      <div class="editor-code" role="tabpanel" id="etapa-<%= stage %>" aria-labelledby="tab-<%= stage %>" tabindex="0" data-tabs-target="panel" <%= "hidden" unless index.zero? %>><p><code><%= status %></code></p><pre><code><%= highlight_code(body) %></code></pre></div>
+    <% end %>
+  </div>
+</div>

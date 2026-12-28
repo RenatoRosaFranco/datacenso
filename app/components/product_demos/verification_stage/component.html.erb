@@ -1,0 +1,87 @@
+<%#
+  Layered view of one verification. On wide screens the pieces sit on a 1216 x 540 plane that scales as a whole
+  (see .stage in hero.css), so the connectors below share the same coordinates. On small screens they stack.
+%>
+<%
+  copy = t(".")
+  checks = [
+    [ :identity, "verified", 4, 300, 1100 ], [ :structure, "verified", 5, 700, 1900 ], [ :tax, "verified", 3, 1100, 2400 ],
+    [ :sanctions, "clear", 4, 1500, 2900 ], [ :documents, "verified", 6, 1900, 3500 ], [ :representation, "review", 2, 2500, 4100 ]
+  ]
+  connectors = [
+    [ "M250 170C330 170 330 235 400 235", 200, 1500 ], [ "M210 440C320 440 310 290 400 290", 0, 1200 ],
+    [ "M700 225C745 225 735 170 790 170", 900, 3500 ], [ "M550 336V392", 700, 1900 ],
+    [ "M925 316V446", 3500, 4300 ], [ "M1100 374V446", 4100, 4500 ]
+  ]
+%>
+<figure class="stage-wrap" aria-label="<%= t("common.illustrative") %>" data-controller="run" data-run-pending-value="<%= t("states.pending") %>" data-run-running-value="<%= t("states.running") %>">
+  <div class="stage">
+    <svg class="stage-links" viewBox="0 0 1216 540" aria-hidden="true">
+      <% connectors.each do |path, start, finish| %><%= tag.path(d: path, class: "flow", **run_item("completed", start, finish)) %><% end %>
+    </svg>
+
+    <div class="stage-document">
+      <div class="paper paper-back" aria-hidden="true"></div>
+      <div class="paper">
+        <p class="paper-title"><%= copy[:document] %></p>
+        <div class="paper-lines" aria-hidden="true">
+          <i></i><i style="--w: 86%"></i><mark lang="pt-BR">R$ 1.200.000,00</mark><i style="--w: 94%"></i><i style="--w: 62%"></i>
+          <mark lang="pt-BR">Renata Coutinho</mark><i></i><i style="--w: 78%"></i><mark class="is-flagged" lang="pt-BR">dois administradores</mark><i style="--w: 46%"></i>
+        </div>
+        <%= tag.span("", class: "paper-scan", "aria-hidden": true, **run_item("completed", 300, 3300)) %>
+      </div>
+      <p class="stage-caption"><%= icon "file-text", size: 14 %> <%= copy[:reading] %></p>
+    </div>
+
+    <div class="stage-sources">
+      <p><%= copy[:sources] %></p>
+      <ul>
+        <% [ [ "Receita Federal", 700 ], [ "Junta Comercial", 1300 ], [ "PGFN", 2000 ] ].each do |name, finish| %>
+          <%= tag.li(**run_item("completed", 0, finish)) do %><%= state_mark %> <%= name %><% end %>
+        <% end %>
+      </ul>
+    </div>
+
+    <%= tag.p(class: "stage-evidence stage-evidence-1", **run_item("completed", 1500)) do %><%= icon "check", size: 14 %> <%= copy[:evidence][0] %><% end %>
+    <%= tag.p(class: "stage-evidence stage-evidence-2", **run_item("completed", 1900)) do %><%= icon "check", size: 14 %> <%= copy[:evidence][1] %><% end %>
+
+    <div class="stage-entity">
+      <span class="stage-entity-id"><code>vrf_82k19</code> <span class="live-dot" aria-hidden="true"></span></span>
+      <strong>Aurora Meridional Logística</strong>
+      <code>41.207.583/0001-00</code>
+      <div class="progress-track" aria-hidden="true"><% checks.each do |(_, state, _, start, finish)| %><%= tag.i(**run_item(state, start, finish)) %><% end %></div>
+      <p><span><%= copy[:entity_status] %></span><span><b data-run-target="done"><%= checks.size %></b> <%= t(".progress_of", total: checks.size) %></span></p>
+    </div>
+
+    <ul class="stage-checks">
+      <% checks.each do |(key, state, evidence, start, finish)| %>
+        <%= tag.li(**run_item(state, start, finish, evidence: evidence)) do %>
+          <%= state_mark %> <span><%= t(".items.#{key}") %></span> <span class="state-label" data-run-label><%= t("states.#{state}") %></span>
+        <% end %>
+      <% end %>
+    </ul>
+
+    <div class="stage-ownership">
+      <p><%= copy[:ownership] %></p>
+      <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+        <%= tag.path(d: "M150 0C150 30 75 30 75 60", class: "flow", **run_item("completed", 900, 1700)) %><%= tag.path(d: "M150 0C150 30 225 30 225 60", class: "flow", **run_item("completed", 1100, 1900)) %>
+      </svg>
+      <ul>
+        <li><b>70%</b><span>Meridional Part.</span><small><%= copy[:controller] %></small></li>
+        <li><b>30%</b><span>Helena Prado</span><small><%= copy[:partner] %></small></li>
+      </ul>
+    </div>
+
+    <%= tag.div(class: "stage-alert", **run_item("review", 4100)) do %>
+      <%= icon "circle-alert", size: 18 %><p><strong><%= copy[:alert] %></strong> <%= copy[:alert_text] %></p>
+    <% end %>
+
+    <%= tag.div(class: "stage-result", **run_item("review", 4500)) do %>
+      <p><span><%= copy[:result] %></span><strong><%= t("states.review") %></strong></p>
+      <p><%= copy[:result_detail] %></p>
+      <p class="stage-count"><b data-run-target="evidence"><%= checks.sum { |check| check[2] } %></b> <%= t(".evidence_found") %></p>
+    <% end %>
+  </div>
+  <figcaption><span><%= t("common.illustrative") %></span>
+    <button type="button" class="replay" data-run-target="replay" data-action="run#replay" hidden><%= icon "rotate-cw", size: 14 %> <%= t(".replay") %></button></figcaption>
+</figure>

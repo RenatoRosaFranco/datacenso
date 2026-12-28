@@ -1,0 +1,47 @@
+---
+br:
+  pt:
+    fields:
+    - - Razão social
+      - Aurora Meridional Logística Ltda.
+    - - Natureza jurídica
+      - 206-2 Sociedade Empresária Limitada
+    - - Atividade principal
+      - Transporte rodoviário de carga
+    - - Abertura
+      - 14/03/2017
+    - - Município
+      - Campinas, SP
+    normalized: Consolidado de 3 fontes
+    raw_title: Como as fontes informam
+    normalized_title: Como você recebe
+  en:
+    fields:
+    - - Legal name
+      - Aurora Meridional Logística Ltda.
+    - - Legal nature
+      - 206-2 Limited liability company
+    - - Main activity
+      - Road freight transport
+    - - Founded
+      - March 14, 2017
+    - - City
+      - Campinas, SP
+    normalized: Consolidated from 3 sources
+    raw_title: How sources report it
+    normalized_title: How you receive it
+  es:
+    fields:
+    - - Razón social
+      - Aurora Meridional Logística Ltda.
+    - - Naturaleza jurídica
+      - 206-2 Sociedad de responsabilidad limitada
+    - - Actividad principal
+      - Transporte de carga por carretera
+    - - Apertura
+      - 14/03/2017
+    - - Municipio
+      - Campinas, SP
+    normalized: Consolidado de 3 fuentes
+    raw_title: Cómo informan las fuentes
+    normalized_title: Cómo lo recibe usted

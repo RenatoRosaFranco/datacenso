@@ -1,0 +1,10 @@
+<% copy = t(".") %>
+<div class="mini-document">
+  <p class="document-title"><%= copy[:doc] %></p>
+  <p lang="pt-BR">O capital social é de <mark>R$ 1.200.000,00</mark>, dividido em quotas, e a administração cabe a <mark>Renata Coutinho</mark>, por prazo indeterminado.</p>
+  <dl>
+    <div><dt><%= copy[:capital] %></dt><dd>R$ 1.200.000,00</dd></div>
+    <div><dt><%= copy[:admin] %></dt><dd>Renata Coutinho</dd></div>
+    <div><dt><%= copy[:term] %></dt><dd><%= copy[:indefinite] %></dd></div>
+  </dl>
+</div>

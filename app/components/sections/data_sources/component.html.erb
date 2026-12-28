@@ -1,0 +1,32 @@
+<%# Sources on two arcs converging on the profile. Change `status` in the locale files when an integration goes live. %>
+<%
+  copy = t(".")
+  # x, y in a 1216 x 470 plane, left to right
+  places = [ [ 96, 330 ], [ 150, 170 ], [ 312, 72 ], [ 498, 26 ], [ 718, 26 ], [ 904, 72 ], [ 1066, 170 ], [ 1120, 330 ] ]
+%>
+<section class="section sources" id="fontes" aria-labelledby="fontes-title">
+  <div class="container" data-controller="run">
+    <div class="sources-map">
+      <svg viewBox="0 0 1216 470" aria-hidden="true">
+        <path class="sources-arc" d="M258 470A350 330 0 0 1 958 470M418 470A190 180 0 0 1 798 470"/>
+        <% places.each_with_index do |(x, y), index| %>
+          <%= tag.path(d: "M#{x} #{y + 58}C#{x} #{(y + 440) / 2} #{608 + (x - 608) / 6} #{(y + 340) / 2} #{608 + (x - 608) / 14} 408", class: "flow", **run_item("completed", 200 + index * 160, 1500 + index * 160)) %>
+        <% end %>
+      </svg>
+      <ul>
+        <% copy[:items].each_with_index do |source, index| %>
+          <li style="--x: <%= places[index][0] %>; --y: <%= places[index][1] %>">
+            <strong><%= source[:name] %></strong><span><%= source[:scope] %></span>
+            <small class="is-<%= source[:status] %>"><%= copy[:statuses][source[:status].to_sym] %></small>
+          </li>
+        <% end %>
+      </ul>
+      <div class="sources-core"><%= render Ui::Mark::Component.new %> <%= copy[:core] %></div>
+    </div>
+    <div class="sources-copy">
+      <h2 id="fontes-title"><%= headline copy[:title] %></h2>
+      <p><%= copy[:lead] %></p>
+      <p class="note"><%= copy[:note] %></p>
+    </div>
+  </div>
+</section>

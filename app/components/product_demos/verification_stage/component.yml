@@ -1,0 +1,77 @@
+---
+br:
+  pt:
+    replay: Executar novamente
+    progress_of: de %{total} verificações
+    evidence_found: evidências encontradas
+    items:
+      identity: Identidade empresarial
+      structure: Estrutura societária
+      tax: Regularidade fiscal
+      sanctions: Listas restritivas
+      documents: Documentação empresarial
+      representation: Representação legal
+    document: Contrato social
+    reading: Lendo 4 páginas
+    entity_status: Situação ativa
+    sources: Fontes consultadas
+    evidence:
+    - Capital social, página 2
+    - Quadro societário, 2 sócios
+    ownership: Estrutura societária
+    controller: Controladora
+    partner: Sócia
+    alert: Inconsistência
+    alert_text: O contrato exige duas assinaturas, mas nomeia uma administradora.
+    result: Resultado
+    result_detail: Enviado a um analista com as evidências reunidas
+  en:
+    replay: Run again
+    progress_of: of %{total} checks
+    evidence_found: pieces of evidence found
+    items:
+      identity: Business identity
+      structure: Corporate structure
+      tax: Tax compliance
+      sanctions: Watchlists
+      documents: Business documents
+      representation: Legal representation
+    document: Articles of association
+    reading: Reading 4 pages
+    entity_status: Active status
+    sources: Sources consulted
+    evidence:
+    - Share capital, page 2
+    - Partner registry, 2 partners
+    ownership: Corporate structure
+    controller: Parent company
+    partner: Partner
+    alert: Inconsistency
+    alert_text: The articles require two signatures but appoint one administrator.
+    result: Result
+    result_detail: Sent to an analyst with the evidence gathered
+  es:
+    replay: Ejecutar de nuevo
+    progress_of: de %{total} verificaciones
+    evidence_found: evidencias encontradas
+    items:
+      identity: Identidad empresarial
+      structure: Estructura societaria
+      tax: Regularidad fiscal
+      sanctions: Listas restrictivas
+      documents: Documentación empresarial
+      representation: Representación legal
+    document: Contrato social
+    reading: Leyendo 4 páginas
+    entity_status: Situación activa
+    sources: Fuentes consultadas
+    evidence:
+    - Capital social, página 2
+    - Cuadro societario, 2 socios
+    ownership: Estructura societaria
+    controller: Controladora
+    partner: Socia
+    alert: Inconsistencia
+    alert_text: El contrato exige dos firmas, pero nombra una administradora.
+    result: Resultado
+    result_detail: Enviado a un analista con las evidencias reunidas

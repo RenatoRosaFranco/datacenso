@@ -1,0 +1,295 @@
+---
+pt-BR:
+  solutions:
+    fintechs:
+      slug: fintechs
+      name: Fintechs
+      menu: Onboarding e KYB de clientes PJ
+      description: Automatize o onboarding e a verificação de clientes empresariais.
+      automates: Abertura de conta PJ, KYB e beneficiário final
+      title: Onboarding empresarial para fintechs, do CNPJ à decisão
+      lead: Clientes PJ esperam abrir conta com rapidez. Sua equipe precisa saber
+        quem são, quem os controla e quem pode assinar. A Datacenso.ai executa essas
+        verificações em um só fluxo.
+      products:
+      - onboard
+      - verify
+      - graph
+      - workflows
+      steps:
+      - title: Receber a solicitação
+        text: O CNPJ chega pela API ou por um formulário de cadastro e inicia o workflow.
+      - title: Confirmar a empresa
+        text: Agentes verificam cadastro, situação e atividade econômica nas fontes
+          configuradas.
+      - title: Identificar os controladores
+        text: A estrutura societária é percorrida até os beneficiários finais.
+      - title: Aplicar a política
+        text: Casos dentro da política seguem. Divergências vão para um analista com
+          as evidências reunidas.
+      case:
+        context: Abertura de conta PJ
+        company: Casa Ipê Comércio Ltda.
+        checks:
+        - name: Cadastro e atividade
+          state: verified
+        - name: Beneficiários finais identificados
+          state: verified
+        - name: Listas restritivas
+          state: clear
+        outcome: Conta pode seguir para aprovação
+    banks:
+      slug: bancos
+      name: Bancos e instituições financeiras
+      menu: Cadastro, documentos e compliance
+      description: Centralize verificações cadastrais, documentais e de compliance.
+      automates: Cadastro PJ, poderes de representação e listas restritivas
+      title: Verificação empresarial centralizada para instituições financeiras
+      lead: Cadastro, jurídico e compliance costumam analisar a mesma empresa em sistemas
+        separados. A Datacenso.ai reúne as verificações e mantém a origem de cada
+        evidência.
+      products:
+      - verify
+      - documents
+      - compliance
+      - monitor
+      steps:
+      - title: Unificar a entrada
+        text: Áreas e canais diferentes iniciam a mesma verificação, com critérios
+          comuns.
+      - title: Interpretar documentos
+        text: Contratos sociais e procurações são lidos e comparados com os dados
+          cadastrais.
+      - title: Executar controles
+        text: Listas restritivas e regras de conformidade são consultadas conforme
+          a política vigente.
+      - title: Registrar a decisão
+        text: Regras, evidências e revisões humanas ficam associadas ao resultado.
+      case:
+        context: Atualização cadastral PJ
+        company: Serra Azul Engenharia Ltda.
+        checks:
+        - name: Contrato social interpretado
+          state: verified
+        - name: Poderes de representação
+          state: review
+        - name: Listas restritivas
+          state: clear
+        outcome: Jurídico recebe a divergência de poderes
+    marketplaces:
+      slug: marketplaces
+      name: Marketplaces
+      menu: Validação de vendedores e parceiros
+      description: Valide vendedores e parceiros comerciais em escala.
+      automates: Cadastro de vendedores, atividade econômica e representação
+      title: Validação de vendedores para marketplaces em crescimento
+      lead: Cada novo vendedor traz uma empresa para verificar. A Datacenso.ai trata
+        os casos simples de forma automática e direciona sua equipe aos cadastros
+        que pedem atenção.
+      products:
+      - onboard
+      - verify
+      - risk
+      - monitor
+      steps:
+      - title: Integrar o cadastro
+        text: A verificação começa dentro do fluxo de entrada do vendedor.
+      - title: Checar a atividade
+        text: Situação cadastral e atividade econômica são comparadas com a categoria
+          de venda.
+      - title: Sinalizar inconsistências
+        text: Endereços, sócios e documentos divergentes são destacados para análise.
+      - title: Acompanhar a base
+        text: Mudanças cadastrais de vendedores ativos geram alertas.
+      case:
+        context: Entrada de novo vendedor
+        company: Lume Eletro Varejo Ltda.
+        checks:
+        - name: Situação cadastral
+          state: verified
+        - name: Atividade compatível com a categoria
+          state: verified
+        - name: Endereço de operação
+          state: review
+        outcome: Vendedor precisa confirmar o endereço
+    fidcs:
+      slug: fidcs
+      name: FIDCs e securitizadoras
+      menu: Due diligence de cedentes e sacados
+      description: Simplifique processos de due diligence empresarial.
+      automates: Due diligence de cedentes, sacados e grupos econômicos
+      title: Due diligence empresarial para FIDCs e securitizadoras
+      lead: Avaliar cedentes e sacados exige cruzar cadastro, estrutura societária,
+        certidões e processos. A Datacenso.ai organiza esse material em um dossiê
+        estruturado.
+      products:
+      - graph
+      - risk
+      - documents
+      - monitor
+      steps:
+      - title: Definir o escopo
+        text: Cada tipo de participante da operação recebe um conjunto próprio de
+          verificações.
+      - title: Mapear o grupo econômico
+        text: Participações e vínculos entre cedentes, sacados e sócios são identificados.
+      - title: Reunir evidências
+        text: Certidões, documentos e apontamentos são organizados por categoria de
+          risco.
+      - title: Manter o dossiê atual
+        text: Vencimentos e alterações relevantes são acompanhados durante a operação.
+      case:
+        context: Análise de cedente
+        company: Vale Norte Indústria S.A.
+        checks:
+        - name: Grupo econômico mapeado
+          state: verified
+        - name: Certidões e débitos
+          state: verified
+        - name: Vínculo entre cedente e sacado
+          state: review
+        outcome: Vínculo sinalizado antes da cessão
+    suppliers:
+      slug: fornecedores
+      name: Gestão de fornecedores
+      menu: Homologação e acompanhamento
+      description: Automatize a homologação e o monitoramento de fornecedores.
+      automates: Homologação, certidões e acompanhamento contratual
+      title: Homologação e monitoramento contínuo de fornecedores
+      lead: Certidões vencem, sócios mudam e cadastros ficam desatualizados. A Datacenso.ai
+        verifica o fornecedor na entrada e acompanha o que muda durante o contrato.
+      products:
+      - verify
+      - documents
+      - compliance
+      - monitor
+      steps:
+      - title: Solicitar uma vez
+        text: O fornecedor informa o CNPJ e envia apenas os documentos exigidos pela
+          sua política.
+      - title: Validar a regularidade
+        text: Cadastro, certidões e listas restritivas são analisados em conjunto.
+      - title: Homologar por critério
+        text: Exigências variam conforme a categoria e a criticidade do fornecedor.
+      - title: Acompanhar vencimentos
+        text: Certidões próximas do vencimento e mudanças cadastrais são sinalizadas.
+      case:
+        context: Homologação de fornecedor
+        company: Prisma Manutenção Ltda.
+        checks:
+        - name: Regularidade fiscal
+          state: verified
+        - name: Certidão trabalhista
+          state: verified
+        - name: Documentos por categoria
+          state: verified
+        outcome: Fornecedor homologado, com vencimentos acompanhados
+    b2b:
+      slug: plataformas-b2b
+      name: Plataformas B2B
+      menu: Verificação dentro do seu produto
+      description: Integre verificações empresariais diretamente à experiência dos
+        seus clientes.
+      automates: Verificação incorporada por API, webhooks e regras próprias
+      title: Verificação empresarial incorporada à sua plataforma B2B
+      lead: Seu cliente não precisa sair do seu produto para verificar uma empresa.
+        A Datacenso.ai oferece a infraestrutura e você mantém a experiência.
+      products:
+      - data
+      - verify
+      - workflows
+      - monitor
+      steps:
+      - title: Chamar a API
+        text: Sua aplicação cria a verificação e informa qual workflow deve ser executado.
+      - title: Receber eventos
+        text: O processamento é assíncrono e cada mudança de estado pode notificar
+          seu sistema.
+      - title: Exibir o resultado
+        text: Respostas estruturadas alimentam telas, regras e relatórios do seu produto.
+      - title: Tratar exceções
+        text: Casos que pedem revisão chegam com a evidência e o motivo indicados.
+      case:
+        context: Verificação dentro do seu produto
+        company: Novo cadastro via API
+        checks:
+        - name: Requisição recebida
+          state: completed
+        - name: Workflow executado
+          state: completed
+        - name: Webhook enviado
+          state: completed
+        outcome: Resultado exibido na sua própria interface
+    payments:
+      slug: pagamentos
+      name: Empresas de pagamentos
+      menu: Credenciamento de estabelecimentos
+      description: Verifique estabelecimentos comerciais no credenciamento e ao longo
+        do relacionamento.
+      automates: Credenciamento, atividade econômica e beneficiário final
+      title: Credenciamento e KYB para empresas de pagamentos
+      lead: Credenciar um estabelecimento exige confirmar a empresa, a atividade e
+        quem a controla. A Datacenso.ai executa essas etapas e acompanha as mudanças
+        posteriores.
+      products:
+      - onboard
+      - compliance
+      - risk
+      - monitor
+      steps:
+      - title: Iniciar o credenciamento
+        text: O cadastro do estabelecimento aciona a verificação da empresa.
+      - title: Conferir a atividade
+        text: A atividade econômica declarada é comparada com o cadastro oficial.
+      - title: Verificar controladores
+        text: Sócios e beneficiários finais são consultados em listas restritivas.
+      - title: Reavaliar quando mudar
+        text: Alterações cadastrais podem reabrir a verificação conforme a política.
+      case:
+        context: Credenciamento de estabelecimento
+        company: Café Aroeira Ltda.
+        checks:
+        - name: Atividade econômica
+          state: verified
+        - name: Controladores
+          state: verified
+        - name: Listas restritivas
+          state: clear
+        outcome: Estabelecimento apto para credenciamento
+    insurers:
+      slug: seguradoras
+      name: Seguradoras
+      menu: Subscrição e regulação empresarial
+      description: Conheça a empresa segurada na subscrição e ao longo da vigência
+        da apólice.
+      automates: Identidade do segurado, atividade e controladores
+      title: Verificação empresarial para seguradoras
+      lead: 'Subscrever um risco empresarial começa por conhecer a empresa: o que
+        ela faz, onde opera e quem a controla. A Datacenso.ai reúne essas respostas
+        com a evidência de origem.'
+      products:
+      - verify
+      - risk
+      - documents
+      - monitor
+      steps:
+      - title: Identificar o segurado
+        text: A empresa é confirmada nas fontes configuradas assim que a proposta
+          chega.
+      - title: Conferir a atividade
+        text: A atividade declarada é comparada com cadastro e documentos.
+      - title: Verificar controladores
+        text: Sócios, beneficiários e administradores são identificados e consultados.
+      - title: Acompanhar a vigência
+        text: Mudanças relevantes são sinalizadas antes da renovação.
+      case:
+        context: Aceitação de apólice empresarial
+        company: Monte Claro Alimentos Ltda.
+        checks:
+        - name: Identidade do segurado
+          state: verified
+        - name: Atividade e endereço do risco
+          state: review
+        - name: Beneficiários e controladores
+          state: verified
+        outcome: Subscrição revisa a atividade declarada

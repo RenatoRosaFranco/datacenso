@@ -1,0 +1,9 @@
+---
+en:
+  states:
+    pending: Pending
+    running: Running
+    completed: Completed
+    verified: Verified
+    clear: No matches
+    review: Review required

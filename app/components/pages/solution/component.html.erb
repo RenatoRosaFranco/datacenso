@@ -1,0 +1,48 @@
+<section class="page-intro">
+  <div class="container">
+    <h1><%= @solution[:title] %></h1>
+    <p class="lead"><%= @solution[:lead] %></p>
+    <div class="actions">
+      <%= link_to t("cta.demo"), demo_path(segment: @key), class: "button button-primary" %>
+      <%= link_to t("cta.explore"), home_path(anchor: "plataforma"), class: "button button-quiet" %>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="fluxo">
+  <div class="container solution-layout">
+    <div>
+      <h2 id="fluxo"><%= t(".flow_title") %></h2>
+      <ol class="solution-steps">
+        <% @solution[:steps].each do |step| %>
+          <li><h3><%= step[:title] %></h3><p><%= step[:text] %></p></li>
+        <% end %>
+      </ol>
+      <p class="note"><%= t(".note") %></p>
+    </div>
+    <aside aria-labelledby="produtos">
+      <h2 id="produtos"><%= t(".products_title") %></h2>
+      <ul class="solution-products">
+        <% @solution[:products].each do |key| %>
+          <li>
+            <%= link_to product_path(key) do %>
+              <%= icon SiteHelper::PRODUCT_ICONS[key.to_sym], size: 20 %>
+              <span><strong><%= t("products.#{key}.name") %></strong><span><%= t("products.#{key}.description") %></span></span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<nav class="section section-muted" aria-labelledby="outros">
+  <div class="container">
+    <h2 id="outros" class="h3"><%= t(".others") %></h2>
+    <ul class="link-list link-columns">
+      <% solutions.except(@key).each do |key, solution| %>
+        <li><%= link_to solution_path(key) do %><%= solution[:name] %> <%= icon "arrow-right" %><% end %></li>
+      <% end %>
+    </ul>
+  </div>
+</nav>

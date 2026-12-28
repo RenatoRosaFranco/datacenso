@@ -1,0 +1,75 @@
+<%
+  # The document itself is always Portuguese: it stands for a Brazilian filing.
+  copy = t(".")
+  selected = :powers
+  fields = [
+    # key, value, page, clause, confidence
+    [ :name, "Aurora Meridional Logística Ltda.", 1, 1, 99 ],
+    [ :founded, "14/03/2017", 1, 1, 98 ],
+    [ :capital, "R$ 1.200.000,00", 2, 5, 99 ],
+    [ :partners, "Meridional Participações S.A. e Helena Prado", 2, 5, 97 ],
+    [ :shares, "70% e 30%", 2, 5, 96 ],
+    [ :admin, "Renata Coutinho", 4, 7, 98 ],
+    [ :powers, "Assinatura conjunta de dois administradores", 4, 7, 84 ]
+  ]
+  excerpt = ->(key, text) {
+    # Pointer shortcut only: keyboard users reach the same link through the field buttons.
+    tag.mark(text, class: [ "excerpt", ("is-flagged" if key == :powers) ], data: { field: key, evidence_target: "excerpt", action: "click->evidence#select", selected: (true if key == selected) })
+  }
+%>
+<div class="extraction" data-controller="evidence" data-evidence-selected-value="<%= selected %>">
+  <svg class="evidence-trace" data-evidence-target="trace" aria-hidden="true"><path pathLength="1" stroke-dasharray="1"/><circle r="4"/></svg>
+  <div class="desk">
+    <div class="sheets" lang="pt-BR">
+      <div class="sheet" data-evidence-target="sheet" data-depth="1">
+        <p class="sheet-page"><%= t(".page", n: 1) %></p>
+        <p class="sheet-title">Contrato social consolidado</p>
+        <p><b>Cláusula 1ª.</b> A sociedade adota o nome empresarial <%= excerpt.(:name, "Aurora Meridional Logística Ltda.") %>, com sede em Campinas, Estado de São Paulo, tendo iniciado suas atividades em <%= excerpt.(:founded, "14 de março de 2017") %>.</p>
+        <p><b>Cláusula 2ª.</b> A sociedade tem por objeto o transporte rodoviário de carga e as atividades de armazenagem relacionadas.</p>
+        <p><b>Cláusula 3ª.</b> O prazo de duração da sociedade é indeterminado.</p>
+      </div>
+      <div class="sheet" data-evidence-target="sheet" data-depth="2">
+        <p class="sheet-page"><%= t(".page", n: 2) %></p>
+        <p class="sheet-title">Do capital social</p>
+        <p><b>Cláusula 5ª.</b> O capital social, totalmente subscrito e integralizado, é de <%= excerpt.(:capital, "R$\u00a01.200.000,00") %>, dividido em 1.200.000 quotas de R$&nbsp;1,00, distribuídas entre <%= excerpt.(:partners, "Meridional Participações S.A. e Helena Prado") %>, titulares de <%= excerpt.(:shares, "840.000 e 360.000 quotas") %>, respectivamente.</p>
+        <p><b>Cláusula 6ª.</b> A responsabilidade de cada sócio é restrita ao valor de suas quotas.</p>
+        <p>As quotas são indivisíveis em relação à sociedade e não podem ser cedidas a terceiros sem o consentimento dos demais sócios.</p>
+      </div>
+      <div class="sheet" data-evidence-target="sheet" data-depth="0">
+        <p class="sheet-page"><%= t(".page", n: 4) %></p>
+        <p class="sheet-title">Da administração</p>
+        <p><b>Cláusula 7ª.</b> A administração da sociedade cabe a <%= excerpt.(:admin, "Renata Coutinho") %>, sendo os atos que obriguem a sociedade praticados mediante <%= excerpt.(:powers, "assinatura conjunta de dois administradores") %>.</p>
+        <p><b>Cláusula 8ª.</b> É vedado o uso do nome empresarial em negócios estranhos ao objeto social.</p>
+        <p><b>Cláusula 9ª.</b> As deliberações serão tomadas em reunião de sócios.</p>
+        <div class="sheet-signatures"><span><b>Meridional Participações S.A.</b>Sócia</span><span><b>Helena Prado</b>Sócia</span></div>
+      </div>
+    </div>
+    <p class="desk-file"><%= icon "file-text", size: 14 %> <code><%= copy[:file] %></code></p>
+  </div>
+  <div class="extracted">
+    <p class="extracted-title"><%= copy[:fields_title] %></p>
+    <ul>
+      <% fields.each do |(key, value, page, clause, score)| %>
+        <li>
+          <button type="button" class="extracted-field" aria-expanded="<%= key == selected %>" aria-controls="evidencia-<%= key %>" data-field="<%= key %>" data-evidence-target="field" data-action="evidence#select">
+            <span><%= copy[:labels][key] %></span><strong><%= value %></strong><% if key == :powers %><%= icon "circle-alert", size: 18, css: "text-warn" %><% else %><%= icon "check", size: 16 %><% end %>
+          </button>
+          <div class="extracted-detail" id="evidencia-<%= key %>" data-field="<%= key %>" data-evidence-target="detail" <%= "hidden" unless key == selected %>>
+            <dl>
+              <div><dt><%= copy[:origin] %></dt><dd><%= t(".clause", page: page, clause: clause) %></dd></div>
+              <div><dt><%= copy[:check] %></dt><dd class="<%= key == :powers ? "text-warn" : "text-ok" %>"><%= key == :powers ? copy[:mismatch] : copy[:match] %></dd></div>
+              <div><dt><%= copy[:confidence] %></dt><dd><%= score %>%</dd></div>
+            </dl>
+            <% if key == :powers %>
+              <div class="review-route">
+                <p><strong><%= copy[:issue_title] %></strong> <%= copy[:issue] %></p>
+                <ol><% copy[:route].each do |step| %><li><%= step %></li><% end %></ol>
+              </div>
+            <% end %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>
+<p class="note"><%= t("common.illustrative") %>.</p>

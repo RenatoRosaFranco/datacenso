@@ -1,0 +1,4 @@
+<% content_for :title, t("seo.demo.title") %>
+<% content_for :description, t("seo.demo.description") %>
+
+<%= render Pages::Demo::Component.new(demo_request: @demo_request, notice: notice, alert: alert) %>

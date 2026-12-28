@@ -1,0 +1,41 @@
+<section class="page-intro">
+  <div class="container product-layout">
+    <div>
+      <h1><%= @product[:name] %></h1>
+      <p class="lead"><%= @product[:description] %></p>
+      <div class="actions">
+        <%= link_to t("cta.demo"), demo_path, class: "button button-primary" %>
+        <%= link_to t("cta.explore"), home_path(anchor: "plataforma"), class: "button button-quiet" %>
+      </div>
+      <dl class="product-io">
+        <div><dt><%= t(".receives") %></dt><dd><%= @product[:receives] %></dd></div>
+        <div><dt><%= t(".delivers") %></dt><dd><%= @product[:delivers] %></dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="explorer-demo demo-<%= @key %>"><div><%= render product_demo_component(@key).new %></div></div>
+      <p class="note"><%= t("common.illustrative") %></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="beneficios">
+  <div class="container solution-layout">
+    <div>
+      <h2 id="beneficios"><%= t(".benefits_title") %></h2>
+      <ul class="product-benefits"><% @product[:benefits].each do |benefit| %><li><%= benefit %></li><% end %></ul>
+    </div>
+    <% used_in = solutions.select { |_, solution| solution[:products].include?(@key.to_s) } %>
+    <aside aria-labelledby="usos">
+      <h2 id="usos"><%= t(".solutions_title") %></h2>
+      <ul class="link-list"><% used_in.each do |key, solution| %><li><%= link_to solution_path(key) do %><%= solution[:name] %> <%= icon "arrow-right" %><% end %></li><% end %></ul>
+    </aside>
+  </div>
+</section>
+
+<nav class="section section-muted" aria-labelledby="outros">
+  <div class="container">
+    <h2 id="outros" class="h3"><%= t(".others") %></h2>
+    <ul class="link-list link-columns"><% products.except(@key).each do |key, product| %><li><%= link_to product_path(key) do %><%= product[:name] %> <%= icon "arrow-right" %><% end %></li><% end %></ul>
+  </div>
+</nav>

@@ -1,0 +1,46 @@
+<% title = content_for(:title) || t("seo.home.title") %>
+<% description = content_for(:description) || t("seo.home.description") %>
+<% canonical = site_url(alternate_path(I18n.locale)) %>
+<% social_image = site_url(asset_path("og/#{I18n.locale}.png")) %>
+<meta charset="utf-8">
+<title><%= title %></title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="<%= description %>">
+<meta name="theme-color" content="#f8f9fc">
+<meta name="application-name" content="Datacenso.ai">
+<%= csrf_meta_tags %>
+<%= csp_meta_tag %>
+
+<link rel="canonical" href="<%= canonical %>">
+<% I18n.available_locales.each do |locale| %>
+  <link rel="alternate" hreflang="<%= locale %>" href="<%= site_url(alternate_path(locale)) %>">
+<% end %>
+<link rel="alternate" hreflang="x-default" href="<%= site_url(alternate_path(I18n.default_locale)) %>">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Datacenso.ai">
+<meta property="og:title" content="<%= title %>">
+<meta property="og:description" content="<%= description %>">
+<meta property="og:url" content="<%= canonical %>">
+<meta property="og:locale" content="<%= t("seo.og_locale") %>">
+<% (I18n.available_locales - [ I18n.locale ]).each do |locale| %>
+  <meta property="og:locale:alternate" content="<%= t("seo.og_locale", locale: locale) %>">
+<% end %>
+<meta property="og:image" content="<%= social_image %>">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="<%= Sections::Hero::Component.copy("title") %>">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="<%= title %>">
+<meta name="twitter:description" content="<%= description %>">
+<meta name="twitter:image" content="<%= social_image %>">
+
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="preload" href="<%= asset_path("geist-latin-wght-normal.woff2") %>" as="font" type="font/woff2" crossorigin>
+
+<%# Includes all stylesheet files in app/assets/stylesheets %>
+<%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+<%= javascript_importmap_tags %>
+<%= helpers.content_for(:head) %>

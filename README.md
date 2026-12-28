@@ -1,0 +1,47 @@
+# Datacenso.ai
+
+Site institucional da Datacenso.ai em Rails 8.1, com Propshaft, importmap, Turbo e Stimulus. Não há etapa de build em Node.
+
+## Desenvolvimento
+
+```bash
+bin/setup      # dependências e banco de dados (PostgreSQL)
+bin/dev        # http://localhost:3000
+bin/ci         # estilo, segurança e testes
+bin/rspec      # suíte de testes
+```
+
+## Onde fica cada coisa
+
+| Caminho | Conteúdo |
+| --- | --- |
+| `app/components/` | Interface em ViewComponents. Cada pasta tem `component.rb`, `component.html.erb` e, quando há texto, `component.yml` |
+| `app/components/**/component.yml` | Texto do componente, agrupado por país e idioma (`br.pt`, `br.en`, `br.es`) |
+| `config/locales/{pt-BR,en,es}/` | Texto compartilhado: SEO, CTAs, catálogo de produtos e soluções, estados e formulário |
+| `app/assets/stylesheets/tokens.css` | Cores, tipografia, sombras e o espaço entre seções (`--section`) |
+| `app/assets/stylesheets/hero.css` | Composição da verificação no topo da página |
+| `app/javascript/controllers` | Interações (menus, grafo, abas, demonstrações) |
+
+Para incluir outro país, acrescente a chave correspondente no `component.yml` (por exemplo `mx`) com os idiomas daquele mercado. O país atual é `br`.
+
+## Idiomas
+
+`pt-BR` é o padrão, em `/`. Inglês e espanhol ficam em `/en` e `/es`. O seletor de idioma fica no cabeçalho e no rodapé, e troca a página atual para o mesmo conteúdo no outro idioma. Um spec garante que os três idiomas tenham as mesmas chaves.
+
+## Solicitações de demonstração
+
+O formulário grava em `demo_requests`. Ainda não há notificação automática. Para consultar:
+
+```bash
+bin/rails runner 'DemoRequest.order(created_at: :desc).limit(20).each { |r| puts r.attributes.to_json }'
+```
+
+## Configuração
+
+`SITE_URL` define a origem usada em canonical, Open Graph, sitemap e JSON-LD (padrão: `https://datacenso.ai`). O endereço do sitemap em `public/robots.txt` é fixo.
+
+## Conteúdo ilustrativo
+
+Empresas, pessoas, CNPJs (com dígitos verificadores inválidos) e documentos são fictícios. API, integrações e controles de segurança são descritos como conceito, intenção ou compromisso. Revise esses textos quando algo for lançado.
+
+Geist e Geist Mono usam a licença OFL, e os ícones Lucide, a ISC. As licenças acompanham os arquivos.

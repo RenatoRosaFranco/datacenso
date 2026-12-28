@@ -1,0 +1,20 @@
+---
+br:
+  pt:
+    flow_title: Como o processo funciona
+    products_title: Produtos envolvidos
+    note: Fluxo de referência. Etapas, critérios e responsáveis são definidos pela
+      política da sua organização.
+    others: Outros segmentos
+  en:
+    flow_title: How the process works
+    products_title: Products involved
+    note: Reference flow. Steps, criteria and owners are defined by your organization's
+      policy.
+    others: Other industries
+  es:
+    flow_title: Cómo funciona el proceso
+    products_title: Productos involucrados
+    note: Flujo de referencia. Las etapas, los criterios y los responsables se definen
+      según la política de su organización.
+    others: Otros segmentos

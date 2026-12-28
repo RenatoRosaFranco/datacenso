@@ -1,0 +1,81 @@
+<%
+  copy = t(".")
+  # id, name, kind, document, direct %, indirect %, desktop x/y, mobile x/y, revealed by
+  nodes = [
+    [ :holding, "Meridional Participações S.A.", :company, "30.551.842/0001-11", "70%", nil, 32, 37, 77, 38, nil ],
+    [ :helena, "Helena Prado", :person, "•••.482.•••-••", "30%", "38,5%", 64, 12, 75, 7, nil ],
+    [ :tomas, "Tomás Vilela", :person, "•••.917.•••-••", nil, "31,5%", 12, 12, 25, 23, nil ],
+    [ :aurora, "Aurora Meridional Logística", :main, "41.207.583/0001-00", nil, nil, 56, 62, 25, 54, nil ],
+    [ :renata, "Renata Coutinho", :admin, "•••.305.•••-••", nil, nil, 88, 37, 75, 70, nil ],
+    [ :armazens, "Aurora Armazéns Gerais Ltda.", :company, "52.739.614/0001-00", nil, nil, 38, 87, 25, 76, nil ],
+    [ :cabosul, "Cabo Sul Transportes Ltda.", :company, "18.842.057/0001-00", nil, nil, 12, 62, 25, 7, :tomas ],
+    [ :porto, "Porto Claro Distribuidora Ltda.", :company, "63.917.528/0001-00", nil, nil, 78, 87, 75, 91, :armazens ]
+  ]
+  links = [
+    [ :tomas, :holding, "45%" ], [ :helena, :holding, "55%" ], [ :holding, :aurora, "70%" ], [ :helena, :aurora, "30%" ],
+    [ :renata, :aurora, copy[:administers] ], [ :aurora, :armazens, "80%" ], [ :tomas, :cabosul, "30%" ], [ :armazens, :porto, "51%" ]
+  ]
+  ubos = %i[ helena tomas ]
+  control_path = [ %i[ tomas holding ], %i[ helena holding ], %i[ holding aurora ], %i[ helena aurora ] ]
+  index = nodes.index_by(&:first)
+  expandable = nodes.filter_map(&:last)
+%>
+<div class="network" data-controller="graph">
+  <div class="network-canvas" role="group" aria-label="<%= t(".title") %>">
+    <% { "wide" => 6, "narrow" => 8 }.each do |variant, offset| %>
+      <svg class="network-<%= variant %>" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <% links.each do |from, to, _| %>
+          <% a, b = index[from][offset, 2], index[to][offset, 2] %>
+          <path d="<%= variant == "wide" ? curve_path(a, b) : "M#{a.join(" ")}L#{b.join(" ")}" %>" class="network-link <%= "is-admin" if from == :renata %>" data-graph-target="link" data-from="<%= from %>" data-to="<%= to %>" <%= "data-control" if control_path.include?([ from, to ]) %>/>
+        <% end %>
+      </svg>
+      <% links.each do |from, to, label| %>
+        <% a, b = index[from], index[to] %>
+        <%# Two links cross on narrow screens: offset their labels so neither covers the other line. %>
+        <% ratio = variant == "narrow" ? { [ :helena, :aurora ] => 0.7, [ :tomas, :holding ] => 0.42 }.fetch([ from, to ], 0.5) : 0.5 %>
+        <span class="link-label network-<%= variant %>" aria-hidden="true" data-graph-target="link" data-from="<%= from %>" data-to="<%= to %>" <%= "data-control" if control_path.include?([ from, to ]) %>
+          style="left: <%= (a[offset] + (b[offset] - a[offset]) * ratio).round(1) %>%; top: <%= (a[offset + 1] + (b[offset + 1] - a[offset + 1]) * ratio).round(1) %>%"><%= label %></span>
+      <% end %>
+    <% end %>
+    <% nodes.each do |(id, name, kind, _, _, _, x, y, mx, my, parent)| %>
+      <button type="button" class="network-node node-<%= kind %>" aria-pressed="<%= id == :aurora %>" data-graph-target="node" data-id="<%= id %>" data-parent="<%= parent %>" <%= "data-ubo" if ubos.include?(id) %>
+        data-action="graph#select" style="--x: <%= x %>%; --y: <%= y %>%; --mx: <%= mx %>%; --my: <%= my %>%">
+        <% if %i[ person admin ].include?(kind) %><i class="avatar" aria-hidden="true"><%= name.split.map(&:first).join %></i><% else %><%= icon "building-2", size: 18 %><% end %>
+        <span><strong lang="pt-BR"><%= name %></strong><small><%= ubos.include?(id) ? copy[:ubo] : copy[:kinds][kind] %></small></span>
+        <% if expandable.include?(id) %><i class="node-more" data-graph-more><%= icon "plus", size: 12 %><span class="sr-only"><%= copy[:expand] %></span></i><% end %>
+      </button>
+    <% end %>
+  </div>
+
+  <div class="network-inspector">
+    <div class="network-tools">
+      <button type="button" aria-pressed="false" data-graph-target="ubo" data-action="graph#toggleOwners"><%= copy[:highlight] %></button>
+      <button type="button" data-graph-target="expand" data-action="graph#expandAll"><%= copy[:expand_all] %></button>
+      <button type="button" data-action="graph#reset" data-graph-target="reset" hidden><%= copy[:reset] %></button>
+    </div>
+    <div aria-live="polite">
+      <% nodes.each do |(id, name, kind, document, direct, indirect)| %>
+        <div data-graph-target="detail" data-id="<%= id %>" <%= "hidden" unless id == :aurora %>>
+          <p class="network-kind"><%= ubos.include?(id) ? copy[:ubo] : copy[:kinds][kind] %></p>
+          <h3><%= name %></h3>
+          <code><%= document %></code>
+          <% unless %i[ aurora armazens cabosul porto ].include?(id) %>
+            <dl class="network-stakes">
+              <div><dt><%= copy[:direct] %></dt><dd><%= direct || copy[:none] %></dd></div>
+              <div><dt><%= copy[:indirect] %></dt><dd><%= indirect || copy[:none] %></dd></div>
+            </dl>
+          <% end %>
+          <dl>
+            <div><dt><%= copy[:relation] %></dt><dd><%= copy[:nodes][id][:relation] %></dd></div>
+            <div><dt><%= copy[:evidence] %></dt><dd><%= copy[:nodes][id][:evidence] %></dd></div>
+          </dl>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="network-foot">
+    <ul aria-label="<%= copy[:legend] %>"><li><%= copy[:ownership] %></li><li class="is-admin"><%= copy[:management] %></li><li class="is-ubo"><%= copy[:ubo] %></li></ul>
+    <p class="note"><%= copy[:instruction] %> <%= t("common.illustrative") %>.</p>
+  </div>
+</div>

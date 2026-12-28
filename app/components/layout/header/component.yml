@@ -1,0 +1,59 @@
+---
+br:
+  pt:
+    label: Navegação principal
+    platform: Plataforma
+    products: Produtos
+    solutions: Soluções
+    developers: Desenvolvedores
+    company: Empresa
+    pricing: Preços
+    login: Entrar
+    login_soon: O acesso de clientes ainda não está aberto ao público. Para conhecer
+      o ambiente, agende uma demonstração.
+    open_menu: Abrir menu
+    close_menu: Fechar menu
+    all_products: Ver toda a plataforma
+    contact: Contato
+    security: Segurança
+    about: Sobre nós
+    blog: Blog
+    careers: Carreiras
+  en:
+    label: Main navigation
+    platform: Platform
+    products: Products
+    solutions: Solutions
+    developers: Developers
+    company: Company
+    pricing: Pricing
+    login: Sign in
+    login_soon: Customer access is not open to the public yet. To see the environment,
+      book a demo.
+    open_menu: Open menu
+    close_menu: Close menu
+    all_products: See the whole platform
+    contact: Contact
+    security: Security
+    about: About us
+    blog: Blog
+    careers: Careers
+  es:
+    label: Navegación principal
+    platform: Plataforma
+    products: Productos
+    solutions: Soluciones
+    developers: Desarrolladores
+    company: Empresa
+    pricing: Precios
+    login: Entrar
+    login_soon: El acceso de clientes aún no está abierto al público. Para conocer
+      el entorno, agende una demostración.
+    open_menu: Abrir menú
+    close_menu: Cerrar menú
+    all_products: Ver toda la plataforma
+    contact: Contacto
+    security: Seguridad
+    about: Sobre nosotros
+    blog: Blog
+    careers: Empleo

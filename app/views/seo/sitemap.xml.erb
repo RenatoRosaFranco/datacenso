@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<%- pages = [ ->(locale) { home_path(locale: locale) }, ->(locale) { demo_path(locale: locale) } ] +
+      products.keys.map { |key| ->(locale) { product_path(key, locale: locale) } } +
+      solutions.keys.map { |key| ->(locale) { solution_path(key, locale: locale) } } -%>
+<%- pages.each do |page| -%>
+<%- I18n.available_locales.each do |locale| -%>
+  <url>
+    <loc><%= site_url(page.(locale)) %></loc>
+<%- I18n.available_locales.each do |alternate| -%>
+    <xhtml:link rel="alternate" hreflang="<%= alternate %>" href="<%= site_url(page.(alternate)) %>"/>
+<%- end -%>
+  </url>
+<%- end -%>
+<%- end -%>
+</urlset>

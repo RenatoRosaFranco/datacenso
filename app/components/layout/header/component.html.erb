@@ -1,0 +1,130 @@
+<header class="site-header" data-controller="menu" data-action="keydown.esc->menu#escape click@window->menu#clickOutside scroll@window->menu#scroll:passive">
+  <div class="container site-header-bar">
+    <%= link_to home_path, class: "logo-link", "aria-label": t("common.home_label") do %>
+      <%= render Ui::Logo::Component.new(show_suffix: false) %>
+    <% end %>
+
+    <nav class="main-nav" aria-label="<%= t(".label") %>">
+      <ul>
+        <li><%= link_to t(".platform"), home_path(anchor: "plataforma"), class: "nav-item" %></li>
+        <%= render Layout::MegaMenu::Component.new(id: "menu-produtos", label: t(".products"), css: "mega-products") do %>
+          <ul>
+            <% products.each do |key, product| %>
+              <li>
+                <%= link_to product_path(key), class: "mega-link" do %>
+                  <%= icon SiteHelper::PRODUCT_ICONS[key], size: 20 %>
+                  <span><strong><%= product[:name] %></strong><span><%= product[:menu] %></span></span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+          <%= link_to home_path(anchor: "plataforma"), class: "mega-footer", data: { action: "menu#close" } do %>
+            <%= t(".all_products") %> <%= icon "arrow-right" %>
+          <% end %>
+        <% end %>
+        <%= render Layout::MegaMenu::Component.new(id: "menu-solucoes", label: t(".solutions"), css: "mega-solutions") do %>
+          <ul>
+            <% solutions.each do |key, solution| %>
+              <li>
+                <%= link_to solution_path(key), class: "mega-link" do %>
+                  <span><strong><%= solution[:name] %></strong><span><%= solution[:menu] %></span></span>
+                <% end %>
+              </li>
+            <% end %>
+          </ul>
+          <%= link_to home_path(anchor: "desenvolvedores"), class: "mega-footer", data: { action: "menu#close" } do %>
+            <%= t(".developers") %> <%= icon "arrow-right" %>
+          <% end %>
+        <% end %>
+        <li><%= link_to t(".pricing"), home_path(anchor: "precos"), class: "nav-item" %></li>
+        <%= render Layout::MegaMenu::Component.new(id: "menu-empresa", label: t(".company"), css: "mega-company") do %>
+          <ul class="mega-plain">
+            <li><%= link_to t(".contact"), demo_path(intent: "specialist") %></li>
+            <li><%= link_to t(".security"), home_path(anchor: "seguranca"), data: { action: "menu#close" } %></li>
+            <% %w[ about blog careers ].each do |page| %>
+              <li><%= render Ui::Soon::Component.new(label: t(".#{page}")) %></li>
+            <% end %>
+          </ul>
+        <% end %>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <ul>
+        <%= render Layout::MegaMenu::Component.new(id: "menu-entrar", label: t(".login"), css: "mega-login") do %>
+          <p><%= t(".login_soon") %></p>
+        <% end %>
+      </ul>
+      <ul class="header-language">
+        <%= render Layout::MegaMenu::Component.new(
+          id: "menu-idioma",
+          label: SiteHelper::LOCALE_SHORT.fetch(I18n.locale.to_sym),
+          css: "mega-language",
+          icon: "globe",
+          aria_label: "#{t("common.language")}: #{SiteHelper::LOCALE_NAMES.fetch(I18n.locale.to_sym)}"
+        ) do %>
+          <ul class="mega-plain">
+            <% SiteHelper::LOCALE_NAMES.each do |locale, name| %>
+              <li>
+                <%= link_to name, alternate_path(locale), lang: locale, hreflang: locale, data: { turbo: false },
+                  "aria-current": (locale == I18n.locale ? "true" : nil) %>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </ul>
+      <%= link_to t("cta.demo"), demo_path, class: "button button-primary button-small header-cta" %>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu-mobile" aria-label="<%= t(".open_menu") %>"
+        data-menu-target="mobileButton" data-action="menu#toggleMobile" data-open-label="<%= t(".open_menu") %>" data-close-label="<%= t(".close_menu") %>">
+        <%= icon "menu", size: 22, css: "when-closed" %><%= icon "x", size: 22, css: "when-open" %>
+      </button>
+    </div>
+  </div>
+
+  <div id="menu-mobile" class="mobile-menu" data-menu-target="mobilePanel" hidden>
+    <nav class="container" aria-label="<%= t(".label") %>">
+      <%= link_to t(".platform"), home_path(anchor: "plataforma"), class: "mobile-item", data: { action: "menu#closeMobile" } %>
+      <details>
+        <summary class="mobile-item"><%= t(".products") %> <%= icon "chevron-down", size: 18 %></summary>
+        <ul>
+          <% products.each do |key, product| %>
+            <li><%= link_to product[:name], product_path(key) %></li>
+          <% end %>
+        </ul>
+      </details>
+      <details>
+        <summary class="mobile-item"><%= t(".solutions") %> <%= icon "chevron-down", size: 18 %></summary>
+        <ul>
+          <% solutions.each do |key, solution| %>
+            <li><%= link_to solution[:name], solution_path(key) %></li>
+          <% end %>
+          <li><%= link_to t(".developers"), home_path(anchor: "desenvolvedores"), data: { action: "menu#closeMobile" } %></li>
+        </ul>
+      </details>
+      <%= link_to t(".pricing"), home_path(anchor: "precos"), class: "mobile-item", data: { action: "menu#closeMobile" } %>
+      <details>
+        <summary class="mobile-item"><%= t(".company") %> <%= icon "chevron-down", size: 18 %></summary>
+        <ul>
+          <li><%= link_to t(".contact"), demo_path(intent: "specialist") %></li>
+          <li><%= link_to t(".security"), home_path(anchor: "seguranca"), data: { action: "menu#closeMobile" } %></li>
+          <% %w[ about blog careers ].each do |page| %>
+            <li><%= render Ui::Soon::Component.new(label: t(".#{page}")) %></li>
+          <% end %>
+        </ul>
+      </details>
+      <p class="mobile-item"><%= render Ui::Soon::Component.new(label: t(".login")) %></p>
+      <details>
+        <summary class="mobile-item"><%= t("common.language") %> <%= icon "chevron-down", size: 18 %></summary>
+        <ul>
+          <% SiteHelper::LOCALE_NAMES.each do |locale, name| %>
+            <li>
+              <%= link_to name, alternate_path(locale), lang: locale, hreflang: locale, data: { turbo: false },
+                "aria-current": (locale == I18n.locale ? "true" : nil) %>
+            </li>
+          <% end %>
+        </ul>
+      </details>
+      <%= link_to t("cta.demo"), demo_path, class: "button button-primary" %>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,13 @@
+<% copy = t(".") %>
+<div class="normalize">
+  <div class="normalize-raw">
+    <p><%= copy[:raw_title] %></p>
+    <code>AURORA MERIDIONAL LOG. LTDA</code><code>Aurora Merid. Logistica - ME</code><code>aurora meridional logística ltda.</code>
+  </div>
+  <svg viewBox="0 0 300 48" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0C50 30 150 18 150 48M150 0V48M250 0C250 30 150 18 150 48"/></svg>
+  <div class="normalize-record">
+    <p><%= copy[:normalized_title] %></p>
+    <dl><% copy[:fields].each do |label, value| %><div><dt><%= label %></dt><dd><%= value %></dd></div><% end %></dl>
+    <p class="record-source"><%= icon "database", size: 14 %> <%= copy[:normalized] %></p>
+  </div>
+</div>

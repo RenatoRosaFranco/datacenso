@@ -1,0 +1,56 @@
+---
+br:
+  pt:
+    levels:
+      low: Baixo
+      medium: Médio
+      high: Alto
+    rows:
+    - name: Cadastral
+      level: low
+      evidence: Situação ativa desde a abertura
+    - name: Societário
+      level: medium
+      evidence: Alteração de controle recente
+    - name: Fiscal
+      level: low
+      evidence: Sem débitos localizados
+    - name: Representação
+      level: high
+      evidence: Assinatura conjunta sem segundo administrador
+  en:
+    levels:
+      low: Low
+      medium: Medium
+      high: High
+    rows:
+    - name: Registration
+      level: low
+      evidence: Active since it was founded
+    - name: Ownership
+      level: medium
+      evidence: Recent change of control
+    - name: Tax
+      level: low
+      evidence: No debts found
+    - name: Representation
+      level: high
+      evidence: Joint signature without a second administrator
+  es:
+    levels:
+      low: Bajo
+      medium: Medio
+      high: Alto
+    rows:
+    - name: Registral
+      level: low
+      evidence: Situación activa desde la apertura
+    - name: Societario
+      level: medium
+      evidence: Cambio de control reciente
+    - name: Fiscal
+      level: low
+      evidence: Sin deudas localizadas
+    - name: Representación
+      level: high
+      evidence: Firma conjunta sin segundo administrador

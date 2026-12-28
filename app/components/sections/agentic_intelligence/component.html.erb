@@ -1,0 +1,7 @@
+<section class="section section-dark agentic" id="agentes" aria-labelledby="agentes-title">
+  <%= record_field(columns: 28, rows: 24, seed: 21) %>
+  <div class="container">
+    <%= render Ui::Heading::Component.new(title: t(".title"), lead: t(".lead"), id: "agentes-title", css: "heading-split") %>
+    <%= render ProductDemos::AgentRuntime::Component.new %>
+  </div>
+</section>

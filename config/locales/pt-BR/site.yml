@@ -1,0 +1,93 @@
+---
+pt-BR:
+  seo:
+    og_locale: pt_BR
+    home:
+      title: Datacenso.ai | Verificação Empresarial, KYB e Compliance com IA
+      description: Automatize verificações empresariais, onboarding, inteligência
+        documental e compliance com agentes de inteligência artificial e dados de
+        fontes confiáveis.
+    demo:
+      title: Agendar demonstração | Datacenso.ai
+      description: Converse com a equipe da Datacenso.ai sobre KYB, onboarding empresarial
+        e automação de compliance para a sua operação.
+  common:
+    skip: Ir para o conteúdo
+    soon: Em breve
+    language: Idioma
+    illustrative: Demonstração ilustrativa com dados fictícios
+    home_label: Datacenso.ai, página inicial
+  cta:
+    demo: Agendar demonstração
+    explore: Explorar a plataforma
+    specialist: Falar com um especialista
+    team: Falar com nossa equipe
+    docs: Explorar documentação
+  demo_form:
+    title: Veja a Datacenso.ai aplicada ao seu processo
+    lead: Conte como sua empresa verifica clientes, parceiros ou fornecedores hoje.
+      A conversa parte do seu fluxo atual.
+    points_title: O que cobrimos na conversa
+    points:
+    - O caminho atual de uma verificação, da solicitação à decisão
+    - As fontes, os documentos e as políticas que o seu processo exige
+    - Como integrar por API ou operar com workflows configuráveis
+    - Segurança, evidências, revisão humana e o estágio atual de cada recurso
+    placeholders:
+      name: Ana Silva
+      company: Grupo Horizonte
+      email: ana@empresa.com.br
+      message: 'Ex.: Quero validar o CNPJ de novos fornecedores.'
+    name: Nome completo
+    email: E-mail corporativo
+    company: Empresa
+    segment: Segmento
+    segment_prompt: Selecione
+    message: O que você precisa verificar?
+    optional: opcional
+    intent: Como podemos ajudar?
+    intents:
+      demo: Quero ver uma demonstração
+      specialist: Quero falar com um especialista
+    submit: Enviar solicitação
+    submitting: Enviando...
+    privacy: Usaremos estes dados apenas para responder à sua solicitação.
+    errors_title: Revise os campos indicados
+    rate_limited: Muitas tentativas em pouco tempo. Aguarde um minuto e envie novamente.
+    success:
+      title: Solicitação recebida
+      body: Obrigado pelo contato. Nossa equipe responderá pelo e-mail informado.
+      back: Voltar para a página inicial
+    segments:
+      fintechs: Fintech
+      banks: Banco ou instituição financeira
+      marketplaces: Marketplace
+      fidcs: FIDC ou securitizadora
+      b2b: Plataforma B2B
+      suppliers: Gestão de fornecedores
+      payments: Empresa de pagamentos
+      insurers: Seguradora
+      other: Outro
+  activerecord:
+    errors:
+      models:
+        demo_request:
+          attributes:
+            name:
+              blank: Informe seu nome.
+              too_long: Use até %{count} caracteres.
+            company:
+              blank: Informe o nome da empresa.
+              too_long: Use até %{count} caracteres.
+            email:
+              blank: Informe seu e-mail.
+              invalid: Informe um e-mail válido, como nome@empresa.com.br.
+              too_long: Use até %{count} caracteres.
+            segment:
+              inclusion: Selecione um segmento.
+            intent:
+              inclusion: Selecione uma opção.
+            message:
+              too_long: Use até %{count} caracteres.
+  errors:
+    format: "%{message}"

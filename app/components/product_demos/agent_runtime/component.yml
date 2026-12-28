@@ -1,0 +1,128 @@
+---
+br:
+  pt:
+    orchestrator: Orquestrador
+    orchestrator_detail: Divide a verificação e distribui o trabalho
+    parallel: 6 agentes em paralelo
+    list:
+    - name: Identidade
+      operations:
+      - Receita Federal
+      - Situação
+      - Atividade
+    - name: Fiscal
+      operations:
+      - PGFN
+      - Certidões
+    - name: Documental
+      operations:
+      - Leitura
+      - Cláusulas
+      - Comparação
+    - name: Societário
+      operations:
+      - Junta Comercial
+      - Beneficiários
+    - name: Jurídico
+      operations:
+      - CNJ
+      - Poderes
+    - name: Sanções
+      operations:
+      - Empresa
+      - Pessoas
+    gates:
+    - name: Validação de evidências
+      text: Confere fontes e aponta divergências
+    - name: Motor de políticas
+      text: Aplica as regras da sua organização
+    - name: Revisão humana
+      text: Um analista decide os casos sensíveis
+    diagram_label: O orquestrador distribui a verificação entre seis agentes que trabalham
+      em paralelo. Depois, as evidências são validadas, o motor de políticas aplica
+      as regras e os casos sensíveis vão para revisão humana.
+    replay: Executar novamente
+  en:
+    orchestrator: Orchestrator
+    orchestrator_detail: Splits the verification and distributes the work
+    parallel: 6 agents in parallel
+    list:
+    - name: Identity
+      operations:
+      - Receita Federal
+      - Status
+      - Activity
+    - name: Tax
+      operations:
+      - PGFN
+      - Certificates
+    - name: Documents
+      operations:
+      - Reading
+      - Clauses
+      - Comparison
+    - name: Ownership
+      operations:
+      - Junta Comercial
+      - Beneficial owners
+    - name: Legal
+      operations:
+      - CNJ
+      - Authority
+    - name: Sanctions
+      operations:
+      - Company
+      - People
+    gates:
+    - name: Evidence validation
+      text: Checks sources and flags discrepancies
+    - name: Policy engine
+      text: Applies your organization's rules
+    - name: Human review
+      text: An analyst decides sensitive cases
+    diagram_label: The orchestrator distributes the verification among six agents
+      working in parallel. Evidence is then validated, the policy engine applies the
+      rules and sensitive cases go to human review.
+    replay: Run again
+  es:
+    orchestrator: Orquestador
+    orchestrator_detail: Divide la verificación y distribuye el trabajo
+    parallel: 6 agentes en paralelo
+    list:
+    - name: Identidad
+      operations:
+      - Receita Federal
+      - Situación
+      - Actividad
+    - name: Fiscal
+      operations:
+      - PGFN
+      - Certificados
+    - name: Documental
+      operations:
+      - Lectura
+      - Cláusulas
+      - Comparación
+    - name: Societario
+      operations:
+      - Junta Comercial
+      - Beneficiarios
+    - name: Jurídico
+      operations:
+      - CNJ
+      - Poderes
+    - name: Sanciones
+      operations:
+      - Empresa
+      - Personas
+    gates:
+    - name: Validación de evidencias
+      text: Confirma fuentes y señala divergencias
+    - name: Motor de políticas
+      text: Aplica las reglas de su organización
+    - name: Revisión humana
+      text: Un analista decide los casos sensibles
+    diagram_label: El orquestador distribuye la verificación entre seis agentes que
+      trabajan en paralelo. Después se validan las evidencias, el motor de políticas
+      aplica las reglas y los casos sensibles pasan a revisión humana.
+    replay: Ejecutar de nuevo

@@ -1,0 +1,59 @@
+<%
+  copy = t(".")
+  items = copy[:items]
+  random = Random.new(3)
+  exceptions = [ 23, 58, 71 ]
+%>
+<section class="section value" aria-labelledby="valor-title">
+  <div class="container">
+    <%= render Ui::Heading::Component.new(title: t(".title"), lead: t(".lead"), id: "valor-title", css: "heading-split") %>
+    <div class="value-grid">
+      <div class="value-item value-speed">
+        <div class="value-visual" data-controller="run">
+          <div class="schedule">
+            <p><%= copy[:sequence] %></p>
+            <% copy[:steps].each_with_index do |step, index| %><span class="schedule-bar" style="--from: <%= index * 20 %>%; --size: 20%"><%= step %></span><% end %>
+          </div>
+          <div class="schedule schedule-parallel">
+            <p><%= copy[:parallel] %></p>
+            <% copy[:steps].each_with_index do |step, index| %>
+              <%= tag.span(step, class: "schedule-bar", style: "--from: #{index == 4 ? 24 : 0}%; --size: #{[ 16, 20, 23, 18, 16 ][index]}%", **run_item("completed", index == 4 ? 1000 : 200, index == 4 ? 1500 : 900)) %>
+            <% end %>
+          </div>
+        </div>
+        <div><h3><%= items[0][:title] %></h3><p><%= items[0][:text] %></p></div>
+      </div>
+
+      <div class="value-item value-work">
+        <div><h3><%= items[1][:title] %></h3><p><%= items[1][:text] %></p></div>
+        <div class="value-visual">
+          <div class="caseload" aria-hidden="true"><% 96.times do |index| %><i class="<%= "is-exception" if exceptions.include?(index) %>" style="--w: <%= random.rand(45..100) %>%"></i><% end %></div>
+          <ul class="caseload-key"><li><%= copy[:routine] %></li><li class="is-exception"><%= copy[:exception] %></li></ul>
+        </div>
+      </div>
+
+      <div class="value-item value-risk">
+        <div class="value-visual comparison">
+          <div><span><%= copy[:document] %></span><strong><%= copy[:document_value] %></strong></div>
+          <p><%= icon "circle-alert", size: 16 %> <%= copy[:mismatch] %></p>
+          <div><span><%= copy[:registry] %></span><strong><%= copy[:registry_value] %></strong></div>
+        </div>
+        <div><h3><%= items[2][:title] %></h3><p><%= items[2][:text] %></p></div>
+      </div>
+
+      <div class="value-item value-scale">
+        <div><h3><%= items[3][:title] %></h3><p><%= items[3][:text] %></p></div>
+        <div class="value-visual growth">
+          <svg viewBox="0 0 480 220" preserveAspectRatio="none" role="img" aria-label="<%= copy[:manual] %>, <%= copy[:automated] %>. <%= copy[:note] %>">
+            <defs><linearGradient id="growth-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7294ff" stop-opacity=".45"/><stop offset="1" stop-color="#7294ff" stop-opacity="0"/></linearGradient></defs>
+            <path fill="url(#growth-fill)" d="M0 206C150 190 320 176 480 168V206Z"/>
+            <path class="growth-manual" d="M0 206L480 22"/><path class="growth-automated" d="M0 206C150 190 320 176 480 168"/><path class="growth-axis" d="M0 207H480"/>
+          </svg>
+          <p class="growth-manual-label"><%= copy[:manual] %></p><p class="growth-automated-label"><%= copy[:automated] %></p>
+          <p class="growth-axis-label"><%= copy[:volume] %> <%= icon "arrow-right", size: 14 %></p>
+        </div>
+      </div>
+    </div>
+    <p class="note"><%= copy[:note] %></p>
+  </div>
+</section>

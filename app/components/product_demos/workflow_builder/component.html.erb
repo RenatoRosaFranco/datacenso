@@ -1,0 +1,27 @@
+<%# The risk selector changes which branch the policy takes. Pure CSS: see .workflow in demos.css. %>
+<% copy = t(".") %>
+<div class="workflow">
+  <fieldset class="workflow-risk">
+    <legend><%= copy[:simulate] %></legend>
+    <div class="segmented">
+      <% t(".levels").each do |level, label| %>
+        <label><input type="radio" name="workflow-risk" value="<%= level %>" <%= "checked" if level == :medium %>><span><%= label %></span></label>
+      <% end %>
+    </div>
+  </fieldset>
+  <div class="workflow-canvas">
+    <div class="workflow-node"><%= icon "webhook" %> <%= copy[:trigger] %></div>
+    <svg class="workflow-link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C50 50 50 25 100 25"/><path d="M0 50C50 50 50 75 100 75"/></svg>
+    <div class="workflow-pair">
+      <div class="workflow-node"><%= icon "building-2" %> <%= copy[:identity] %></div>
+      <div class="workflow-node"><%= icon "file-text" %> <%= copy[:documents] %></div>
+    </div>
+    <svg class="workflow-link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25C50 25 50 50 100 50"/><path d="M0 75C50 75 50 50 100 50"/></svg>
+    <div class="workflow-node workflow-condition"><%= icon "git-branch" %> <%= copy[:condition] %></div>
+    <svg class="workflow-link" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="to-approve" d="M0 50C50 50 50 25 100 25"/><path class="to-review" d="M0 50C50 50 50 75 100 75"/></svg>
+    <div class="workflow-pair">
+      <div class="workflow-node to-approve"><%= icon "check" %> <%= copy[:approve] %></div>
+      <div class="workflow-node to-review"><%= icon "user-round-check" %> <%= copy[:review] %></div>
+    </div>
+  </div>
+</div>

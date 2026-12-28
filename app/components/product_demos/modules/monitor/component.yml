@@ -1,0 +1,170 @@
+---
+br:
+  pt:
+    items:
+    - date: 26 fev
+      text: Atividade econômica incluída
+      type: Cadastro
+      level: low
+      risk: low
+      status: done
+      before: Transporte de carga
+      after: Transporte e armazenagem
+      action: Registrado sem impacto na política
+    - date: 04 mar
+      text: Certidão próxima do vencimento
+      type: Certidões
+      level: medium
+      risk: medium
+      status: done
+      before: Válida por mais 60 dias
+      after: Vence em 15 dias
+      action: Renovação solicitada à empresa
+    - date: '09 mar'
+      text: Nova inscrição em dívida ativa
+      type: Fiscal
+      level: high
+      risk: high
+      status: review
+      before: Nenhum débito localizado
+      after: Um débito inscrito
+      action: Verificação fiscal reaberta
+    - date: 13 mar
+      text: Débito regularizado
+      type: Fiscal
+      level: low
+      risk: medium
+      status: done
+      before: Um débito inscrito
+      after: Débito negociado
+      action: Analista confirmou o comprovante
+    - date: 16 mar
+      text: Possível correspondência descartada
+      type: Compliance
+      level: medium
+      risk: low
+      status: done
+      before: Nome semelhante em lista
+      after: Pessoa diferente, confirmado
+      action: Decisão registrada com justificativa
+    - date: 18 mar
+      text: Mudança na controladora
+      type: Societário
+      level: high
+      risk: high
+      status: new
+      before: Controladora com 60%
+      after: Controladora com 70%
+      action: Nova análise de beneficiários iniciada
+  en:
+    items:
+    - date: Feb 26
+      text: Business activity added
+      type: Registration
+      level: low
+      risk: low
+      status: done
+      before: Freight transport
+      after: Transport and storage
+      action: Recorded with no policy impact
+    - date: Mar 04
+      text: Certificate close to expiry
+      type: Certificates
+      level: medium
+      risk: medium
+      status: done
+      before: Valid for another 60 days
+      after: Expires in 15 days
+      action: Renewal requested from the company
+    - date: Mar 09
+      text: New federal tax debt entry
+      type: Tax
+      level: high
+      risk: high
+      status: review
+      before: No debts found
+      after: One debt on record
+      action: Tax verification reopened
+    - date: Mar 13
+      text: Debt settled
+      type: Tax
+      level: low
+      risk: medium
+      status: done
+      before: One debt on record
+      after: Debt under agreement
+      action: Analyst confirmed the receipt
+    - date: Mar 16
+      text: Possible match dismissed
+      type: Compliance
+      level: medium
+      risk: low
+      status: done
+      before: Similar name on a list
+      after: Different person, confirmed
+      action: Decision recorded with its reason
+    - date: Mar 18
+      text: Change in the parent company
+      type: Ownership
+      level: high
+      risk: high
+      status: new
+      before: Parent company with 60%
+      after: Parent company with 70%
+      action: New beneficial owner analysis started
+  es:
+    items:
+    - date: 26 feb
+      text: Actividad económica incluida
+      type: Registro
+      level: low
+      risk: low
+      status: done
+      before: Transporte de carga
+      after: Transporte y almacenaje
+      action: Registrado sin impacto en la política
+    - date: 04 mar
+      text: Certificado próximo a vencer
+      type: Certificados
+      level: medium
+      risk: medium
+      status: done
+      before: Válido por 60 días más
+      after: Vence en 15 días
+      action: Renovación solicitada a la empresa
+    - date: '09 mar'
+      text: Nueva deuda fiscal inscrita
+      type: Fiscal
+      level: high
+      risk: high
+      status: review
+      before: Ninguna deuda localizada
+      after: Una deuda inscrita
+      action: Verificación fiscal reabierta
+    - date: 13 mar
+      text: Deuda regularizada
+      type: Fiscal
+      level: low
+      risk: medium
+      status: done
+      before: Una deuda inscrita
+      after: Deuda negociada
+      action: Un analista confirmó el comprobante
+    - date: 16 mar
+      text: Posible coincidencia descartada
+      type: Compliance
+      level: medium
+      risk: low
+      status: done
+      before: Nombre semejante en lista
+      after: Persona diferente, confirmado
+      action: Decisión registrada con justificación
+    - date: 18 mar
+      text: Cambio en la controladora
+      type: Societario
+      level: high
+      risk: high
+      status: new
+      before: Controladora con 60%
+      after: Controladora con 70%
+      action: Nuevo análisis de beneficiarios iniciado

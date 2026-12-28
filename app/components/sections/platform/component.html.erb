@@ -1,0 +1,25 @@
+<section class="section platform" id="plataforma" aria-labelledby="plataforma-title">
+  <div class="container">
+    <%= render Ui::Heading::Component.new(title: t(".title"), lead: t(".lead"), id: "plataforma-title") %>
+    <div class="explorer" data-controller="tabs">
+      <div class="explorer-tabs" role="tablist" aria-label="<%= t(".tabs") %>">
+        <% products.each_with_index do |(key, product), index| %>
+          <button type="button" role="tab" id="tab-<%= key %>" aria-controls="painel-<%= key %>" aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>"
+            data-tabs-target="tab" data-action="tabs#select keydown->tabs#navigate"><%= icon SiteHelper::PRODUCT_ICONS[key], size: 18 %> <%= product[:name].delete_prefix("Datacenso ") %></button>
+        <% end %>
+      </div>
+      <% products.each_with_index do |(key, product), index| %>
+        <div class="explorer-panel" role="tabpanel" id="painel-<%= key %>" aria-labelledby="tab-<%= key %>" data-tabs-target="panel" <%= "hidden" unless index.zero? %>>
+          <div class="explorer-copy">
+            <h3><%= product[:name] %></h3>
+            <p><%= product[:description] %></p>
+            <ul class="check-list"><% product[:benefits].each do |benefit| %><li><%= icon "check" %> <%= benefit %></li><% end %></ul>
+            <%= link_to product_path(key), class: "text-link" do %><%= t(".link", name: product[:name].delete_prefix("Datacenso ")) %> <%= icon "arrow-right" %><% end %>
+          </div>
+          <div class="explorer-demo demo-<%= key %>"><div><%= render product_demo_component(key).new %></div></div>
+        </div>
+      <% end %>
+    </div>
+    <p class="note"><%= t("common.illustrative") %>.</p>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+br:
+  pt:
+    subject: Pessoa ou empresa
+    lists:
+    - Internacionais
+    - Nacionais
+    - PEP
+    clear: Sem correspondência
+    possible: Possível correspondência
+    footnote: Possíveis correspondências vão para um analista.
+  en:
+    subject: Person or company
+    lists:
+    - International
+    - National
+    - PEP
+    clear: No match
+    possible: Possible match
+    footnote: Possible matches go to an analyst.
+  es:
+    subject: Persona o empresa
+    lists:
+    - Internacionales
+    - Nacionales
+    - PEP
+    clear: Sin coincidencia
+    possible: Posible coincidencia
+    footnote: Las posibles coincidencias pasan a un analista.

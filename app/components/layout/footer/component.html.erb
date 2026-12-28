@@ -1,0 +1,61 @@
+<footer class="site-footer" aria-label="<%= t(".label") %>">
+  <div class="container">
+    <div class="footer-intro">
+      <%= render Ui::Logo::Component.new(show_suffix: false) %>
+      <p><%= t(".tagline") %></p>
+    </div>
+    <div class="footer-columns">
+      <div>
+        <h2><%= t(".platform") %></h2>
+        <ul>
+          <li><%= link_to t(".overview"), home_path(anchor: "plataforma") %></li>
+          <li><%= link_to t(".pricing"), home_path(anchor: "precos") %></li>
+          <% products.each do |key, product| %>
+            <li><%= link_to product[:name].delete_prefix("Datacenso "), product_path(key) %></li>
+          <% end %>
+        </ul>
+      </div>
+      <div>
+        <h2><%= t(".solutions") %></h2>
+        <ul>
+          <% solutions.each do |key, solution| %>
+            <li><%= link_to solution[:name], solution_path(key) %></li>
+          <% end %>
+        </ul>
+      </div>
+      <div>
+        <h2><%= t(".developers") %></h2>
+        <ul>
+          <li><%= link_to t(".documentation"), home_path(anchor: "desenvolvedores") %></li>
+          <li><%= link_to t(".api_reference"), home_path(anchor: "referencia-api") %></li>
+          <% %w[ sdks sandbox changelog status ].each do |page| %>
+            <li><%= render Ui::Soon::Component.new(label: t(".#{page}")) %></li>
+          <% end %>
+        </ul>
+      </div>
+      <div>
+        <h2><%= t(".company") %></h2>
+        <ul>
+          <% %w[ about blog careers ].each do |page| %>
+            <li><%= render Ui::Soon::Component.new(label: t(".#{page}")) %></li>
+          <% end %>
+          <li><%= link_to t(".contact"), demo_path(intent: "specialist") %></li>
+        </ul>
+      </div>
+      <div>
+        <h2><%= t(".legal") %></h2>
+        <ul>
+          <% %w[ privacy terms ].each do |page| %>
+            <li><%= render Ui::Soon::Component.new(label: t(".#{page}")) %></li>
+          <% end %>
+          <li><%= link_to t(".security"), home_path(anchor: "seguranca") %></li>
+          <li><%= link_to t(".data_protection"), home_path(anchor: "seguranca") %></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>© <%= Date.current.year %> Datacenso.ai. <%= t(".rights") %><br><%= t(".disclaimer") %></p>
+      <%= render Ui::LanguageSwitcher::Component.new %>
+    </div>
+  </div>
+</footer>

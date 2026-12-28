@@ -1,0 +1,107 @@
+---
+br:
+  pt:
+    title: Muitas fontes. Uma leitura confiável.
+    lead: A Datacenso.ai é projetada para consultar fontes públicas e privadas, normalizar
+      o que cada uma informa e preservar a origem do dado.
+    core: Perfil empresarial
+    statuses:
+      available: Disponível
+      planned: Planejada
+    items:
+    - name: Receita Federal
+      scope: Cadastro e quadro societário
+      status: planned
+    - name: SERPRO
+      scope: Dados cadastrais e fiscais
+      status: planned
+    - name: PGFN
+      scope: Dívida ativa da União
+      status: planned
+    - name: CNJ
+      scope: Processos judiciais
+      status: planned
+    - name: TST
+      scope: Débitos trabalhistas
+      status: planned
+    - name: Juntas Comerciais
+      scope: Atos societários
+      status: planned
+    - name: Portal da Transparência
+      scope: Sanções administrativas
+      status: planned
+    - name: Listas internacionais
+      scope: Sanções e restrições
+      status: planned
+    note: Hoje, todas as fontes acima são integrações planejadas. A menção não indica
+      parceria ou endosso das instituições.
+  en:
+    title: Many sources. One reliable reading.
+    lead: Datacenso.ai is designed to query public and private sources, normalize
+      what each one reports and preserve where the data came from.
+    core: Business profile
+    statuses:
+      available: Available
+      planned: Planned
+    items:
+    - name: Receita Federal
+      scope: Registration and partners
+      status: planned
+    - name: SERPRO
+      scope: Registration and tax data
+      status: planned
+    - name: PGFN
+      scope: Federal tax debt
+      status: planned
+    - name: CNJ
+      scope: Court proceedings
+      status: planned
+    - name: TST
+      scope: Labor debts
+      status: planned
+    - name: Juntas Comerciais
+      scope: Corporate filings
+      status: planned
+    - name: Portal da Transparência
+      scope: Administrative sanctions
+      status: planned
+    - name: International lists
+      scope: Sanctions and restrictions
+      status: planned
+    note: Today, all sources above are planned integrations. Being listed does not
+      indicate partnership or endorsement by the institutions.
+  es:
+    title: Muchas fuentes. Una lectura confiable.
+    lead: Datacenso.ai está diseñada para consultar fuentes públicas y privadas, normalizar
+      lo que cada una informa y preservar el origen del dato.
+    core: Perfil empresarial
+    statuses:
+      available: Disponible
+      planned: Planificada
+    items:
+    - name: Receita Federal
+      scope: Registro y socios
+      status: planned
+    - name: SERPRO
+      scope: Datos registrales y fiscales
+      status: planned
+    - name: PGFN
+      scope: Deuda fiscal federal
+      status: planned
+    - name: CNJ
+      scope: Procesos judiciales
+      status: planned
+    - name: TST
+      scope: Deudas laborales
+      status: planned
+    - name: Juntas Comerciais
+      scope: Actos societarios
+      status: planned
+    - name: Portal da Transparência
+      scope: Sanciones administrativas
+      status: planned
+    - name: Listas internacionales
+      scope: Sanciones y restricciones
+      status: planned
+    note: Hoy, todas las fuentes anteriores son integraciones planificadas. La mención
+      no indica alianza ni respaldo de las instituciones.

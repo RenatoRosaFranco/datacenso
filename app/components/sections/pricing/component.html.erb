@@ -1,0 +1,49 @@
+<%
+  copy = t(".")
+  catalog = Plan.for_catalog
+%>
+<section class="section pricing" id="precos" aria-labelledby="precos-title">
+  <div class="container">
+    <%= render Ui::Heading::Component.new(title: copy[:title], lead: copy[:lead], id: "precos-title", css: "heading-split") %>
+
+    <div class="pricing-board" data-controller="tabs">
+      <div class="pricing-modalities segmented" role="tablist" aria-label="<%= copy[:modalities_label] %>">
+        <% Plan.modalities.each_with_index do |modality, index| %>
+          <button type="button" role="tab" class="plan-name" id="tab-plano-<%= modality %>" aria-controls="painel-plano-<%= modality %>" aria-selected="<%= index.zero? %>" tabindex="<%= index.zero? ? 0 : -1 %>"
+            data-tabs-target="tab" data-action="tabs#select keydown->tabs#navigate"><%= copy[:plans][modality][:name] %></button>
+        <% end %>
+      </div>
+
+      <% Plan.modalities.each_with_index do |modality, index| %>
+        <% details = copy[:plans][modality] %>
+        <div class="pricing-panel" role="tabpanel" id="painel-plano-<%= modality %>" aria-labelledby="tab-plano-<%= modality %>" data-tabs-target="panel" <%= "hidden" unless index.zero? %>>
+          <p class="plan-text"><%= details[:text] %></p>
+          <div class="plan-periods">
+            <% Plan.periods.each do |period| %>
+              <% plan = catalog[[ modality, period ]] %>
+              <article class="plan-card <%= "is-pro" if modality == "pro" %>">
+                <p class="plan-period"><%= copy[:periods][period] %></p>
+                <p class="plan-price">
+                  <% if plan&.price&.to_d&.positive? %>
+                    <%= number_to_currency(plan.price, unit: "R$", separator: ",", delimiter: ".", format: "%u %n") %>
+                    <span><%= copy[:period_suffix][period] %></span>
+                  <% else %>
+                    <%= copy[:on_request] %>
+                  <% end %>
+                </p>
+                <ul class="check-list">
+                  <% details[:inclusions].each do |item| %>
+                    <li><%= icon "check", size: 16 %> <span><%= item %></span></li>
+                  <% end %>
+                </ul>
+                <%= link_to t("cta.demo"), demo_path, class: "button #{modality == "pro" ? "button-light" : "button-primary"}" %>
+              </article>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <p class="note"><%= copy[:note] %></p>
+  </div>
+</section>

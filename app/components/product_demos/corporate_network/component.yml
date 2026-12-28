@@ -1,0 +1,146 @@
+---
+br:
+  pt:
+    instruction: Selecione uma empresa ou pessoa. O sinal de mais revela novos vínculos.
+    kinds:
+      main: Empresa verificada
+      company: Empresa relacionada
+      person: Pessoa física
+      admin: Administradora
+    document: Documento
+    direct: Participação direta
+    indirect: Participação indireta
+    relation: Relação com a empresa
+    evidence: Evidência
+    none: Não possui
+    administers: administra
+    expand: revela novos vínculos
+    reset: Restaurar visualização
+    nodes:
+      aurora:
+        relation: Empresa analisada
+        evidence: Cadastro e contrato social
+      holding:
+        relation: Sócia controladora
+        evidence: Contrato social, cláusula 5ª
+      helena:
+        relation: Sócia e beneficiária final
+        evidence: Contrato social e atos da controladora
+      tomas:
+        relation: Beneficiário final por meio da controladora
+        evidence: Atos societários da controladora
+      renata:
+        relation: Administradora, sem participação
+        evidence: Contrato social, cláusula 7ª
+      armazens:
+        relation: Controlada pela Aurora Meridional
+        evidence: Quadro societário
+      cabosul:
+        relation: Vínculo indireto por sócio em comum
+        evidence: Quadro societário
+      porto:
+        relation: Controlada indireta
+        evidence: Quadro societário
+    ubo: Beneficiário final
+    highlight: Destacar beneficiários finais
+    expand_all: Expandir vínculos
+    legend: Legenda
+    ownership: Participação
+    management: Administração
+    title: Entenda quem está por trás de cada empresa.
+  en:
+    instruction: Select a company or person. The plus sign reveals new links.
+    kinds:
+      main: Verified company
+      company: Related company
+      person: Individual
+      admin: Administrator
+    document: Document
+    direct: Direct shareholding
+    indirect: Indirect shareholding
+    relation: Relationship to the company
+    evidence: Evidence
+    none: None
+    administers: manages
+    expand: reveals new links
+    reset: Reset view
+    nodes:
+      aurora:
+        relation: Company under analysis
+        evidence: Registration and articles of association
+      holding:
+        relation: Controlling partner
+        evidence: Articles of association, clause 5
+      helena:
+        relation: Partner and beneficial owner
+        evidence: Articles of association and parent company filings
+      tomas:
+        relation: Beneficial owner through the parent company
+        evidence: Parent company filings
+      renata:
+        relation: Administrator, no shareholding
+        evidence: Articles of association, clause 7
+      armazens:
+        relation: Controlled by Aurora Meridional
+        evidence: Partner registry
+      cabosul:
+        relation: Indirect link through a shared partner
+        evidence: Partner registry
+      porto:
+        relation: Indirectly controlled
+        evidence: Partner registry
+    ubo: Beneficial owner
+    highlight: Highlight beneficial owners
+    expand_all: Expand links
+    legend: Legend
+    ownership: Shareholding
+    management: Management
+    title: Understand who is behind every company.
+  es:
+    instruction: Seleccione una empresa o persona. El signo más revela nuevos vínculos.
+    kinds:
+      main: Empresa verificada
+      company: Empresa relacionada
+      person: Persona física
+      admin: Administradora
+    document: Documento
+    direct: Participación directa
+    indirect: Participación indirecta
+    relation: Relación con la empresa
+    evidence: Evidencia
+    none: No posee
+    administers: administra
+    expand: revela nuevos vínculos
+    reset: Restaurar visualización
+    nodes:
+      aurora:
+        relation: Empresa analizada
+        evidence: Registro y contrato social
+      holding:
+        relation: Socia controladora
+        evidence: Contrato social, cláusula 5ª
+      helena:
+        relation: Socia y beneficiaria final
+        evidence: Contrato social y actos de la controladora
+      tomas:
+        relation: Beneficiario final por medio de la controladora
+        evidence: Actos societarios de la controladora
+      renata:
+        relation: Administradora, sin participación
+        evidence: Contrato social, cláusula 7ª
+      armazens:
+        relation: Controlada por Aurora Meridional
+        evidence: Cuadro societario
+      cabosul:
+        relation: Vínculo indirecto por socio en común
+        evidence: Cuadro societario
+      porto:
+        relation: Controlada indirecta
+        evidence: Cuadro societario
+    ubo: Beneficiario final
+    highlight: Destacar beneficiarios finales
+    expand_all: Expandir vínculos
+    legend: Leyenda
+    ownership: Participación
+    management: Administración
+    title: Entienda quién está detrás de cada empresa.

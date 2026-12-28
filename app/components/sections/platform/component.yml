@@ -1,0 +1,20 @@
+---
+br:
+  pt:
+    title: Uma plataforma. Cada etapa da verificação.
+    lead: Nove produtos que funcionam sozinhos ou em conjunto, da primeira consulta
+      ao monitoramento contínuo.
+    tabs: Produtos da plataforma
+    link: Conhecer o %{name}
+  en:
+    title: One platform. Every step of verification.
+    lead: Nine products that work on their own or together, from the first lookup
+      to continuous monitoring.
+    tabs: Platform products
+    link: Explore %{name}
+  es:
+    title: Una plataforma. Cada etapa de la verificación.
+    lead: Nueve productos que funcionan solos o en conjunto, de la primera consulta
+      al monitoreo continuo.
+    tabs: Productos de la plataforma
+    link: Conocer %{name}

@@ -1,0 +1,9 @@
+---
+es:
+  states:
+    pending: Pendiente
+    running: En ejecución
+    completed: Concluido
+    verified: Verificado
+    clear: Sin coincidencias
+    review: Revisión necesaria

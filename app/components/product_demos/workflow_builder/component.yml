@@ -1,0 +1,38 @@
+---
+br:
+  pt:
+    trigger: Nova solicitação
+    identity: Verificar identidade
+    documents: Analisar documentos
+    condition: Avaliar risco
+    approve: Seguir conforme a política
+    review: Enviar para revisão humana
+    simulate: Simular nível de risco
+    levels:
+      low: Baixo
+      medium: Médio
+      high: Alto
+  en:
+    trigger: New request
+    identity: Verify identity
+    documents: Analyze documents
+    condition: Assess risk
+    approve: Proceed under policy
+    review: Send to human review
+    simulate: Simulate risk level
+    levels:
+      low: Low
+      medium: Medium
+      high: High
+  es:
+    trigger: Nueva solicitud
+    identity: Verificar identidad
+    documents: Analizar documentos
+    condition: Evaluar riesgo
+    approve: Seguir según la política
+    review: Enviar a revisión humana
+    simulate: Simular nivel de riesgo
+    levels:
+      low: Bajo
+      medium: Medio
+      high: Alto

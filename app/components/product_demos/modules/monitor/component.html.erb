@@ -1,0 +1,6 @@
+<% items = t(".items").values_at(5, 2, 1) %>
+<ol class="changes">
+  <% items.each do |event| %>
+    <li class="level-<%= event[:level] %>"><p><time><%= event[:date] %></time> <strong><%= event[:text] %></strong></p><p><s><%= event[:before] %></s> <%= icon "arrow-right", size: 14 %> <span><%= event[:after] %></span></p></li>
+  <% end %>
+</ol>

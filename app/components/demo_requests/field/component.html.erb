@@ -1,0 +1,15 @@
+<div class="field">
+  <%= @form.label @name do %>
+    <%= t("demo_form.#{@name}") %><% if @optional %> <span>(<%= t("demo_form.optional") %>)</span><% end %>
+  <% end %>
+  <% if @as == :select %>
+    <%= @form.select @name, @choices, { prompt: @prompt }, required: true, **input_options %>
+  <% elsif @as == :text_area %>
+    <%= @form.text_area @name, **input_options %>
+  <% elsif @as == :email_field %>
+    <%= @form.email_field @name, **input_options %>
+  <% else %>
+    <%= @form.text_field @name, **input_options %>
+  <% end %>
+  <% if error %><p class="field-error" id="<%= @name %>-error"><%= icon "circle-alert", size: 14 %> <%= error %></p><% end %>
+</div>

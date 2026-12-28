@@ -1,0 +1,18 @@
+<%# Hover or focus a node to trace its ownership path. The full explorer lives in the corporate graph section. %>
+<%
+  nodes = { tomas: [ "Tomás Vilela", 25, 14 ], helena: [ "Helena Prado", 75, 14 ], holding: [ "Meridional Part.", 25, 50 ], aurora: [ "Aurora Meridional", 50, 86 ] }
+  links = [ [ :tomas, :holding, "45%" ], [ :helena, :holding, "55%" ], [ :holding, :aurora, "70%" ], [ :helena, :aurora, "30%" ] ]
+%>
+<div class="mini-graph" data-controller="graph" role="group" aria-label="<%= t("products.graph.name") %>">
+  <svg aria-hidden="true">
+    <% links.each do |from, to, _| %>
+      <line x1="<%= nodes[from][1] %>%" y1="<%= nodes[from][2] %>%" x2="<%= nodes[to][1] %>%" y2="<%= nodes[to][2] %>%" data-graph-target="link" data-from="<%= from %>" data-to="<%= to %>"/>
+    <% end %>
+  </svg>
+  <% links.each do |from, to, label| %>
+    <span class="link-label" aria-hidden="true" data-graph-target="link" data-from="<%= from %>" data-to="<%= to %>" style="left: <%= (nodes[from][1] + nodes[to][1]) / 2.0 %>%; top: <%= (nodes[from][2] + nodes[to][2]) / 2.0 %>%"><%= label %></span>
+  <% end %>
+  <% nodes.each do |id, (name, x, y)| %>
+    <button type="button" class="mini-node <%= "is-main" if id == :aurora %>" aria-pressed="<%= id == :aurora %>" data-graph-target="node" data-id="<%= id %>" data-action="graph#select mouseenter->graph#select" style="left: <%= x %>%; top: <%= y %>%"><%= name %></button>
+  <% end %>
+</div>

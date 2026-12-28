@@ -1,0 +1,77 @@
+@font-face {
+  font-family: "Geist";
+  src: url("geist-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("geist-mono-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer tokens {
+  :root {
+    /* Brand */
+    --navy: #101d38;
+    --navy-raised: #182a52;
+    --blue: #315ce8;
+    --blue-dark: #2549c4;
+    --blue-bright: #7294ff;
+    --tint: #eef2fe;           /* blue wash for demo surfaces */
+    --tint-strong: #dce5ff;
+
+    /* Neutrals */
+    --white: #ffffff;
+    --surface: #f8f9fc;
+    --text: #101828;
+    --muted: #667085;
+    --muted-on-tint: #566079;  /* same role, passes AA on --tint */
+    --line: #e5e9f0;
+    --line-strong: #cbd3e1;
+
+    /* Operational states only */
+    --green: #16a34a;
+    --green-text: #12803b;
+    --amber: #d97706;
+    --amber-text: #a8570a;
+    --amber-wash: #fff8eb;
+    --red: #d92d20;
+    --red-text: #b42318;
+
+    /* Type */
+    --font: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --text-display: clamp(2.375rem, 1.35rem + 3.4vw, 3.8125rem);
+    --text-title: clamp(1.875rem, 1.3rem + 2vw, 2.875rem);
+    --text-lead: 1.125rem;
+    --text-small: .875rem;
+    --text-caption: .8125rem;
+
+    /* Shape and elevation */
+    --radius-small: 6px;
+    --radius: 10px;
+    --radius-stage: 20px;
+    --lift-1: 0 0 0 1px rgb(16 29 56 / 7%), 0 1px 2px rgb(16 29 56 / 5%);
+    --lift-2: 0 0 0 1px rgb(16 29 56 / 6%), 0 10px 28px -10px rgb(16 29 56 / 16%);
+
+    --section: clamp(44px, 5vw, 72px);
+    --gutter: clamp(20px, 4vw, 32px);
+    --header: 76px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
+  }
+
+  /* Dark surfaces remap the same roles */
+  .section-dark, .editor, .site-footer {
+    --text: #f3f6ff;
+    --muted: #a3b0cd;
+    --line: rgb(114 148 255 / 18%);
+    --line-strong: rgb(114 148 255 / 34%);
+    --green: #34d17a;
+    --green-text: #5ee095;
+    --amber: #f5a524;
+    --amber-text: #fbbf4d;
+  }
+}

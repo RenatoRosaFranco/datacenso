@@ -1,0 +1,14 @@
+---
+br:
+  pt:
+    title: Documentos complexos. Informações estruturadas.
+    lead: Cada informação extraída continua ligada ao trecho que a originou. Selecione
+      um campo para ver a evidência.
+  en:
+    title: Complex documents. Structured information.
+    lead: Every extracted detail stays linked to the excerpt it came from. Select
+      a field to see the evidence.
+  es:
+    title: Documentos complejos. Información estructurada.
+    lead: Cada dato extraído sigue ligado al fragmento que lo originó. Seleccione
+      un campo para ver la evidencia.

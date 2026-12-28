@@ -1,0 +1,56 @@
+<section class="demo-page">
+  <div class="container demo-layout">
+    <div>
+      <h1><%= t("demo_form.title") %></h1>
+      <p class="lead"><%= t("demo_form.lead") %></p>
+      <h2 class="h3"><%= t("demo_form.points_title") %></h2>
+      <ul class="check-list">
+        <% t("demo_form.points").each do |point| %>
+          <li><%= icon "check" %> <%= point %></li>
+        <% end %>
+      </ul>
+    </div>
+
+    <% if @notice %>
+      <div class="form-panel form-success" role="status">
+        <%= icon "check", size: 24 %>
+        <h2><%= @notice %></h2>
+        <p><%= t("demo_form.success.body") %></p>
+        <%= link_to t("demo_form.success.back"), home_path, class: "button button-secondary" %>
+      </div>
+    <% else %>
+      <%= form_with model: @demo_request, url: demo_path, class: "form-panel", html: { novalidate: true } do |form| %>
+        <% if @alert %><p class="form-alert" role="alert"><%= @alert %></p><% end %>
+        <% if @demo_request.errors.any? %>
+          <div class="form-alert" role="alert">
+            <p><%= t("demo_form.errors_title") %></p>
+            <ul>
+              <% @demo_request.errors.each do |error| %>
+                <li><a href="#demo_request_<%= error.attribute %>"><%= error.message %></a></li>
+              <% end %>
+            </ul>
+          </div>
+        <% end %>
+
+        <fieldset class="field">
+          <legend><%= t("demo_form.intent") %></legend>
+          <div class="radio-row">
+            <% DemoRequestOptions.intents.each do |intent| %>
+              <label><%= form.radio_button :intent, intent %> <%= t("demo_form.intents.#{intent}") %></label>
+            <% end %>
+          </div>
+        </fieldset>
+        <div class="field-pair">
+          <%= render DemoRequests::Field::Component.new(form: form, name: :name, placeholder: t("demo_form.placeholders.name"), autocomplete: "name", required: true, maxlength: 160) %>
+          <%= render DemoRequests::Field::Component.new(form: form, name: :company, placeholder: t("demo_form.placeholders.company"), autocomplete: "organization", required: true, maxlength: 160) %>
+        </div>
+        <%= render DemoRequests::Field::Component.new(form: form, name: :email, as: :email_field, placeholder: t("demo_form.placeholders.email"), autocomplete: "email", required: true, maxlength: 254) %>
+        <%= render DemoRequests::Field::Component.new(form: form, name: :segment, as: :select, choices: DemoRequestOptions.segments.map { |key| [ t("demo_form.segments.#{key}"), key ] }, prompt: t("demo_form.segment_prompt")) %>
+        <%= render DemoRequests::Field::Component.new(form: form, name: :message, as: :text_area, optional: true, placeholder: t("demo_form.placeholders.message"), rows: 4, maxlength: 2000) %>
+        <div class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <%= form.submit t("demo_form.submit"), class: "button button-primary", data: { turbo_submits_with: t("demo_form.submitting") } %>
+        <p class="note"><%= t("demo_form.privacy") %></p>
+      <% end %>
+    <% end %>
+  </div>
+</section>

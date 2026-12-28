@@ -1,0 +1,107 @@
+---
+br:
+  pt:
+    title: Mais negócios aprovados. Menos complexidade operacional.
+    lead: Bons clientes não deveriam esperar por tarefas que ninguém precisa fazer
+      à mão.
+    items:
+    - title: Acelere o onboarding empresarial
+      text: Cadastro, sócios, documentos e listas são verificados ao mesmo tempo,
+        sem fila entre áreas.
+    - title: Reduza o trabalho operacional
+      text: O que está dentro da política segue. Sua equipe recebe apenas o que pede
+        julgamento.
+    - title: Identifique riscos e inconsistências
+      text: Cada documento é comparado com o cadastro. O que não coincide aparece
+        com a origem indicada.
+    - title: Escale suas operações de compliance
+      text: A carteira cresce sem que o esforço de análise precise crescer no mesmo
+        ritmo.
+    steps:
+    - Cadastro
+    - Sócios
+    - Documentos
+    - Listas
+    - Análise
+    sequence: Uma etapa por vez
+    parallel: Etapas em paralelo
+    routine: Seguem conforme a política
+    exception: Chegam ao analista
+    document: Contrato social
+    document_value: Assinatura conjunta de dois administradores
+    registry: Cadastro
+    registry_value: Uma administradora registrada
+    mismatch: Não coincide
+    manual: Processo manual
+    automated: Com automação
+    volume: Volume de verificações
+    note: Representações conceituais, sem dados medidos.
+  en:
+    title: More business approved. Less operational complexity.
+    lead: Good clients should not wait for tasks nobody needs to do by hand.
+    items:
+    - title: Speed up business onboarding
+      text: Registration, partners, documents and watchlists are checked at the same
+        time, with no queue between teams.
+    - title: Reduce operational work
+      text: What fits the policy moves on. Your team receives only what takes judgment.
+    - title: Identify risks and inconsistencies
+      text: Each document is compared with the registry. Whatever does not match appears
+        with its source.
+    - title: Scale your compliance operations
+      text: The portfolio grows without analysis effort having to grow at the same
+        pace.
+    steps:
+    - Registry
+    - Partners
+    - Documents
+    - Watchlists
+    - Analysis
+    sequence: One step at a time
+    parallel: Steps in parallel
+    routine: Proceed under policy
+    exception: Reach the analyst
+    document: Articles of association
+    document_value: Joint signature of two administrators
+    registry: Registry
+    registry_value: One administrator on record
+    mismatch: Does not match
+    manual: Manual process
+    automated: With automation
+    volume: Verification volume
+    note: Conceptual representations, with no measured data.
+  es:
+    title: Más negocios aprobados. Menos complejidad operativa.
+    lead: Los buenos clientes no deberían esperar por tareas que nadie necesita hacer
+      a mano.
+    items:
+    - title: Acelere el onboarding empresarial
+      text: Registro, socios, documentos y listas se verifican al mismo tiempo, sin
+        filas entre áreas.
+    - title: Reduzca el trabajo operativo
+      text: Lo que cumple la política avanza. Su equipo recibe solo lo que exige criterio.
+    - title: Identifique riesgos e inconsistencias
+      text: Cada documento se compara con el registro. Lo que no coincide aparece
+        con su origen.
+    - title: Escale sus operaciones de compliance
+      text: La cartera crece sin que el esfuerzo de análisis tenga que crecer al mismo
+        ritmo.
+    steps:
+    - Registro
+    - Socios
+    - Documentos
+    - Listas
+    - Análisis
+    sequence: Una etapa por vez
+    parallel: Etapas en paralelo
+    routine: Avanzan según la política
+    exception: Llegan al analista
+    document: Contrato social
+    document_value: Firma conjunta de dos administradores
+    registry: Registro
+    registry_value: Una administradora registrada
+    mismatch: No coincide
+    manual: Proceso manual
+    automated: Con automatización
+    volume: Volumen de verificaciones
+    note: Representaciones conceptuales, sin datos medidos.

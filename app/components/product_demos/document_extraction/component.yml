@@ -1,0 +1,89 @@
+---
+br:
+  pt:
+    file: contrato-social.pdf
+    page: Página %{n}
+    page_short: p. %{n}
+    fields_title: Dados extraídos
+    confidence: Confiança da extração
+    levels:
+      high: Alta
+      medium: Média
+    labels:
+      name: Razão social
+      capital: Capital social
+      partners: Sócios
+      shares: Participações societárias
+      admin: Administradores
+      powers: Poderes de representação
+      founded: Data de constituição
+    issue_title: Inconsistência identificada
+    issue: O contrato exige a assinatura conjunta de dois administradores, mas nomeia
+      apenas uma.
+    clause: Página %{page}, cláusula %{clause}ª
+    match: Coincide com o cadastro
+    mismatch: Diverge do cadastro
+    origin: Origem
+    check: Conferência
+    route:
+    - Motivo registrado
+    - Evidências anexadas
+    - Analista notificado
+  en:
+    file: contrato-social.pdf
+    page: Page %{n}
+    page_short: p. %{n}
+    fields_title: Extracted data
+    confidence: Extraction confidence
+    levels:
+      high: High
+      medium: Medium
+    labels:
+      name: Legal name
+      capital: Share capital
+      partners: Partners
+      shares: Shareholdings
+      admin: Administrators
+      powers: Signing authority
+      founded: Date founded
+    issue_title: Inconsistency found
+    issue: The articles require the joint signature of two administrators but appoint
+      only one.
+    clause: Page %{page}, clause %{clause}
+    match: Matches the registry
+    mismatch: Differs from the registry
+    origin: Origin
+    check: Cross-check
+    route:
+    - Reason recorded
+    - Evidence attached
+    - Analyst notified
+  es:
+    file: contrato-social.pdf
+    page: Página %{n}
+    page_short: p. %{n}
+    fields_title: Datos extraídos
+    confidence: Confianza de la extracción
+    levels:
+      high: Alta
+      medium: Media
+    labels:
+      name: Razón social
+      capital: Capital social
+      partners: Socios
+      shares: Participaciones societarias
+      admin: Administradores
+      powers: Poderes de representación
+      founded: Fecha de constitución
+    issue_title: Inconsistencia identificada
+    issue: El contrato exige la firma conjunta de dos administradores, pero nombra
+      solo una.
+    clause: Página %{page}, cláusula %{clause}ª
+    match: Coincide con el registro
+    mismatch: Difiere del registro
+    origin: Origen
+    check: Comprobación
+    route:
+    - Motivo registrado
+    - Evidencias adjuntas
+    - Analista notificado

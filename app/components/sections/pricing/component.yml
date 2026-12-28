@@ -1,0 +1,116 @@
+---
+br:
+  pt:
+    title: Planos para o volume da sua operação.
+    lead: Inicial cobre a verificação essencial. Pro acrescenta documentos, risco,
+      compliance, monitoramento e grafo.
+    modalities_label: Modalidade do plano
+    periods_label: Período de cobrança
+    periods:
+      monthly: Mensal
+      quarterly: Trimestral
+      semiannual: Semestral
+      annual: Anual
+    period_suffix:
+      monthly: por mês
+      quarterly: por trimestre
+      semiannual: por semestre
+      annual: por ano
+    on_request: Sob consulta
+    note: Os valores comerciais são confirmados na demonstração. A API ainda não
+      está aberta ao público.
+    plans:
+      inicial:
+        name: Inicial
+        text: Para começar a verificar empresas com o fluxo essencial.
+        inclusions:
+        - Verificação cadastral e de legitimidade
+        - Dados empresariais normalizados
+        - Onboarding de clientes PJ
+      pro:
+        name: Pro
+        text: Para operações que precisam analisar documento, risco e estrutura
+          societária no mesmo fluxo.
+        inclusions:
+        - Tudo do plano Inicial
+        - Extração e validação de documentos
+        - Sinais de risco e inconsistências
+        - Compliance e listas restritivas
+        - Monitoramento contínuo
+        - Grafo societário e workflows
+  en:
+    title: Plans for the volume of your operation.
+    lead: Inicial covers essential verification. Pro adds documents, risk, compliance,
+      monitoring and graph.
+    modalities_label: Plan modality
+    periods_label: Billing period
+    periods:
+      monthly: Monthly
+      quarterly: Quarterly
+      semiannual: Semiannual
+      annual: Annual
+    period_suffix:
+      monthly: per month
+      quarterly: per quarter
+      semiannual: per semester
+      annual: per year
+    on_request: On request
+    note: Commercial terms are confirmed in the demo. The API is not open to the
+      public yet.
+    plans:
+      inicial:
+        name: Inicial
+        text: To start verifying companies with the essential flow.
+        inclusions:
+        - Registry and legitimacy checks
+        - Normalized business data
+        - Business customer onboarding
+      pro:
+        name: Pro
+        text: For operations that need to review documents, risk and ownership
+          structure in the same flow.
+        inclusions:
+        - Everything in Inicial
+        - Document extraction and validation
+        - Risk signals and inconsistencies
+        - Compliance and watchlists
+        - Continuous monitoring
+        - Ownership graph and workflows
+  es:
+    title: Planes para el volumen de su operación.
+    lead: Inicial cubre la verificación esencial. Pro suma documentos, riesgo,
+      compliance, monitoreo y grafo.
+    modalities_label: Modalidad del plan
+    periods_label: Período de cobro
+    periods:
+      monthly: Mensual
+      quarterly: Trimestral
+      semiannual: Semestral
+      annual: Anual
+    period_suffix:
+      monthly: por mes
+      quarterly: por trimestre
+      semiannual: por semestre
+      annual: por año
+    on_request: A consultar
+    note: Los valores comerciales se confirman en la demostración. La API aún no
+      está abierta al público.
+    plans:
+      inicial:
+        name: Inicial
+        text: Para empezar a verificar empresas con el flujo esencial.
+        inclusions:
+        - Verificación registral y de legitimidad
+        - Datos empresariales normalizados
+        - Onboarding de clientes PJ
+      pro:
+        name: Pro
+        text: Para operaciones que necesitan revisar documento, riesgo y estructura
+          societaria en el mismo flujo.
+        inclusions:
+        - Todo lo del plan Inicial
+        - Extracción y validación de documentos
+        - Señales de riesgo e inconsistencias
+        - Compliance y listas restrictivas
+        - Monitoreo continuo
+        - Grafo societario y workflows

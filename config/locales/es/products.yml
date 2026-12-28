@@ -1,0 +1,110 @@
+---
+es:
+  products:
+    verify:
+      name: Datacenso Verify
+      menu: Existencia, registro y legitimidad
+      description: Verifique la identidad, existencia, situación registral y legitimidad
+        de empresas.
+      slug: verify
+      receives: CNPJ (registro empresarial)
+      delivers: Identidad y situación confirmadas, con evidencias
+      benefits:
+      - Confirme existencia y situación registral antes de avanzar
+      - Compare la actividad declarada con el registro
+      - Reciba el motivo siempre que algo requiera revisión
+    onboard:
+      name: Datacenso Onboard
+      menu: Registro y validación de nuevos clientes
+      description: Automatice el registro y la validación de nuevos clientes empresariales.
+      slug: onboard
+      receives: Solicitud del cliente
+      delivers: Registro validado y listo para decidir
+      benefits:
+      - Pida solo los documentos que exige su política
+      - Muestre al cliente en qué etapa está
+      - Reduzca los correos para completar registros
+    data:
+      name: Datacenso Data
+      menu: Datos empresariales normalizados
+      description: Acceda a información empresarial normalizada mediante una infraestructura
+        unificada.
+      slug: data
+      receives: Registros de fuentes diferentes
+      delivers: Un perfil empresarial normalizado
+      benefits:
+      - Trabaje con un formato único para todas las fuentes
+      - Sepa de dónde vino cada campo y cuándo se recopiló
+      - Consulte el mismo perfil en pantalla o por API
+    documents:
+      name: Datacenso Documents
+      menu: Extracción y validación de documentos
+      description: Extraiga, interprete y valide información de documentos empresariales
+        con inteligencia artificial.
+      slug: documents
+      receives: Contratos, poderes y certificados
+      delivers: Campos estructurados ligados al fragmento original
+      benefits:
+      - Extraiga socios, capital y poderes de representación
+      - Vuelva al fragmento de origen con un clic
+      - Encuentre divergencias entre documento y registro
+    risk:
+      name: Datacenso Risk
+      menu: Inconsistencias y señales de riesgo
+      description: Identifique inconsistencias, señales de riesgo e información relevante
+        para el análisis empresarial.
+      slug: risk
+      receives: Datos, documentos y vínculos
+      delivers: Señales de riesgo explicadas por categoría
+      benefits:
+      - Vea qué elevó el riesgo, y no solo una nota
+      - Separe el ruido de las señales que piden análisis
+      - Aplique criterios propios a cada operación
+    compliance:
+      name: Datacenso Compliance
+      menu: Due diligence y listas restrictivas
+      description: Ejecute verificaciones de cumplimiento, due diligence y consultas
+        a listas restrictivas.
+      slug: compliance
+      receives: Empresa, socios y administradores
+      delivers: Control registrado persona por persona
+      benefits:
+      - Consulte listas restrictivas en un solo proceso
+      - Trate posibles coincidencias con contexto
+      - Conserve el registro de cada consulta
+    monitor:
+      name: Datacenso Monitor
+      menu: Alertas sobre cambios empresariales
+      description: Siga los cambios empresariales y reciba notificaciones sobre eventos
+        relevantes.
+      slug: monitor
+      receives: Empresas de su cartera
+      delivers: Alertas con el antes y el después
+      benefits:
+      - Sepa cuándo cambian socios, dirección o situación
+      - Siga los certificados antes de su vencimiento
+      - Reabra verificaciones cuando la política lo exija
+    graph:
+      name: Datacenso Graph
+      menu: Estructuras societarias y vínculos
+      description: Visualice estructuras societarias, participaciones y relaciones
+        empresariales.
+      slug: graph
+      receives: Cuadros societarios y actos
+      delivers: Mapa de control y beneficiarios finales
+      benefits:
+      - Recorra participaciones directas e indirectas
+      - Identifique quién controla la empresa
+      - Descubra vínculos entre clientes, socios y proveedores
+    workflows:
+      name: Datacenso Workflows
+      menu: Procesos según su política
+      description: Configure procesos de verificación personalizados de acuerdo con
+        las políticas de su organización.
+      slug: workflows
+      receives: La política de su organización
+      delivers: Un proceso ejecutable y auditable
+      benefits:
+      - Combine verificaciones sin depender de código
+      - Defina cuándo una persona debe revisar
+      - Conserve versiones de las reglas aplicadas

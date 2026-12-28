@@ -1,0 +1,21 @@
+<section class="section security" id="seguranca" aria-labelledby="seguranca-title">
+  <div class="container">
+    <div class="security-layout">
+      <%= render Ui::Heading::Component.new(title: t(".title"), lead: t(".lead"), id: "seguranca-title") %>
+      <figure class="trail" aria-label="<%= t("common.illustrative") %>">
+        <ol>
+          <% t(".trail").each do |step| %>
+            <li><span><%= step[:label] %></span><strong><%= step[:value] %></strong><small><%= step[:meta] %></small></li>
+          <% end %>
+        </ol>
+        <figcaption class="note"><%= t("common.illustrative") %></figcaption>
+      </figure>
+    </div>
+    <dl class="principles">
+      <% t(".items").each do |item| %>
+        <div><dt><%= item[:name] %></dt><dd><%= item[:text] %></dd><dd class="principle-status is-<%= item[:status] %>"><%= t(".statuses.#{item[:status]}") %></dd></div>
+      <% end %>
+    </dl>
+    <p class="note"><%= t(".note") %></p>
+  </div>
+</section>

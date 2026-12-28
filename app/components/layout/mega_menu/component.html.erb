@@ -1,0 +1,6 @@
+<li class="<%= @css %>" data-menu-target="item" data-action="pointerenter->menu#hover pointerleave->menu#leave focusout->menu#focusout">
+  <button type="button" class="nav-item" aria-expanded="false" aria-controls="<%= @id %>" data-action="menu#toggle" <%= tag.attributes("aria-label": @aria_label) if @aria_label %>>
+    <%= icon @icon, size: 16 if @icon %><%= @label %> <%= icon "chevron-down", size: 14, css: "nav-chevron" %>
+  </button>
+  <div id="<%= @id %>" class="mega-panel" hidden><%= content %></div>
+</li>

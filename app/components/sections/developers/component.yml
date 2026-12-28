@@ -1,0 +1,176 @@
+---
+br:
+  pt:
+    title: Uma API. Toda a inteligência empresarial.
+    lead: Crie uma verificação com uma chamada, receba eventos enquanto os agentes
+      trabalham e leia um resultado estruturado.
+    statuses:
+      example: Exemplo disponível
+      planned: Planejado
+    features:
+    - name: Referência da API
+      text: Endpoints e eventos conceituais
+      status: example
+    - name: Webhooks
+      text: Um evento a cada mudança de estado
+      status: planned
+    - name: Processamento assíncrono
+      text: Verificações longas sem bloquear sua aplicação
+      status: planned
+    - name: Idempotência
+      text: Reenvios seguros, sem duplicidade
+      status: planned
+    - name: Sandbox
+      text: Empresas fictícias para testar cada cenário
+      status: planned
+    - name: SDKs
+      text: Bibliotecas para as principais linguagens
+      status: planned
+    concept: A API ainda não está aberta. Endpoints, SDKs e respostas são exemplos
+      conceituais e podem mudar até o lançamento.
+    reference:
+      title: Referência conceitual da API
+      hide: Ocultar documentação
+      endpoints_title: Endpoints
+      events_title: Eventos de webhook
+      endpoints:
+      - method: POST
+        path: "/v1/verifications"
+        text: Inicia uma verificação empresarial
+      - method: GET
+        path: "/v1/verifications/{id}"
+        text: Consulta estado e resultado
+      - method: GET
+        path: "/v1/verifications/{id}/evidence"
+        text: Lista as evidências e suas fontes
+      - method: POST
+        path: "/v1/documents"
+        text: Envia um documento para extração
+      - method: POST
+        path: "/v1/monitors"
+        text: Ativa o monitoramento de uma empresa
+      events:
+      - name: verification.completed
+        text: Todas as etapas foram concluídas
+      - name: verification.review_required
+        text: Um caso precisa de revisão humana
+      - name: monitor.change_detected
+        text: Uma mudança relevante foi identificada
+      idempotency: Envie o cabeçalho Idempotency-Key em requisições POST para repetir
+        uma chamada com segurança após uma falha de rede.
+  en:
+    title: One API. All your business intelligence.
+    lead: Create a verification with one call, receive events while the agents work
+      and read a structured result.
+    statuses:
+      example: Example available
+      planned: Planned
+    features:
+    - name: API reference
+      text: Conceptual endpoints and events
+      status: example
+    - name: Webhooks
+      text: One event for every state change
+      status: planned
+    - name: Asynchronous processing
+      text: Long verifications without blocking your application
+      status: planned
+    - name: Idempotency
+      text: Safe retries, without duplicates
+      status: planned
+    - name: Sandbox
+      text: Fictional companies to test every scenario
+      status: planned
+    - name: SDKs
+      text: Libraries for the main languages
+      status: planned
+    concept: The API is not open yet. Endpoints, SDKs and responses are conceptual
+      examples and may change before launch.
+    reference:
+      title: Conceptual API reference
+      hide: Hide the documentation
+      endpoints_title: Endpoints
+      events_title: Webhook events
+      endpoints:
+      - method: POST
+        path: "/v1/verifications"
+        text: Starts a business verification
+      - method: GET
+        path: "/v1/verifications/{id}"
+        text: Returns state and result
+      - method: GET
+        path: "/v1/verifications/{id}/evidence"
+        text: Lists evidence and its sources
+      - method: POST
+        path: "/v1/documents"
+        text: Submits a document for extraction
+      - method: POST
+        path: "/v1/monitors"
+        text: Starts monitoring a company
+      events:
+      - name: verification.completed
+        text: All steps have finished
+      - name: verification.review_required
+        text: A case needs human review
+      - name: monitor.change_detected
+        text: A relevant change was found
+      idempotency: Send the Idempotency-Key header on POST requests to safely repeat
+        a call after a network failure.
+  es:
+    title: Una API. Toda la inteligencia empresarial.
+    lead: Cree una verificación con una llamada, reciba eventos mientras los agentes
+      trabajan y lea un resultado estructurado.
+    statuses:
+      example: Ejemplo disponible
+      planned: Planificado
+    features:
+    - name: Referencia de la API
+      text: Endpoints y eventos conceptuales
+      status: example
+    - name: Webhooks
+      text: Un evento en cada cambio de estado
+      status: planned
+    - name: Procesamiento asíncrono
+      text: Verificaciones largas sin bloquear su aplicación
+      status: planned
+    - name: Idempotencia
+      text: Reenvíos seguros, sin duplicidad
+      status: planned
+    - name: Sandbox
+      text: Empresas ficticias para probar cada escenario
+      status: planned
+    - name: SDKs
+      text: Bibliotecas para los principales lenguajes
+      status: planned
+    concept: La API aún no está abierta. Los endpoints, SDKs y respuestas son ejemplos
+      conceptuales y pueden cambiar hasta el lanzamiento.
+    reference:
+      title: Referencia conceptual de la API
+      hide: Ocultar documentación
+      endpoints_title: Endpoints
+      events_title: Eventos de webhook
+      endpoints:
+      - method: POST
+        path: "/v1/verifications"
+        text: Inicia una verificación empresarial
+      - method: GET
+        path: "/v1/verifications/{id}"
+        text: Consulta estado y resultado
+      - method: GET
+        path: "/v1/verifications/{id}/evidence"
+        text: Lista las evidencias y sus fuentes
+      - method: POST
+        path: "/v1/documents"
+        text: Envía un documento para extracción
+      - method: POST
+        path: "/v1/monitors"
+        text: Activa el monitoreo de una empresa
+      events:
+      - name: verification.completed
+        text: Todas las etapas concluyeron
+      - name: verification.review_required
+        text: Un caso requiere revisión humana
+      - name: monitor.change_detected
+        text: Se identificó un cambio relevante
+      idempotency: Envíe el encabezado Idempotency-Key en solicitudes POST para repetir
+        una llamada con seguridad tras un fallo de red.
