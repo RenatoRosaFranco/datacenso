@@ -48,8 +48,20 @@
         <%= render DemoRequests::Field::Component.new(form: form, name: :segment, as: :select, choices: DemoRequestOptions.segments.map { |key| [ t("demo_form.segments.#{key}"), key ] }, prompt: t("demo_form.segment_prompt")) %>
         <%= render DemoRequests::Field::Component.new(form: form, name: :message, as: :text_area, optional: true, placeholder: t("demo_form.placeholders.message"), rows: 4, maxlength: 2000) %>
         <div class="trap" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <% if recaptcha_enabled? %>
+          <%= recaptcha_v3(action: RecaptchaSettings::ACTION, turbo: true) %>
+        <% end %>
         <%= form.submit t("demo_form.submit"), class: "button button-primary", data: { turbo_submits_with: t("demo_form.submitting") } %>
         <p class="note"><%= t("demo_form.privacy") %></p>
+        <% if recaptcha_enabled? %>
+          <p class="note">
+            <%= t("demo_form.recaptcha_privacy") %>
+            <%= link_to t("demo_form.recaptcha_privacy_policy"), "https://policies.google.com/privacy", rel: "noopener noreferrer", target: "_blank" %>
+            <%= t("demo_form.recaptcha_privacy_and") %>
+            <%= link_to t("demo_form.recaptcha_terms"), "https://policies.google.com/terms", rel: "noopener noreferrer", target: "_blank" %>
+            <%= t("demo_form.recaptcha_privacy_suffix") %>
+          </p>
+        <% end %>
       <% end %>
     <% end %>
   </div>

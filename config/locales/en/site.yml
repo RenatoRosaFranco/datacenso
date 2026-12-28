@@ -7,8 +7,8 @@ en:
       description: Automate business verification, onboarding, document intelligence
         and compliance with AI agents and data from trusted sources.
     demo:
-      title: Book a demo | Datacenso.ai
-      description: Talk to the Datacenso.ai team about KYB, business onboarding and
+      title: Book a demo | Datacenso
+      description: Talk to the Datacenso team about KYB, business onboarding and
         compliance automation for your operation.
   common:
     skip: Skip to content
@@ -23,7 +23,7 @@ en:
     team: Talk to our team
     docs: Explore the documentation
   demo_form:
-    title: See Datacenso.ai applied to your process
+    title: See Datacenso applied to your process
     lead: Tell us how your company verifies clients, partners or suppliers today.
       The conversation starts from your current flow.
     points_title: What we cover
@@ -51,6 +51,12 @@ en:
     submit: Send request
     submitting: Sending...
     privacy: We will use this data only to respond to your request.
+    recaptcha_failed: We could not confirm this submission. Reload the page and try again.
+    recaptcha_privacy: This form is protected by reCAPTCHA. The Google
+    recaptcha_privacy_policy: Privacy Policy
+    recaptcha_privacy_and: and
+    recaptcha_terms: Terms of Service
+    recaptcha_privacy_suffix: apply.
     errors_title: Check the highlighted fields
     rate_limited: Too many attempts in a short time. Wait a minute and try again.
     success:
