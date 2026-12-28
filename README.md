@@ -56,6 +56,19 @@ bin/rails runner 'DemoRequest.order(created_at: :desc).limit(20).each { |r| puts
 
 `SITE_URL` define a origem usada em canonical, Open Graph, sitemap e JSON-LD (padrão: `https://datacenso.ai`). O endereço do sitemap em `public/robots.txt` é fixo.
 
+No Render, cadastre:
+
+| Variável | Uso |
+| --- | --- |
+| `DATABASE_URL` | URL interna do Postgres. Cache, fila e cable usam essa mesma URL |
+| `RAILS_MASTER_KEY` | Conteúdo de `config/master.key` |
+| `SITE_URL` | Origem pública do site |
+| `CACHE_DATABASE_URL` | Opcional, se o cache ficar em outro banco |
+| `QUEUE_DATABASE_URL` | Opcional, se a fila ficar em outro banco |
+| `CABLE_DATABASE_URL` | Opcional, se o cable ficar em outro banco |
+
+O modelo está em `.env.example`.
+
 ## Conteúdo ilustrativo
 
 Empresas, pessoas, CNPJs (com dígitos verificadores inválidos) e documentos são fictícios. API, integrações e controles de segurança são descritos como conceito, intenção ou compromisso. Revise esses textos quando algo for lançado.
