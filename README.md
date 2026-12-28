@@ -7,7 +7,7 @@ Site institucional da Datacenso.ai em Rails 8.1, com Propshaft, importmap, Turbo
 ```bash
 bin/setup      # dependências, banco de dados (PostgreSQL) e hooks do Git
 bin/dev        # http://localhost:3000
-bin/ci         # estilo, segurança e testes
+bin/ci         # os mesmos passos do GitHub Actions: estilo, segurança e testes
 bin/rspec      # suíte de testes
 ```
 
@@ -23,7 +23,7 @@ O Overcommit aplica essas regras no commit e no push:
 | Tipos | `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`, `build` |
 | Commit | `tipo: descricao no imperativo`, por exemplo `feat: add the pricing section` |
 | `main` | sem commit direto; force-push e exclusão bloqueados |
-| Antes do commit | RuboCop e a suíte RSpec |
+| Antes do commit | RuboCop, Brakeman, bundler-audit, importmap audit e a suíte RSpec |
 
 Na primeira vez, ou depois de mudar `.overcommit.yml` ou `.git-hooks/`, rode `bundle exec overcommit --sign`.
 
