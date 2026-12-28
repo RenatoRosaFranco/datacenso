@@ -8,8 +8,8 @@ es:
         documental y compliance con agentes de inteligencia artificial y datos de
         fuentes confiables.
     demo:
-      title: Agendar una demostración | Datacenso.ai
-      description: Converse con el equipo de Datacenso.ai sobre KYB, onboarding empresarial
+      title: Agendar una demostración | Datacenso
+      description: Converse con el equipo de Datacenso sobre KYB, onboarding empresarial
         y automatización de compliance para su operación.
   common:
     skip: Ir al contenido
@@ -24,7 +24,7 @@ es:
     team: Hablar con nuestro equipo
     docs: Explorar documentación
   demo_form:
-    title: Vea Datacenso.ai aplicada a su proceso
+    title: Vea Datacenso aplicada a su proceso
     lead: Cuéntenos cómo su empresa verifica clientes, socios o proveedores hoy. La
       conversación parte de su flujo actual.
     points_title: Qué cubrimos en la conversación
@@ -52,6 +52,12 @@ es:
     submit: Enviar solicitud
     submitting: Enviando...
     privacy: Usaremos estos datos solo para responder a su solicitud.
+    recaptcha_failed: No fue posible confirmar el envío. Recargue la página e inténtelo de nuevo.
+    recaptcha_privacy: Este formulario está protegido por reCAPTCHA. Se aplican la
+    recaptcha_privacy_policy: Política de Privacidad
+    recaptcha_privacy_and: y los
+    recaptcha_terms: Términos de Servicio
+    recaptcha_privacy_suffix: de Google.
     errors_title: Revise los campos indicados
     rate_limited: Demasiados intentos en poco tiempo. Espere un minuto y vuelva a
       enviar.

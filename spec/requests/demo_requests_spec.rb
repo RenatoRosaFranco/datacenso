@@ -4,6 +4,7 @@ RSpec.describe "Demo requests", type: :request do
   let(:valid_params) do
     attributes_for(:demo_request).slice(:name, :email, :company, :segment, :intent, :message)
   end
+  let(:recaptcha_token) { "a" * Recaptcha.configuration.response_minimum }
 
   describe "GET /demonstracao" do
     it "preselects segment and intent from the link" do
@@ -12,6 +13,15 @@ RSpec.describe "Demo requests", type: :request do
       expect(response).to have_http_status(:ok)
       expect(html).to have_css("option[selected][value=fintechs]")
       expect(html).to have_css("input[type=radio][value=specialist][checked]")
+    end
+
+    it "renders the reCAPTCHA field when keys are configured" do
+      Recaptcha.with_configuration(site_key: "site-key", secret_key: "secret-key", skip_verify_env: []) do
+        get "/demonstracao"
+
+        expect(html).to have_css("input[name='g-recaptcha-response-data[demo_request]']", visible: :hidden)
+        expect(html).to have_css("script[src*='recaptcha']", visible: :all)
+      end
     end
   end
 
@@ -48,6 +58,37 @@ RSpec.describe "Demo requests", type: :request do
       }.not_to change(DemoRequest, :count)
 
       expect(response).to redirect_to("/demonstracao")
+    end
+
+    it "rejects a submission when reCAPTCHA verification fails" do
+      Recaptcha.with_configuration(site_key: "site-key", secret_key: "secret-key", skip_verify_env: []) do
+        expect {
+          post "/demonstracao", params: { demo_request: valid_params }
+        }.not_to change(DemoRequest, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(html).to have_css("[role=alert]", text: /confirmar o envio/)
+      end
+    end
+
+    it "stores a request after reCAPTCHA verification succeeds" do
+      Recaptcha.with_configuration(site_key: "site-key", secret_key: "secret-key", skip_verify_env: []) do
+        allow(Recaptcha).to receive(:api_verification_free).and_return(
+          "success" => true,
+          "score" => 0.9,
+          "action" => "demo_request",
+          "hostname" => "www.example.com"
+        )
+
+        expect {
+          post "/demonstracao", params: {
+            demo_request: valid_params,
+            "g-recaptcha-response-data" => { "demo_request" => recaptcha_token }
+          }
+        }.to change(DemoRequest, :count).by(1)
+
+        expect(response).to redirect_to("/demonstracao")
+      end
     end
   end
 end

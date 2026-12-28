@@ -11,6 +11,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "jbuilder"
 gem "view_component", "~> 4.25"
+gem "recaptcha"
 
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 

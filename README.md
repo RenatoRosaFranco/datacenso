@@ -66,8 +66,11 @@ No Render, cadastre:
 | `CACHE_DATABASE_URL` | Opcional, se o cache ficar em outro banco |
 | `QUEUE_DATABASE_URL` | Opcional, se a fila ficar em outro banco |
 | `CABLE_DATABASE_URL` | Opcional, se o cable ficar em outro banco |
+| `RECAPTCHA_SITE_KEY` | Chave pública do reCAPTCHA v3 no formulário de demonstração |
+| `RECAPTCHA_SECRET_KEY` | Chave secreta usada para validar o token no servidor |
+| `RECAPTCHA_MIN_SCORE` | Opcional. Nota mínima do reCAPTCHA v3 (padrão: `0.5`) |
 
-O modelo está em `.env.example`.
+O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas.
 
 ## Conteúdo ilustrativo
 

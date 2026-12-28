@@ -4,4 +4,8 @@ class Pages::Demo::Component < ApplicationComponent
     @notice = notice
     @alert = alert
   end
+
+  def recaptcha_enabled?
+    RecaptchaSettings.enabled?
+  end
 end
