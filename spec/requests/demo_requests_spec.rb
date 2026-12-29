@@ -71,6 +71,22 @@ RSpec.describe "Demo requests", type: :request do
       end
     end
 
+    it "does not crash when RECAPTCHA_MIN_SCORE is invalid" do
+      previous = ENV["RECAPTCHA_MIN_SCORE"]
+      ENV["RECAPTCHA_MIN_SCORE"] = "no"
+
+      Recaptcha.with_configuration(site_key: "site-key", secret_key: "secret-key", skip_verify_env: []) do
+        expect {
+          post "/demonstracao", params: { demo_request: valid_params }
+        }.not_to change(DemoRequest, :count)
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(html).to have_css("[role=alert]", text: /confirmar o envio/)
+      end
+    ensure
+      ENV["RECAPTCHA_MIN_SCORE"] = previous
+    end
+
     it "stores a request after reCAPTCHA verification succeeds" do
       Recaptcha.with_configuration(site_key: "site-key", secret_key: "secret-key", skip_verify_env: []) do
         allow(Recaptcha).to receive(:api_verification_free).and_return(
