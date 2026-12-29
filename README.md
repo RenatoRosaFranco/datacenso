@@ -75,6 +75,8 @@ No Render, cadastre:
 
 O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas. Sem `GOOGLE_ANALYTICS_ID`, o site não carrega a tag do Google. Sem `ROLLBAR_ACCESS_TOKEN`, o Rollbar não envia erros.
 
+Em desenvolvimento, copie `.env.example` para `.env`, preencha `ROLLBAR_ACCESS_TOKEN` e abra `http://localhost:3000/rollbar/test`. Essa rota existe só em development e dispara um erro de teste para o Rollbar.
+
 ## Conteúdo ilustrativo
 
 Empresas, pessoas, CNPJs (com dígitos verificadores inválidos) e documentos são fictícios. API, integrações e controles de segurança são descritos como conceito, intenção ou compromisso. Revise esses textos quando algo for lançado.
