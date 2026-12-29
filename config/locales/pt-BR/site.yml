@@ -3,7 +3,7 @@ pt-BR:
   seo:
     og_locale: pt_BR
     home:
-      title: Datacenso.ai | Verificação Empresarial, KYB e Compliance com IA
+      title: Datacenso | Verificação Empresarial, KYB e Compliance com IA
       description: Automatize verificações empresariais, onboarding, inteligência
         documental e compliance com agentes de inteligência artificial e dados de
         fontes confiáveis.
@@ -16,7 +16,7 @@ pt-BR:
     soon: Em breve
     language: Idioma
     illustrative: Demonstração ilustrativa com dados fictícios
-    home_label: Datacenso.ai, página inicial
+    home_label: Datacenso, página inicial
   cta:
     demo: Agendar demonstração
     explore: Explorar a plataforma
@@ -95,5 +95,10 @@ pt-BR:
               inclusion: Selecione uma opção.
             message:
               too_long: Use até %{count} caracteres.
+  chat:
+    invalid: Escreva uma pergunta para continuar.
+    unavailable: O chat ainda não está disponível. Agende uma demonstração para falar com a equipe.
+    failed: Não foi possível responder agora. Tente novamente.
+    rate_limited: Muitas mensagens em pouco tempo. Aguarde alguns minutos e tente novamente.
   errors:
     format: "%{message}"

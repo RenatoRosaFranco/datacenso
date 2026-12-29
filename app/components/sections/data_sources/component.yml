@@ -2,7 +2,7 @@
 br:
   pt:
     title: Muitas fontes. Uma leitura confiável.
-    lead: A Datacenso.ai é projetada para consultar fontes públicas e privadas, normalizar
+    lead: A Datacenso é projetada para consultar fontes públicas e privadas, normalizar
       o que cada uma informa e preservar a origem do dado.
     core: Perfil empresarial
     statuses:
@@ -37,7 +37,7 @@ br:
       parceria ou endosso das instituições.
   en:
     title: Many sources. One reliable reading.
-    lead: Datacenso.ai is designed to query public and private sources, normalize
+    lead: Datacenso is designed to query public and private sources, normalize
       what each one reports and preserve where the data came from.
     core: Business profile
     statuses:
@@ -72,7 +72,7 @@ br:
       indicate partnership or endorsement by the institutions.
   es:
     title: Muchas fuentes. Una lectura confiable.
-    lead: Datacenso.ai está diseñada para consultar fuentes públicas y privadas, normalizar
+    lead: Datacenso está diseñada para consultar fuentes públicas y privadas, normalizar
       lo que cada una informa y preservar el origen del dato.
     core: Perfil empresarial
     statuses:

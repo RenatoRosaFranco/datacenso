@@ -9,6 +9,7 @@ module SiteHelper
 
   def home_path(locale: I18n.locale, **options) = site_route(:home, locale, **options)
   def demo_path(locale: I18n.locale, **options) = site_route(:demo, locale, **options)
+  def chat_path(locale: I18n.locale, **options) = site_route(:chat, locale, **options)
 
   def solution_path(key, locale: I18n.locale)
     site_route(:solution, locale, slug: I18n.t("solutions.#{key}.slug", locale: locale))
@@ -48,11 +49,11 @@ module SiteHelper
     {
       "@context": "https://schema.org",
       "@graph": [
-        { "@type": "Organization", "@id": organization_id, name: "Datacenso.ai", url: site_url, logo: site_url("/icon.png"),
+        { "@type": "Organization", "@id": organization_id, name: "Datacenso", url: site_url, logo: site_url("/icon.png"),
           description: t("seo.home.description") },
-        { "@type": "WebSite", "@id": website_id, name: "Datacenso.ai", url: site_url(home_path),
+        { "@type": "WebSite", "@id": website_id, name: "Datacenso", url: site_url(home_path),
           inLanguage: I18n.locale.to_s, publisher: { "@id": organization_id } },
-        { "@type": "SoftwareApplication", name: "Datacenso.ai", url: site_url(home_path), applicationCategory: "BusinessApplication",
+        { "@type": "SoftwareApplication", name: "Datacenso", url: site_url(home_path), applicationCategory: "BusinessApplication",
           operatingSystem: "Web", inLanguage: I18n.locale.to_s, description: t("seo.home.description"),
           featureList: products.values.pluck(:name), publisher: { "@id": organization_id } }
       ]

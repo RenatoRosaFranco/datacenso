@@ -9,7 +9,7 @@ en:
       automates: Business account opening, KYB and beneficial ownership
       title: Business onboarding for fintechs, from CNPJ to decision
       lead: Business clients expect to open an account quickly. Your team needs to
-        know who they are, who controls them and who can sign. Datacenso.ai runs these
+        know who they are, who controls them and who can sign. Datacenso runs these
         checks in a single flow.
       products:
       - onboard
@@ -47,7 +47,7 @@ en:
       automates: Business records, signing authority and watchlists
       title: Centralized business verification for financial institutions
       lead: Onboarding, legal and compliance teams often analyze the same company
-        in separate systems. Datacenso.ai brings the checks together and keeps the
+        in separate systems. Datacenso brings the checks together and keeps the
         origin of every piece of evidence.
       products:
       - verify
@@ -83,7 +83,7 @@ en:
       description: Validate sellers and business partners at scale.
       automates: Seller registration, business activity and representation
       title: Seller validation for growing marketplaces
-      lead: Every new seller brings a company to verify. Datacenso.ai handles simple
+      lead: Every new seller brings a company to verify. Datacenso handles simple
         cases automatically and points your team to the records that need attention.
       products:
       - onboard
@@ -119,7 +119,7 @@ en:
       automates: Due diligence on assignors, debtors and economic groups
       title: Business due diligence for FIDCs and securitization companies
       lead: Assessing assignors and debtors in Brazilian receivables funds means crossing
-        registration, ownership, certificates and lawsuits. Datacenso.ai organizes
+        registration, ownership, certificates and lawsuits. Datacenso organizes
         this material into a structured file.
       products:
       - graph
@@ -154,7 +154,7 @@ en:
       description: Automate supplier approval and monitoring.
       automates: Approval, certificates and contract follow-up
       title: Supplier approval and continuous monitoring
-      lead: Certificates expire, partners change and records go stale. Datacenso.ai
+      lead: Certificates expire, partners change and records go stale. Datacenso
         verifies suppliers on entry and follows what changes during the contract.
       products:
       - verify
@@ -190,7 +190,7 @@ en:
       automates: Embedded verification by API, webhooks and your own rules
       title: Business verification embedded in your B2B platform
       lead: Your customer does not have to leave your product to verify a company.
-        Datacenso.ai provides the infrastructure and you keep the experience.
+        Datacenso provides the infrastructure and you keep the experience.
       products:
       - data
       - verify
@@ -225,7 +225,7 @@ en:
       automates: Accreditation, business activity and beneficial ownership
       title: Merchant accreditation and KYB for payments companies
       lead: Accrediting a merchant means confirming the company, its activity and
-        who controls it. Datacenso.ai runs these steps and follows later changes.
+        who controls it. Datacenso runs these steps and follows later changes.
       products:
       - onboard
       - compliance
@@ -260,7 +260,7 @@ en:
       automates: Policyholder identity, activity and controllers
       title: Business verification for insurers
       lead: 'Underwriting a commercial risk starts with knowing the company: what
-        it does, where it operates and who controls it. Datacenso.ai brings those
+        it does, where it operates and who controls it. Datacenso brings those
         answers together with their source evidence.'
       products:
       - verify

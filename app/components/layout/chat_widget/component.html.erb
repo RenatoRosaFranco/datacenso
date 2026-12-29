@@ -1,0 +1,93 @@
+<div
+  class="chat-widget"
+  data-controller="chat"
+  data-chat-url-value="<%= chat_path %>"
+  data-chat-you-value="<%= t(".you") %>"
+  data-chat-assistant-value="<%= t(".assistant") %>"
+  data-chat-sending-value="<%= t(".sending") %>"
+  data-chat-failed-value="<%= t(".failed") %>"
+  data-chat-open-label-value="<%= t(".open") %>"
+  data-chat-close-label-value="<%= t(".close") %>"
+>
+  <section
+    id="chat-panel"
+    class="chat-panel"
+    hidden
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="chat-title"
+    data-chat-target="panel"
+  >
+    <header class="chat-header">
+      <div class="chat-header-brand">
+        <span class="chat-avatar" aria-hidden="true"><%= render Ui::Mark::Component.new %></span>
+        <div>
+          <h2 id="chat-title"><%= t(".title") %></h2>
+          <p><%= t(".subtitle") %></p>
+        </div>
+      </div>
+      <button type="button" class="chat-close" data-action="chat#close" aria-label="<%= t(".close") %>">
+        <%= icon "x", size: 18 %>
+      </button>
+    </header>
+
+    <div class="chat-log" data-chat-target="log" role="log" aria-live="polite" aria-relevant="additions">
+      <section class="chat-faqs" aria-label="<%= t(".faqs_title") %>">
+        <p class="chat-faqs-title"><%= t(".faqs_title") %></p>
+        <div
+          class="chat-faqs-track"
+          data-chat-target="faqsTrack"
+          data-action="pointerdown->chat#startFaqsDrag pointermove->chat#dragFaqs pointerup->chat#endFaqsDrag pointercancel->chat#endFaqsDrag"
+        >
+          <% t(".faqs").each do |faq| %>
+            <button
+              type="button"
+              class="chat-faq"
+              data-action="chat#ask"
+              data-chat-question-param="<%= faq[:question] %>"
+            >
+              <strong><%= faq[:question] %></strong>
+              <span><%= faq[:answer] %></span>
+            </button>
+          <% end %>
+        </div>
+      </section>
+    </div>
+
+    <template data-chat-target="avatar">
+      <span class="chat-avatar" aria-hidden="true"><%= render Ui::Mark::Component.new %></span>
+    </template>
+
+    <form class="chat-form" data-action="submit->chat#send">
+      <label class="sr-only" for="chat-input"><%= t(".placeholder") %></label>
+      <div class="chat-composer">
+        <textarea
+          id="chat-input"
+          name="message"
+          rows="1"
+          maxlength="1000"
+          placeholder="<%= t(".placeholder") %>"
+          data-chat-target="input"
+          data-action="keydown.enter->chat#submitOnEnter"
+        ></textarea>
+        <button type="submit" class="chat-send" data-chat-target="submit" aria-label="<%= t(".send") %>">
+          <%= icon "send", size: 16 %>
+        </button>
+      </div>
+    </form>
+    <p class="chat-privacy"><%= t(".privacy") %></p>
+  </section>
+
+  <button
+    type="button"
+    class="chat-launcher"
+    data-chat-target="launcher"
+    data-action="chat#toggle"
+    aria-expanded="false"
+    aria-controls="chat-panel"
+    aria-label="<%= t(".open") %>"
+  >
+    <span data-chat-target="openIcon"><%= icon "message-square", size: 24 %></span>
+    <span data-chat-target="closeIcon" hidden><%= icon "x", size: 24 %></span>
+  </button>
+</div>

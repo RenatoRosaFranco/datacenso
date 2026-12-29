@@ -3,7 +3,7 @@ en:
   seo:
     og_locale: en_US
     home:
-      title: Datacenso.ai | Business Verification, KYB and AI Compliance for Brazil
+      title: Datacenso | Business Verification, KYB and AI Compliance for Brazil
       description: Automate business verification, onboarding, document intelligence
         and compliance with AI agents and data from trusted sources.
     demo:
@@ -15,7 +15,7 @@ en:
     soon: Coming soon
     language: Language
     illustrative: Illustrative demo with fictional data
-    home_label: Datacenso.ai, home page
+    home_label: Datacenso, home page
   cta:
     demo: Book a demo
     explore: Explore the platform
@@ -94,5 +94,10 @@ en:
               inclusion: Select an option.
             message:
               too_long: Use up to %{count} characters.
+  chat:
+    invalid: Write a question to continue.
+    unavailable: Chat is not available yet. Book a demo to talk to the team.
+    failed: Could not reply right now. Try again.
+    rate_limited: Too many messages in a short time. Wait a few minutes and try again.
   errors:
     format: "%{message}"

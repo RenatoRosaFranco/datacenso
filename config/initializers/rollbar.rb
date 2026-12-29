@@ -12,7 +12,7 @@ Rollbar.configure do |config|
   config.scrub_fields = (
     config.scrub_fields + %i[
       passwd password password_confirmation secret confirm_password secret_token
-      token _key crypt salt certificate otp ssn cvv cvc email
+      token _key crypt salt certificate otp ssn cvv cvc email message messages
     ]
   ).uniq
   config.exception_level_filters.merge!(
