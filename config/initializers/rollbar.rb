@@ -6,7 +6,7 @@ Rollbar.configure do |config|
   config.access_token = access_token
   config.enabled = !Rails.env.test? && access_token.present?
   config.environment = ENV["ROLLBAR_ENV"].presence || Rails.env
-  config.code_version = ENV["RENDER_GIT_COMMIT"].presence
+  config.code_version = ENV["GIT_SHA"].presence || ENV["RENDER_GIT_COMMIT"].presence
   config.enable_rails_error_subscriber = false
   config.person_method = nil
   config.scrub_fields = (

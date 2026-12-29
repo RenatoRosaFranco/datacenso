@@ -44,6 +44,7 @@ end
 group :development do
   gem "web-console"
   gem "overcommit", require: false
+  gem "dotenv-rails"
 end
 
 group :test do
