@@ -5,8 +5,8 @@ RSpec.describe "Rollbar configuration" do
     expect(Rollbar.configuration.enabled).to be(false)
   end
 
-  it "reports through the Rails error subscriber" do
-    expect(Rollbar.configuration.enable_rails_error_subscriber).to be(true)
+  it "lets the Rack middleware report unhandled request errors with request data" do
+    expect(Rollbar.configuration.enable_rails_error_subscriber).to be(false)
   end
 
   it "ignores missing pages so expected 404s stay out of Rollbar" do
