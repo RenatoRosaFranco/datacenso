@@ -70,8 +70,10 @@ No Render, cadastre:
 | `RECAPTCHA_SECRET_KEY` | Chave secreta usada para validar o token no servidor |
 | `RECAPTCHA_MIN_SCORE` | Opcional. Nota mínima do reCAPTCHA v3 (padrão: `0.5`) |
 | `GOOGLE_ANALYTICS_ID` | Opcional. ID do contêiner do Google Tag Manager (`GTM-XXXXXXXX`) |
+| `ROLLBAR_ACCESS_TOKEN` | Token `post_server_item` do Rollbar. Sem ele, o envio de erros fica desligado |
+| `ROLLBAR_ENV` | Opcional. Ambiente reportado ao Rollbar. Sem ele, o app usa `Rails.env` |
 
-O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas. Sem `GOOGLE_ANALYTICS_ID`, o site não carrega a tag do Google.
+O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas. Sem `GOOGLE_ANALYTICS_ID`, o site não carrega a tag do Google. Sem `ROLLBAR_ACCESS_TOKEN`, o Rollbar não envia erros.
 
 ## Conteúdo ilustrativo
 
