@@ -17,6 +17,7 @@ Rails.application.routes.draw do
       get "#{site[:solutions]}/:slug", to: "solutions#show", as: :solution
       get site[:demo], to: "demo_requests#new", as: :demo
       post site[:demo], to: "demo_requests#create", as: nil
+      post "chat", to: "chat_messages#create", as: :chat
     end
   end
 

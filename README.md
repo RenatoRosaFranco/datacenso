@@ -72,8 +72,10 @@ No Render, cadastre:
 | `GOOGLE_ANALYTICS_ID` | Opcional. ID do contêiner do Google Tag Manager (`GTM-XXXXXXXX`) |
 | `ROLLBAR_ACCESS_TOKEN` | Token `post_server_item` do Rollbar. Sem ele, o envio de erros fica desligado |
 | `ROLLBAR_ENV` | Opcional. Ambiente reportado ao Rollbar. Sem ele, o app usa `Rails.env` |
+| `OPENAI_API_KEY` | Chave da OpenAI usada pelo chat do site. Sem ela, o widget informa que o chat ainda não está disponível |
+| `OPENAI_MODEL` | Opcional. Modelo da OpenAI (padrão: `gpt-4o-mini`) |
 
-O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas. Sem `GOOGLE_ANALYTICS_ID`, o site não carrega a tag do Google. Sem `ROLLBAR_ACCESS_TOKEN`, o Rollbar não envia erros.
+O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas. Sem `GOOGLE_ANALYTICS_ID`, o site não carrega a tag do Google. Sem `ROLLBAR_ACCESS_TOKEN`, o Rollbar não envia erros. Sem `OPENAI_API_KEY`, o chat do site não consulta a OpenAI.
 
 Em desenvolvimento, copie `.env.example` para `.env`, preencha `ROLLBAR_ACCESS_TOKEN` e abra `http://localhost:3000/rollbar/test`. Essa rota existe só em development e dispara um erro de teste para o Rollbar.
 

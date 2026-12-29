@@ -9,6 +9,7 @@ module SiteHelper
 
   def home_path(locale: I18n.locale, **options) = site_route(:home, locale, **options)
   def demo_path(locale: I18n.locale, **options) = site_route(:demo, locale, **options)
+  def chat_path(locale: I18n.locale, **options) = site_route(:chat, locale, **options)
 
   def solution_path(key, locale: I18n.locale)
     site_route(:solution, locale, slug: I18n.t("solutions.#{key}.slug", locale: locale))

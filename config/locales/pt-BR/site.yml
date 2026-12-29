@@ -95,5 +95,10 @@ pt-BR:
               inclusion: Selecione uma opção.
             message:
               too_long: Use até %{count} caracteres.
+  chat:
+    invalid: Escreva uma pergunta para continuar.
+    unavailable: O chat ainda não está disponível. Agende uma demonstração para falar com a equipe.
+    failed: Não foi possível responder agora. Tente novamente.
+    rate_limited: Muitas mensagens em pouco tempo. Aguarde alguns minutos e tente novamente.
   errors:
     format: "%{message}"

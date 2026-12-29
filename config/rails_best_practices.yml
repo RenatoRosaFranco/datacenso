@@ -30,6 +30,7 @@ RemoveUnusedMethodsInHelpersCheck:
     - SiteHelper#headline
     - SiteHelper#product_demo_component
     - SiteHelper#alternate_path
+    - SiteHelper#chat_path
     - UiHelper#state_mark
     - UiHelper#run_item
     - UiHelper#highlight_code

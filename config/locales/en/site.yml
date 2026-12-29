@@ -94,5 +94,10 @@ en:
               inclusion: Select an option.
             message:
               too_long: Use up to %{count} characters.
+  chat:
+    invalid: Write a question to continue.
+    unavailable: Chat is not available yet. Book a demo to talk to the team.
+    failed: Could not reply right now. Try again.
+    rate_limited: Too many messages in a short time. Wait a few minutes and try again.
   errors:
     format: "%{message}"

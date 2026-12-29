@@ -1,0 +1,74 @@
+---
+br:
+  pt:
+    title: Assistente Datacenso
+    subtitle: Tire dúvidas sobre verificação, KYB e compliance.
+    open: Abrir chat
+    close: Fechar chat
+    faqs_title: Dúvidas frequentes
+    faqs:
+      - question: O que a Datacenso faz?
+        answer: Automatiza verificação empresarial, onboarding e compliance com dados e documentos.
+      - question: Como funciona o KYB?
+        answer: Confere existência, cadastro, estrutura societária e sinais de risco da empresa.
+      - question: Dá para verificar fornecedores?
+        answer: Sim. O fluxo cobre clientes, parceiros e fornecedores conforme a sua política.
+      - question: Existe integração por API?
+        answer: Sim. A plataforma entra no seu produto por API ou por workflows.
+      - question: Como agendar uma demonstração?
+        answer: Use o formulário de demonstração para falar com a equipe sobre o seu processo.
+    placeholder: Escreva sua pergunta
+    send: Enviar
+    sending: Enviando
+    you: Você
+    assistant: Datacenso
+    privacy: As mensagens são enviadas à OpenAI para gerar a resposta. Evite dados pessoais ou documentos.
+    failed: Não foi possível responder agora. Tente novamente.
+  en:
+    title: Datacenso assistant
+    subtitle: Ask about verification, KYB and compliance.
+    open: Open chat
+    close: Close chat
+    faqs_title: Frequent questions
+    faqs:
+      - question: What does Datacenso do?
+        answer: It automates business verification, onboarding and compliance with data and documents.
+      - question: How does KYB work?
+        answer: It checks company existence, registration, ownership structure and risk signals.
+      - question: Can we verify suppliers?
+        answer: Yes. The flow covers customers, partners and suppliers according to your policy.
+      - question: Is there an API integration?
+        answer: Yes. The platform can enter your product through an API or workflows.
+      - question: How do I book a demo?
+        answer: Use the demo form to talk to the team about your process.
+    placeholder: Write your question
+    send: Send
+    sending: Sending
+    you: You
+    assistant: Datacenso
+    privacy: Messages are sent to OpenAI to generate a reply. Avoid personal data or documents.
+    failed: Could not reply right now. Try again.
+  es:
+    title: Asistente Datacenso
+    subtitle: Consulte sobre verificación, KYB y compliance.
+    open: Abrir chat
+    close: Cerrar chat
+    faqs_title: Preguntas frecuentes
+    faqs:
+      - question: ¿Qué hace Datacenso?
+        answer: Automatiza la verificación empresarial, el onboarding y el compliance con datos y documentos.
+      - question: ¿Cómo funciona el KYB?
+        answer: Revisa existencia, registro, estructura societaria y señales de riesgo de la empresa.
+      - question: ¿Se pueden verificar proveedores?
+        answer: Sí. El flujo cubre clientes, socios y proveedores según su política.
+      - question: ¿Hay integración por API?
+        answer: Sí. La plataforma entra en su producto por API o por workflows.
+      - question: ¿Cómo agendar una demostración?
+        answer: Use el formulario de demostración para hablar con el equipo sobre su proceso.
+    placeholder: Escriba su pregunta
+    send: Enviar
+    sending: Enviando
+    you: Usted
+    assistant: Datacenso
+    privacy: Los mensajes se envían a OpenAI para generar la respuesta. Evite datos personales o documentos.
+    failed: No fue posible responder ahora. Inténtelo de nuevo.
