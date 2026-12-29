@@ -1,4 +1,4 @@
-<% content_for :title, "#{@product[:name]} | Datacenso.ai" %>
+<% content_for :title, "#{@product[:name]} | Datacenso" %>
 <% content_for :description, "#{@product[:description]} #{@product[:benefits].first}." %>
 
 <%= render Pages::Product::Component.new(key: @key, product: @product) %>

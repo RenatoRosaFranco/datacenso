@@ -17,7 +17,7 @@ class OpenaiChat
 
   SYSTEM_PROMPTS = {
     "pt-BR" => <<~PROMPT.squish,
-      Você é o assistente do site da Datacenso.ai, uma plataforma de verificação
+      Você é o assistente do site da Datacenso, uma plataforma de verificação
       empresarial, KYB, onboarding, inteligência documental e compliance para o
       Brasil. Responda em português, de forma objetiva. Explique produtos como
       Verify, Onboard, Data, Documents, Risk, Compliance, Monitor, Graph e
@@ -27,7 +27,7 @@ class OpenaiChat
       demonstração no site. Recuse pedidos fora desse contexto.
     PROMPT
     "en" => <<~PROMPT.squish,
-      You are the Datacenso.ai website assistant. Datacenso.ai is a business
+      You are the Datacenso website assistant. Datacenso is a business
       verification, KYB, onboarding, document intelligence and compliance
       platform for Brazil. Answer in English, briefly. Explain products such as
       Verify, Onboard, Data, Documents, Risk, Compliance, Monitor, Graph and
@@ -37,7 +37,7 @@ class OpenaiChat
       site. Decline requests outside this context.
     PROMPT
     "es" => <<~PROMPT.squish
-      Eres el asistente del sitio de Datacenso.ai, una plataforma de verificación
+      Eres el asistente del sitio de Datacenso, una plataforma de verificación
       empresarial, KYB, onboarding, inteligencia documental y compliance para
       Brasil. Responde en español, de forma breve. Explica productos como
       Verify, Onboard, Data, Documents, Risk, Compliance, Monitor, Graph y

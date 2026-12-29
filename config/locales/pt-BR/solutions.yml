@@ -9,7 +9,7 @@ pt-BR:
       automates: Abertura de conta PJ, KYB e beneficiário final
       title: Onboarding empresarial para fintechs, do CNPJ à decisão
       lead: Clientes PJ esperam abrir conta com rapidez. Sua equipe precisa saber
-        quem são, quem os controla e quem pode assinar. A Datacenso.ai executa essas
+        quem são, quem os controla e quem pode assinar. A Datacenso executa essas
         verificações em um só fluxo.
       products:
       - onboard
@@ -46,7 +46,7 @@ pt-BR:
       automates: Cadastro PJ, poderes de representação e listas restritivas
       title: Verificação empresarial centralizada para instituições financeiras
       lead: Cadastro, jurídico e compliance costumam analisar a mesma empresa em sistemas
-        separados. A Datacenso.ai reúne as verificações e mantém a origem de cada
+        separados. A Datacenso reúne as verificações e mantém a origem de cada
         evidência.
       products:
       - verify
@@ -83,7 +83,7 @@ pt-BR:
       description: Valide vendedores e parceiros comerciais em escala.
       automates: Cadastro de vendedores, atividade econômica e representação
       title: Validação de vendedores para marketplaces em crescimento
-      lead: Cada novo vendedor traz uma empresa para verificar. A Datacenso.ai trata
+      lead: Cada novo vendedor traz uma empresa para verificar. A Datacenso trata
         os casos simples de forma automática e direciona sua equipe aos cadastros
         que pedem atenção.
       products:
@@ -120,7 +120,7 @@ pt-BR:
       automates: Due diligence de cedentes, sacados e grupos econômicos
       title: Due diligence empresarial para FIDCs e securitizadoras
       lead: Avaliar cedentes e sacados exige cruzar cadastro, estrutura societária,
-        certidões e processos. A Datacenso.ai organiza esse material em um dossiê
+        certidões e processos. A Datacenso organiza esse material em um dossiê
         estruturado.
       products:
       - graph
@@ -156,7 +156,7 @@ pt-BR:
       description: Automatize a homologação e o monitoramento de fornecedores.
       automates: Homologação, certidões e acompanhamento contratual
       title: Homologação e monitoramento contínuo de fornecedores
-      lead: Certidões vencem, sócios mudam e cadastros ficam desatualizados. A Datacenso.ai
+      lead: Certidões vencem, sócios mudam e cadastros ficam desatualizados. A Datacenso
         verifica o fornecedor na entrada e acompanha o que muda durante o contrato.
       products:
       - verify
@@ -193,7 +193,7 @@ pt-BR:
       automates: Verificação incorporada por API, webhooks e regras próprias
       title: Verificação empresarial incorporada à sua plataforma B2B
       lead: Seu cliente não precisa sair do seu produto para verificar uma empresa.
-        A Datacenso.ai oferece a infraestrutura e você mantém a experiência.
+        A Datacenso oferece a infraestrutura e você mantém a experiência.
       products:
       - data
       - verify
@@ -229,7 +229,7 @@ pt-BR:
       automates: Credenciamento, atividade econômica e beneficiário final
       title: Credenciamento e KYB para empresas de pagamentos
       lead: Credenciar um estabelecimento exige confirmar a empresa, a atividade e
-        quem a controla. A Datacenso.ai executa essas etapas e acompanha as mudanças
+        quem a controla. A Datacenso executa essas etapas e acompanha as mudanças
         posteriores.
       products:
       - onboard
@@ -265,7 +265,7 @@ pt-BR:
       automates: Identidade do segurado, atividade e controladores
       title: Verificação empresarial para seguradoras
       lead: 'Subscrever um risco empresarial começa por conhecer a empresa: o que
-        ela faz, onde opera e quem a controla. A Datacenso.ai reúne essas respostas
+        ela faz, onde opera e quem a controla. A Datacenso reúne essas respostas
         com a evidência de origem.'
       products:
       - verify
