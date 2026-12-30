@@ -34,9 +34,12 @@
 
         <fieldset class="field">
           <legend><%= t("demo_form.intent") %></legend>
-          <div class="radio-row">
+          <div class="segmented intent-switch">
             <% DemoRequestOptions.intents.each do |intent| %>
-              <label><%= form.radio_button :intent, intent %> <%= t("demo_form.intents.#{intent}") %></label>
+              <label>
+                <%= form.radio_button :intent, intent %>
+                <span><%= t("demo_form.intents.#{intent}") %></span>
+              </label>
             <% end %>
           </div>
         </fieldset>

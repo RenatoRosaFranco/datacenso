@@ -1,0 +1,156 @@
+@layer demos {
+  /* Industries */
+  .industry-explorer {
+    display: grid;
+    gap: 28px;
+  }
+  .industry-tabs {
+    gap: 8px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    button {
+      min-height: 44px;
+      padding: 8px 14px;
+      text-align: left;
+      white-space: nowrap;
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-radius: 8px;
+      transition: color .15s;
+      &:hover {
+        color: var(--text);
+      }
+      &[aria-selected="true"] {
+        color: var(--blue-dark);
+        background: var(--tint);
+      }
+      &:focus-visible {
+        outline-offset: -2px;
+      }
+    }
+  }
+  .industry-stage {
+    position: relative;
+    overflow: hidden;
+    min-width: 0;
+    padding: #{css("clamp(24px, 3.2vw, 44px)")} #{css("clamp(20px, 3.6vw, 48px)")};
+    border-radius: var(--radius-stage);
+    background: linear-gradient(145deg, #e3eaff, var(--tint) 60%);
+    --muted: var(--muted-on-tint);
+    > div {
+      position: relative;
+      animation: appear .3s;
+    }
+    h3 {
+      max-width: 24ch;
+      font-size: #{css("clamp(1.375rem, 1.1rem + 1vw, 1.875rem)")};
+      letter-spacing: -.026em;
+    }
+    .record-field {
+      mask-image: linear-gradient(200deg, #000, #0000 60%);
+    }
+  }
+  .case {
+    margin-block: 24px 20px;
+    max-width: 640px;
+    padding: #{css("clamp(18px, 2.6vw, 28px)")};
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--lift-2);
+    --muted: #667085;
+    ol {
+      margin-block: 18px;
+    }
+    li {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 46px;
+      > span:nth-of-type(2) {
+        flex: 1;
+        font-weight: 500;
+        line-height: 1.3;
+      }
+      &:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 34px;
+        height: 24px;
+        width: 1.5px;
+        background: var(--line-strong);
+      }
+    }
+    .state-label {
+      text-align: right;
+    }
+  }
+  .case-subject, .case-outcome {
+    span {
+      display: block;
+      font-size: var(--text-caption);
+      color: var(--muted);
+    }
+    strong {
+      font-size: 1.125rem;
+      letter-spacing: -.014em;
+      line-height: 1.35;
+    }
+  }
+  .case-outcome {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    transition: opacity .3s;
+    &[data-state="pending"] {
+      opacity: 0;
+    }
+    &[data-state="review"] strong {
+      color: var(--amber-text);
+    }
+  }
+  @media (min-width: 960px) {
+    .industry-explorer {
+      grid-template-columns: 4fr 8fr;
+      gap: 48px;
+    }
+    .industry-tabs {
+      flex-direction: column;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      button {
+        padding: 10px 0;
+        white-space: normal;
+        font-size: 1.375rem;
+        letter-spacing: -.022em;
+        line-height: 1.25;
+        color: var(--muted);
+        border-radius: 0;
+        &[aria-selected="true"] {
+          background: none;
+        }
+      }
+    }
+    .industry-tabs button {
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 4px;
+        width: 36px;
+        height: 3px;
+        background: var(--blue);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .25s var(--ease);
+      }
+      &[aria-selected="true"]::before {
+        transform: none;
+      }
+    }
+  }
+}

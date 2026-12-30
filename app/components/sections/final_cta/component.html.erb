@@ -1,12 +1,12 @@
 <%# Records from every side converge on the horizon behind the headline. %>
 <section class="final-cta" aria-labelledby="final-title">
-  <svg class="final-lines" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg class="final-lines" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-controller="converge">
     <% 13.times do |index| %>
       <% y = index * 46.6 %>
-      <path d="M0 <%= y.round %>C330 <%= y.round %> 420 280 720 280S1110 <%= (560 - y).round %> 1440 <%= (560 - y).round %>"/>
+      <path d="M0 <%= y.round %>C330 <%= y.round %> 420 280 720 280S1110 <%= (560 - y).round %> 1440 <%= (560 - y).round %>" data-converge-target="lane" data-lane="<%= index %>"/>
       <% next if index in 0 | 12 %>
-      <rect x="<%= 40 + index * 53 % 190 %>" y="<%= y.round - 2 %>" width="<%= [ 18, 34, 26 ][index % 3] %>" height="5"/>
-      <rect x="<%= 1210 + index * 37 % 170 %>" y="<%= (560 - y).round - 2 %>" width="<%= [ 30, 18, 24 ][index % 3] %>" height="5"/>
+      <rect class="final-mark" data-converge-target="mark" data-lane="<%= index %>" data-side="left" x="<%= 40 + index * 53 % 190 %>" y="<%= y.round - 2 %>" width="<%= [ 18, 34, 26 ][index % 3] %>" height="5"/>
+      <rect class="final-mark" data-converge-target="mark" data-lane="<%= index %>" data-side="right" x="<%= 1210 + index * 37 % 170 %>" y="<%= (560 - y).round - 2 %>" width="<%= [ 30, 18, 24 ][index % 3] %>" height="5"/>
     <% end %>
   </svg>
   <div class="container">

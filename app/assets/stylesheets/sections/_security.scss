@@ -1,0 +1,99 @@
+@layer sections {
+  /* Security */
+  .security-layout {
+    display: grid;
+    gap: 40px 80px;
+    align-items: center;
+    .heading {
+      margin: 0;
+    }
+  }
+  .trail {
+    margin: 0;
+    li {
+      position: relative;
+      display: grid;
+      padding: 0 0 24px 40px;
+    }
+    li::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      top: 5px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 3px solid var(--blue);
+      background: #fff;
+    }
+    li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 24px;
+      bottom: 1px;
+      width: 1.5px;
+      background: linear-gradient(var(--blue), #b9c7f3);
+    }
+    li:first-child::before {
+      border-color: var(--amber);
+    }
+    li:last-child {
+      padding-bottom: 18px;
+    }
+    span, small {
+      font-size: var(--text-caption);
+      color: var(--muted);
+    }
+    strong {
+      font-size: 1.1875rem;
+      font-weight: 500;
+      letter-spacing: -.016em;
+      line-height: 1.35;
+    }
+    figcaption {
+      padding-left: 40px;
+    }
+  }
+  .principles {
+    display: grid;
+    gap: 28px 40px;
+    margin-top: #{css("clamp(28px, 3vw, 44px)")};
+    padding-top: #{css("clamp(28px, 2.8vw, 36px)")};
+    border-top: 1px solid var(--line);
+    dt {
+      font-weight: 600;
+    }
+    dd {
+      margin-top: 5px;
+      font-size: .9375rem;
+      color: var(--muted);
+    }
+    .principle-status {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--blue-dark);
+      &.is-goal {
+        color: var(--muted);
+      }
+    }
+  }
+  .principles + .note {
+    margin-top: 28px;
+    max-width: 82ch;
+  }
+
+  @media (min-width: 640px) {
+    .principles {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 900px) {
+    .principles {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .security-layout {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+}

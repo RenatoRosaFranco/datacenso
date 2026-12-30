@@ -1,0 +1,87 @@
+@layer demos {
+  /* Workflow builder: the risk selector changes which branch the policy takes */
+  .workflow {
+    font-size: var(--text-small);
+  }
+  .workflow-risk {
+    margin-bottom: 28px;
+    legend {
+      padding: 0;
+      font-size: var(--text-caption);
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+  }
+  .workflow-canvas, .workflow-pair {
+    display: grid;
+    gap: 10px;
+  }
+  .workflow-node {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 52px;
+    padding: 8px 12px;
+    line-height: 1.25;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--lift-1);
+    font-weight: 500;
+    transition: box-shadow .2s, opacity .2s;
+    .icon {
+      color: var(--blue);
+    }
+  }
+  .workflow-condition {
+    background: var(--navy);
+    color: #fff;
+    .icon {
+      color: var(--blue-bright);
+    }
+  }
+  .workflow-link {
+    display: none;
+    width: 100%;
+    height: 100%;
+    path {
+      fill: none;
+      stroke: #b0bfee;
+      stroke-width: 1.5;
+      vector-effect: non-scaling-stroke;
+      transition: stroke .2s;
+    }
+  }
+  .workflow:has([value="low"]:checked) .to-approve, .workflow:not(:has([value="low"]:checked)) .to-review {
+    stroke: var(--blue);
+    &:is(div) {
+      box-shadow: 0 0 0 2px var(--blue);
+    }
+  }
+  .workflow:has([value="low"]:checked) div.to-review, .workflow:not(:has([value="low"]:checked)) div.to-approve {
+    background: transparent;
+    box-shadow: 0 0 0 1px #c3cff0;
+    color: var(--muted);
+    .icon {
+      color: var(--muted);
+    }
+  }
+
+  @container module (min-width: 520px) {
+    .workflow-canvas {
+      grid-template-columns: 1fr 24px 1.05fr 24px .82fr 24px 1.15fr;
+      gap: 0;
+      align-items: center;
+    }
+    .workflow-link {
+      display: block;
+    }
+    .workflow-pair {
+      height: 176px;
+      gap: 0;
+      align-items: center;
+    }
+    .workflow-node {
+      padding: 8px 10px;
+    }
+  }
+}
