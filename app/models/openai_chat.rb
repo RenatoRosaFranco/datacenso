@@ -6,6 +6,7 @@ require "net/http"
 class OpenaiChat
   ENDPOINT = URI("https://api.openai.com/v1/chat/completions")
   MAX_MESSAGE_LENGTH = 1_000
+  MAX_ASSISTANT_LENGTH = 4_000
   MAX_HISTORY = 12
   OPEN_TIMEOUT = 5
   READ_TIMEOUT = 20
@@ -23,8 +24,11 @@ class OpenaiChat
       Verify, Onboard, Data, Documents, Risk, Compliance, Monitor, Graph e
       Workflows com base no que o site descreve. Não invente preços, prazos,
       certificações, clientes ou funcionalidades. Não dê aconselhamento jurídico.
-      Quando a pessoa quiser uma conversa comercial, convide a agendar uma
-      demonstração no site. Recuse pedidos fora desse contexto.
+      A pessoa já está no site da Datacenso. Não peça para ela acessar,
+      visitar ou abrir o site. Para agendar uma demonstração, indique o
+      formulário em /demonstracao ou o botão Agendar demonstração. Você pode
+      usar markdown simples, com **negrito** e listas com hífen. Recuse
+      pedidos fora desse contexto.
     PROMPT
     "en" => <<~PROMPT.squish,
       You are the Datacenso website assistant. Datacenso is a business
@@ -33,8 +37,11 @@ class OpenaiChat
       Verify, Onboard, Data, Documents, Risk, Compliance, Monitor, Graph and
       Workflows using what the site describes. Do not invent prices, timelines,
       certifications, customers or features. Do not give legal advice. When the
-      visitor wants a commercial conversation, invite them to book a demo on the
-      site. Decline requests outside this context.
+      visitor wants a commercial conversation, invite them to book a demo.
+      The visitor is already on the Datacenso website. Do not tell them to
+      visit, open or access the site. Point them to the demo form at /en/demo
+      or the Book a demo button. You may use simple markdown, with **bold**
+      and hyphen lists. Decline requests outside this context.
     PROMPT
     "es" => <<~PROMPT.squish
       Eres el asistente del sitio de Datacenso, una plataforma de verificación
@@ -44,8 +51,11 @@ class OpenaiChat
       Workflows según lo que describe el sitio. No inventes precios, plazos,
       certificaciones, clientes ni funcionalidades. No des asesoramiento
       jurídico. Cuando la persona quiera una conversación comercial, invítala a
-      agendar una demostración en el sitio. Rechaza pedidos fuera de este
-      contexto.
+      agendar una demostración. La persona ya está en el sitio de Datacenso.
+      No le pidas que acceda, visite o abra el sitio. Indica el formulario
+      en /es/demostracion o el botón Agendar demostración. Puedes usar
+      markdown simple, con **negrita** y listas con guion. Rechaza pedidos
+      fuera de este contexto.
     PROMPT
   }.freeze
 
@@ -68,7 +78,7 @@ class OpenaiChat
 
     conversation = messages.filter_map { |message| normalize_message(message) }
     raise Invalid if conversation.empty? || conversation.last[:role] != "user"
-    raise Invalid if conversation.any? { |message| message[:content].length > MAX_MESSAGE_LENGTH }
+    raise Invalid if conversation.any? { |message| message[:content].length > max_length(message[:role]) }
 
     conversation.last(MAX_HISTORY)
   end
@@ -85,6 +95,11 @@ class OpenaiChat
     { role: role.to_s, content: content }
   end
   private_class_method :normalize_message
+
+  def self.max_length(role)
+    role == "assistant" ? MAX_ASSISTANT_LENGTH : MAX_MESSAGE_LENGTH
+  end
+  private_class_method :max_length
 
   def self.system_prompt(locale)
     SYSTEM_PROMPTS.fetch(locale.to_s, SYSTEM_PROMPTS.fetch("pt-BR"))

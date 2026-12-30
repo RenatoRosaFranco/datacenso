@@ -1,0 +1,93 @@
+@layer sections {
+  /* Pricing */
+  .pricing {
+    background: var(--surface);
+  }
+  .pricing-board {
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+  }
+  .pricing-modalities {
+    [aria-selected="true"] {
+      background: #fff;
+      color: var(--text);
+      font-weight: 500;
+      box-shadow: var(--lift-1);
+    }
+    button {
+      min-width: 108px;
+      padding: 8px 18px;
+      font-size: .9375rem;
+    }
+  }
+  .pricing-panel {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+  }
+  .pricing-panel .plan-text {
+    max-width: 52ch;
+    margin-inline: auto;
+    text-align: center;
+    color: var(--muted);
+  }
+  .plan-periods {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .plan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    padding: 20px 18px 18px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--lift-2);
+    .check-list {
+      gap: 8px;
+      font-size: .875rem;
+    }
+    .button {
+      margin-top: auto;
+      width: 100%;
+    }
+  }
+  .plan-period {
+    font-size: var(--text-caption);
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .plan-price {
+    font-size: 1.375rem;
+    font-weight: 600;
+    letter-spacing: -.03em;
+    line-height: 1.2;
+    span {
+      display: block;
+      margin-top: 3px;
+      font-size: var(--text-caption);
+      font-weight: 450;
+      letter-spacing: 0;
+      color: var(--muted);
+    }
+  }
+  .plan-card.is-pro {
+    background: var(--navy);
+    color: #fff;
+    .plan-period, .plan-price span, .check-list {
+      color: #b4c0dc;
+    }
+    .check-list .icon {
+      color: var(--blue-bright);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .plan-periods {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

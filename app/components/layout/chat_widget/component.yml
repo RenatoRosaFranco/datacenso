@@ -20,6 +20,7 @@ br:
     placeholder: Escreva sua pergunta
     send: Enviar
     sending: Enviando
+    typing: Datacenso está digitando
     you: Você
     assistant: Datacenso
     privacy: As mensagens são enviadas à OpenAI para gerar a resposta. Evite dados pessoais ou documentos.
@@ -44,6 +45,7 @@ br:
     placeholder: Write your question
     send: Send
     sending: Sending
+    typing: Datacenso is typing
     you: You
     assistant: Datacenso
     privacy: Messages are sent to OpenAI to generate a reply. Avoid personal data or documents.
@@ -68,6 +70,7 @@ br:
     placeholder: Escriba su pregunta
     send: Enviar
     sending: Enviando
+    typing: Datacenso está escribiendo
     you: Usted
     assistant: Datacenso
     privacy: Los mensajes se envían a OpenAI para generar la respuesta. Evite datos personales o documentos.

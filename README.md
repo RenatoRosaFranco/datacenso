@@ -34,8 +34,8 @@ Na primeira vez, ou depois de mudar `.overcommit.yml` ou `.git-hooks/`, rode `bu
 | `app/components/` | Interface em ViewComponents. Cada pasta tem `component.rb`, `component.html.erb` e, quando há texto, `component.yml` |
 | `app/components/**/component.yml` | Texto do componente, agrupado por país e idioma (`br.pt`, `br.en`, `br.es`) |
 | `config/locales/{pt-BR,en,es}/` | Texto compartilhado: SEO, CTAs, catálogo de produtos e soluções, estados e formulário |
-| `app/assets/stylesheets/tokens.css` | Cores, tipografia, sombras e o espaço entre seções (`--section`) |
-| `app/assets/stylesheets/hero.css` | Composição da verificação no topo da página |
+| `app/assets/stylesheets/abstracts/_tokens.scss` | Cores, tipografia, sombras e o espaço entre seções (`--section`) |
+| `app/assets/stylesheets/sections/_hero.scss` | Composição da verificação no topo da página |
 | `app/javascript/controllers` | Interações (menus, grafo, abas, demonstrações) |
 
 Para incluir outro país, acrescente a chave correspondente no `component.yml` (por exemplo `mx`) com os idiomas daquele mercado. O país atual é `br`.
@@ -51,6 +51,10 @@ O formulário grava em `demo_requests`. Ainda não há notificação automática
 ```bash
 bin/rails runner 'DemoRequest.order(created_at: :desc).limit(20).each { |r| puts r.attributes.to_json }'
 ```
+
+## Estilos
+
+Os estilos ficam em `app/assets/stylesheets`. `application.scss` importa os arquivos principais de cada pasta, e esses arquivos importam os parciais. A gem `sassc` compila essa entrada para `app/assets/builds/application.css`. O Propshaft publica o CSS compilado. `clamp()`, `min()`, `max()` e `rgb()` com barra passam por `css()`, porque o SassC trata essas funções como Sass. Em desenvolvimento e teste, a compilação roda quando algum `.scss` muda. No deploy, `assets:precompile` executa `sassc:build` antes de gerar os assets.
 
 ## Configuração
 
@@ -77,7 +81,7 @@ No Render, cadastre:
 
 O modelo está em `.env.example`. Sem as duas chaves do reCAPTCHA, o formulário continua aceitando envios e mantém o honeypot e o limite de tentativas. Sem `GOOGLE_ANALYTICS_ID`, o site não carrega a tag do Google. Sem `ROLLBAR_ACCESS_TOKEN`, o Rollbar não envia erros. Sem `OPENAI_API_KEY`, o chat do site não consulta a OpenAI.
 
-Em desenvolvimento, copie `.env.example` para `.env`, preencha `ROLLBAR_ACCESS_TOKEN` e abra `http://localhost:3000/rollbar/test`. Essa rota existe só em development e dispara um erro de teste para o Rollbar.
+Em desenvolvimento, copie `.env.example` para `.env`, preencha `ROLLBAR_ACCESS_TOKEN` e abra `http://localhost:3000/rollbar/test`. Essa rota existe só em development e dispara um erro de teste para o Rollbar. Deixe `DATABASE_URL` sem valor nesse ambiente: o app usa o Postgres local. O valor de exemplo com `HOST` vale só para o Render.
 
 ## Conteúdo ilustrativo
 

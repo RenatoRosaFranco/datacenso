@@ -1,0 +1,43 @@
+@layer sections {
+  /* Final call to action */
+  .final-cta {
+    position: relative;
+    overflow: hidden;
+    padding-block: #{css("clamp(64px, 7.5vw, 108px)")};
+    text-align: center;
+    color: #fff;
+    background: var(--blue);
+    .container {
+      position: relative;
+    }
+    h2 {
+      max-width: 17ch;
+      margin-inline: auto;
+      font-size: #{css("clamp(2.125rem, 1.3rem + 3vw, 3.75rem)")};
+      line-height: 1.04;
+    }
+    p {
+      max-width: 46ch;
+      margin: 22px auto 34px;
+      font-size: 1.1875rem;
+      color: #fff;
+    }
+    .actions {
+      justify-content: center;
+    }
+  }
+  .final-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(90deg, #000 12%, #0000 42% 58%, #000 88%);
+    path {
+      fill: none;
+      stroke: #{css("rgb(255 255 255 / 34%)")};
+    }
+    rect {
+      fill: #fff;
+    }
+  }
+}

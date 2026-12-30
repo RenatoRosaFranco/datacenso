@@ -37,6 +37,23 @@ RSpec.describe "Homes", type: :request do
       expect(ids.tally.select { |_, count| count > 1 }).to be_empty
     end
 
+    it "renders the API explorer ready for the response animation" do
+      get "/"
+
+      expect(html).to have_css(".editor[data-controller='explorer']")
+      expect(html).to have_css(".editor-response[data-controller='tabs'][data-explorer-target='response']")
+      expect(html).to have_css("#tab-accepted[aria-selected='true']")
+      expect(html).to have_css("#etapa-webhook[hidden]", visible: :all)
+    end
+
+    it "renders the final call to action with converging record marks" do
+      get "/"
+
+      expect(html).to have_css(".final-lines[data-controller='converge']")
+      expect(html).to have_css(".final-mark[data-side='left']", count: 11)
+      expect(html).to have_css(".final-mark[data-side='right']", count: 11)
+    end
+
     it "uses the Render host for canonical and social tags" do
       host! "datacenso.onrender.com"
       get "/"

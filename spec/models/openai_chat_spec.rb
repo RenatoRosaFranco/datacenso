@@ -33,6 +33,16 @@ RSpec.describe OpenaiChat, type: :model do
         described_class.normalize([ { role: "user", content: "a" * 1_001 } ])
       }.to raise_error(described_class::Invalid)
     end
+
+    it "keeps an assistant reply longer than the visitor limit" do
+      messages = [
+        { role: "user", content: "O que voces fazem?" },
+        { role: "assistant", content: "a" * 1_200 },
+        { role: "user", content: "Como agendar uma demonstracao?" }
+      ]
+
+      expect(described_class.normalize(messages).last[:content]).to eq("Como agendar uma demonstracao?")
+    end
   end
 
   describe ".reply" do
@@ -42,6 +52,14 @@ RSpec.describe OpenaiChat, type: :model do
           described_class.reply(messages: [ { role: "user", content: "Oi" } ], locale: "pt-BR")
         }.to raise_error(described_class::Unavailable)
       end
+    end
+
+    it "tells the assistant the visitor is already on the site" do
+      prompt = described_class.send(:system_prompt, "pt-BR")
+
+      expect(prompt).to include("/demonstracao")
+      expect(prompt).to include("já está no site")
+      expect(prompt).to include("**negrito**")
     end
 
     it "returns the assistant text from OpenAI" do

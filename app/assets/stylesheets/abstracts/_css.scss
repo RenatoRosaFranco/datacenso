@@ -1,0 +1,5 @@
+// SassC treats clamp(), min(), max() and slash rgb() as Sass functions.
+// css() writes the original CSS value through unchanged.
+@function css($value) {
+  @return unquote($value);
+}

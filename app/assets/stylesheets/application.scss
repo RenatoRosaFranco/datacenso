@@ -1,0 +1,10 @@
+// Layer order for the whole site. The compiled CSS keeps this sequence.
+@layer tokens, base, ui, layout, sections, demos;
+
+@import "abstracts/css";
+@import "abstracts/tokens";
+@import "base/base";
+@import "components/ui";
+@import "layout/layout";
+@import "sections/sections";
+@import "demos/demos";

@@ -126,7 +126,7 @@
   JSON
   stages = { accepted: [ "202 Accepted", accepted ], webhook: [ "POST /webhooks/datacenso", webhook ], result: [ "200 OK", result ] }
 %>
-<div class="editor">
+<div class="editor" data-controller="explorer">
   <div class="editor-pane" data-controller="tabs copy" data-copy-done-value="<%= t(".copied") %>" data-copy-failed-value="<%= t(".copy_failed") %>">
     <div class="editor-bar">
       <div role="tablist" aria-label="<%= t(".languages") %>">
@@ -141,7 +141,7 @@
       <div class="editor-code" role="tabpanel" id="code-<%= language.downcase %>" aria-labelledby="tab-<%= language.downcase %>" tabindex="0" data-tabs-target="panel" <%= "hidden" unless index.zero? %>><pre><code data-copy-target="source"><%= highlight_code(source) %></code></pre></div>
     <% end %>
   </div>
-  <div class="editor-pane editor-response" data-controller="tabs">
+  <div class="editor-pane editor-response" data-controller="tabs" data-explorer-target="response">
     <div class="editor-bar">
       <div role="tablist" aria-label="<%= t(".responses") %>">
         <% stages.each_key.with_index do |stage, index| %>

@@ -1,0 +1,220 @@
+@layer sections {
+  /* Business value: four compositions, two filled and two open */
+  .value-grid {
+    display: grid;
+    gap: 20px;
+  }
+  .value-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 36px;
+    min-width: 0;
+    h3 {
+      font-size: 1.4375rem;
+    }
+    h3 + p {
+      margin-top: 10px;
+      max-width: 44ch;
+      color: var(--muted);
+    }
+  }
+  .value-speed {
+    padding: #{css("clamp(24px, 2.6vw, 36px)")};
+    background: var(--navy);
+    color: #fff;
+    border-radius: var(--radius-stage);
+    h3 + p {
+      color: #b4c0dc;
+    }
+  }
+  .value-scale {
+    padding: #{css("clamp(24px, 2.6vw, 36px)")};
+    background: var(--tint);
+    border-radius: var(--radius-stage);
+    overflow: hidden;
+    --muted: var(--muted-on-tint);
+  }
+  .value-work, .value-risk {
+    padding-block: #{css("clamp(24px, 3vw, 40px)")};
+  }
+  .schedule {
+    p {
+      margin-bottom: 8px;
+      font-size: var(--text-caption);
+      color: #b4c0dc;
+    }
+    + .schedule {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #{css("rgb(114 148 255 / 22%)")};
+    }
+  }
+  .schedule-bar {
+    display: block;
+    width: var(--size);
+    min-width: max-content;
+    margin: 0 0 4px var(--from);
+    padding: 4px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    border-radius: 5px;
+    background: #{css("rgb(114 148 255 / 18%)")};
+    color: #cbd5ee;
+    transform-origin: left;
+    transition: clip-path .7s var(--ease);
+    .schedule-parallel & {
+      background: var(--blue);
+      color: #fff;
+      &[data-state="pending"] {
+        clip-path: inset(0 100% 0 0);
+      }
+    }
+  }
+  .caseload {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: #{css("clamp(11px, 1.7vw, 23px)")} 10px;
+    i {
+      height: 6px;
+      border-radius: 3px;
+      width: var(--w);
+      background: #c3cff5;
+    }
+    .is-exception {
+      width: 100%;
+      background: var(--amber);
+      box-shadow: 0 0 0 4px #{css("rgb(217 119 6 / 16%)")};
+    }
+  }
+  .caseload-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    margin-top: 20px;
+    font-size: var(--text-caption);
+    color: var(--muted);
+    li::before {
+      content: "";
+      display: inline-block;
+      width: 16px;
+      height: 5px;
+      border-radius: 3px;
+      margin-right: 9px;
+      vertical-align: 2px;
+      background: #c3cff5;
+    }
+    .is-exception::before {
+      background: var(--amber);
+    }
+  }
+  .comparison {
+    > div {
+      padding: 18px 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: var(--lift-2);
+    }
+    > div:last-child {
+      margin-left: 32px;
+    }
+    > div:first-child {
+      margin-right: 32px;
+    }
+    span {
+      display: block;
+      font-size: var(--text-caption);
+      color: var(--muted);
+    }
+    strong {
+      font-weight: 500;
+    }
+    > p {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      margin: -9px auto;
+      padding: 5px 12px;
+      font-size: var(--text-caption);
+      font-weight: 500;
+      color: var(--amber-text);
+      background: #ffefd2;
+      border-radius: 7px;
+    }
+  }
+  .growth {
+    position: relative;
+    margin: 0 calc(#{css("clamp(24px, 3vw, 40px)")} * -1) -12px;
+    font-size: var(--text-caption);
+    svg:not(.icon) {
+      width: 100%;
+      height: auto;
+    }
+    p {
+      position: absolute;
+    }
+  }
+  .growth-manual {
+    fill: none;
+    stroke: #94a0bb;
+    stroke-width: 2;
+    stroke-dasharray: 5 5;
+    vector-effect: non-scaling-stroke;
+  }
+  .growth-automated {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 3;
+    vector-effect: non-scaling-stroke;
+  }
+  .growth-axis {
+    stroke: #c5cfe8;
+  }
+  .growth-manual-label {
+    right: 34%;
+    top: 14%;
+    color: var(--muted);
+  }
+  .growth-automated-label {
+    right: 24px;
+    top: 55%;
+    font-weight: 500;
+    color: var(--blue-dark);
+  }
+  .growth .growth-axis-label {
+    position: static;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 24px 0;
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    .value-grid {
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .value-speed, .value-scale {
+      grid-column: span 7;
+    }
+    .value-work, .value-risk {
+      grid-column: span 5;
+    }
+    .value-work {
+      padding-left: 32px;
+    }
+    .value-risk {
+      padding-right: 32px;
+      .comparison {
+        margin-block: auto;
+      }
+    }
+    .growth svg:not(.icon) {
+      height: 230px;
+    }
+  }
+}

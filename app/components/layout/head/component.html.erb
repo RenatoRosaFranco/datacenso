@@ -41,7 +41,7 @@
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="preload" href="<%= asset_path("geist-latin-wght-normal.woff2") %>" as="font" type="font/woff2" crossorigin>
 
-<%# Includes all stylesheet files in app/assets/stylesheets %>
+<%# Includes the compiled application stylesheet and any other app CSS. %>
 <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
 <%= javascript_importmap_tags %>
 <%= helpers.content_for(:head) %>

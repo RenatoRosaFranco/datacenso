@@ -12,7 +12,8 @@ RSpec.describe "Demo requests", type: :request do
 
       expect(response).to have_http_status(:ok)
       expect(html).to have_css("option[selected][value=fintechs]")
-      expect(html).to have_css("input[type=radio][value=specialist][checked]")
+      expect(html).to have_css(".intent-switch.segmented input[type=radio][value=specialist][checked]")
+      expect(html).to have_css(".intent-switch label span", text: "Quero falar com um especialista")
     end
 
     it "renders the reCAPTCHA field when keys are configured" do

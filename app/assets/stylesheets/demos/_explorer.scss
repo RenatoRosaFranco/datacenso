@@ -1,0 +1,103 @@
+@layer demos {
+  /* Product explorer */
+  .explorer-tabs, .industry-tabs {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .explorer-tabs {
+    gap: 4px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    button {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+      padding-inline: 14px;
+      white-space: nowrap;
+      font-size: .9375rem;
+      font-weight: 500;
+      color: var(--muted);
+      border-bottom: 2px solid transparent;
+      transition: color .15s, border-color .2s;
+      &:hover {
+        color: var(--text);
+      }
+      &[aria-selected="true"] {
+        color: var(--blue-dark);
+        border-color: var(--blue);
+      }
+      &:focus-visible {
+        outline-offset: -4px;
+      }
+    }
+  }
+  .explorer-panel {
+    display: grid;
+    gap: 32px;
+    padding-top: 32px;
+    animation: appear .3s;
+  }
+  .explorer-copy {
+    align-self: center;
+    h3 {
+      font-size: #{css("clamp(1.625rem, 1.3rem + 1vw, 2.125rem)")};
+      letter-spacing: -.03em;
+    }
+    > p {
+      margin-top: 12px;
+      font-size: 1.0625rem;
+      color: var(--muted);
+    }
+    .check-list {
+      margin-block: 26px;
+    }
+  }
+  .explorer-demo {
+    container: module / inline-size;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    min-width: 0;
+    min-height: 400px;
+    padding: #{css("clamp(16px, 3vw, 36px)")};
+    border-radius: var(--radius-stage);
+    background: radial-gradient(90% 80% at 85% 10%, #d5e0ff, transparent 70%), var(--tint);
+    --muted: var(--muted-on-tint);
+    font-size: .9375rem;
+    > div {
+      width: 100%;
+      max-width: 580px;
+      animation: rise .4s var(--ease);
+    }
+  }
+  :is(.demo-verify, .demo-onboard, .demo-documents, .demo-risk, .demo-compliance) > div {
+    padding: #{css("clamp(16px, 3vw, 28px)")};
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: var(--lift-2);
+    --muted: #667085;
+  }
+
+  @media (min-width: 1080px) {
+    .explorer-tabs {
+      margin: 0;
+      padding: 0;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      button {
+        margin-bottom: -1px;
+      }
+    }
+    .explorer-panel {
+      grid-template-columns: 4fr 7fr;
+      gap: 64px;
+      padding-top: 28px;
+    }
+    .explorer-demo {
+      min-height: 460px;
+    }
+  }
+}
